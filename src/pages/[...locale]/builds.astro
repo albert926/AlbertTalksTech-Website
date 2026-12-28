@@ -1,0 +1,230 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { localeStaticPaths, localePath, type Locale } from "../../i18n/locales";
+import { pickDict } from "../../i18n/t";
+import commonDict from "../../i18n/dict/common";
+import buildsDict from "../../i18n/dict/builds";
+import { BUILDS_I18N } from "../../i18n/content/builds";
+import { OBSESSIONS, PRINTING_TABS, HARDWARE_TABS } from "../../data/builds";
+import { BENCH_IMAGE } from "../../data/photos";
+import { CREATOR, BORING_SITE_URL } from "../../data/socials";
+import "../../styles/subpages.css";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pickDict(buildsDict, locale);
+const c = pickDict(commonDict, locale);
+const ov = BUILDS_I18N[locale];
+
+const obsNow = ov?.obsessions?.now ?? OBSESSIONS.now;
+const obsNext = ov?.obsessions?.next ?? OBSESSIONS.next;
+
+const allTabs = [...PRINTING_TABS, ...HARDWARE_TABS].map((tab) => {
+  const patch = ov?.bench?.[tab.id];
+  return {
+    id: tab.id,
+    title: patch?.title ?? tab.title,
+    copy: patch?.copy ?? tab.copy,
+    tags: patch?.tags ?? patch?.specs ?? tab.tags
+  };
+});
+
+const tabLabels: Record<string, string> = {
+  functional: t.tabFunctional,
+  camera: t.tabCamera,
+  rack: t.tabRack,
+  esp32: t.tabEsp32,
+  pcb: t.tabPcb,
+  solder: t.tabSolder
+};
+
+const esp32Code = `#include <WiFi.h>
+#include <PubSubClient.h>
+
+const char* WIFI_SSID = "homelab-iot";
+const char* WIFI_PASS = "change-me";
+const char* MQTT_HOST = "192.168.10.20";
+
+WiFiClient net;
+PubSubClient mqtt(net);
+
+void connectAll() {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.begin(WIFI_SSID, WIFI_PASS);
+    while (WiFi.status() != WL_CONNECTED) delay(250);
+  }
+  while (!mqtt.connected()) {
+    mqtt.connect("esp32-desk-sensor");
+    delay(500);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  mqtt.setServer(MQTT_HOST, 1883);
+  connectAll();
+}
+
+void loop() {
+  connectAll();
+  mqtt.loop();
+  String payload = "{\\"node\\":\\"desk-esp32\\",\\"rssi\\":" + String(WiFi.RSSI()) + "}";
+  mqtt.publish("homelab/desk/status", payload.c_str(), true);
+  delay(30000);
+}`;
+---
+
+<Base title={t.metaTitle} description={t.metaDescription} locale={locale} route="builds">
+  <header class="page-header container">
+    <nav class="page-crumbs" aria-label="Breadcrumb">
+      <a href={localePath(locale, "")}>{c.navHome}</a>
+      <span aria-hidden="true">/</span>
+      <span>{c.navBuilds}</span>
+    </nav>
+    <h1 class="page-title">{t.pageTitle}</h1>
+    <p class="page-lead">{t.pageLead}</p>
+  </header>
+
+  <section class="section container" aria-labelledby="about-title">
+    <div class="builds-grid">
+      <aside>
+        <span class="section-chapter">{t.aboutChapter}</span>
+        <h2 id="about-title" class="section-title">{t.aboutTitle}</h2>
+
+        <dl class="facts-dl">
+          <div class="fact-row"><dt>{t.factName}</dt><dd>{CREATOR.name}</dd></div>
+          <div class="fact-row"><dt>{t.factAge}</dt><dd class="mono">{CREATOR.age}</dd></div>
+          <div class="fact-row"><dt>{t.factIgn}</dt><dd class="mono">{CREATOR.ign}</dd></div>
+          <div class="fact-row"><dt>{t.factGithub}</dt><dd class="mono">{CREATOR.github}</dd></div>
+        </dl>
+
+        <div>
+          <div class="chip-row" role="group" aria-label="Now or next">
+            <button type="button" class="chip" data-obs-btn="now" aria-pressed="true">{t.obsNow}</button>
+            <button type="button" class="chip" data-obs-btn="next" aria-pressed="false">{t.obsNext}</button>
+          </div>
+          <h3 id="obs-heading" style="margin-top:1rem;font-family:var(--font-display);font-size:1.3rem;" data-now={t.obsNowHeading} data-next={t.obsNextHeading}>{t.obsNowHeading}</h3>
+          <ul id="obs-now-list" class="obs-list">
+            {obsNow.map((item) => (
+              <li class="obs-item"><strong>{item.label}</strong><span>{item.text}</span></li>
+            ))}
+          </ul>
+          <ul id="obs-next-list" class="obs-list" hidden>
+            {obsNext.map((item) => (
+              <li class="obs-item"><strong>{item.label}</strong><span>{item.text}</span></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <div>
+        <p style="font-size:1.15rem;line-height:1.65;color:var(--fg-1);max-width:60ch;">{t.aboutProse}</p>
+
+        <figure class="bench-figure">
+          <Photo src={BENCH_IMAGE} alt={t.benchCaption} widths={[640, 1024, 1440]} sizes="(max-width: 860px) 100vw, 62vw" />
+          <figcaption>{t.benchCaption}</figcaption>
+        </figure>
+
+        <div class="chip-row" role="tablist" aria-label="3D printing and hardware topics">
+          {allTabs.map((tab, idx) => (
+            <button
+              type="button"
+              class="chip"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-bench-btn={tab.id}
+            >
+              {tabLabels[tab.id] ?? tab.title}
+            </button>
+          ))}
+        </div>
+
+        <div id="bench-panel" class="bench-panel" role="tabpanel" aria-live="polite">
+          <h3 id="bench-title">{allTabs[0].title}</h3>
+          <p id="bench-copy" style="color:var(--fg-2);">{allTabs[0].copy}</p>
+          <ul id="bench-tags" class="bench-tags">
+            {allTabs[0].tags.map((tag) => (
+              <li class="rack-spec mono" style="font-size:0.78rem;padding:0.26rem 0.65rem;border-radius:999px;border:1px solid var(--border-strong);">{tag}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="projects-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.projectsChapter}</span>
+        <h2 id="projects-title" class="section-title">{t.projectsTitle}</h2>
+        <p class="section-lead">{t.projectsLead}</p>
+      </div>
+    </div>
+    <a class="world-card" href={BORING_SITE_URL} target="_blank" rel="noopener noreferrer" style="max-width:640px;">
+      <h3 class="world-card-title">{c.boringSiteLabel}</h3>
+      <p class="world-card-desc">{t.boringNote}</p>
+      <span class="world-card-cta mono">boring.alberttalkstech.com &nearr;</span>
+    </a>
+  </section>
+
+  <section class="section container" aria-labelledby="esp32-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.esp32Chapter}</span>
+        <h2 id="esp32-title" class="section-title">{t.esp32Title}</h2>
+        <p class="section-lead">{t.esp32Lead}</p>
+      </div>
+      <a class="btn btn-ghost" href={localePath(locale, "guides")}>{t.moreGuides} &rarr;</a>
+    </div>
+    <CodeBlock code={esp32Code} lang="cpp" filename="desk-sensor.ino" locale={locale} id="esp32-code" />
+  </section>
+
+  <script id="builds-data" type="application/json" set:html={JSON.stringify(allTabs)} />
+  <script>
+    const obsBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-obs-btn]")];
+    const nowList = document.getElementById("obs-now-list");
+    const nextList = document.getElementById("obs-next-list");
+    const obsHeading = document.getElementById("obs-heading");
+    obsBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const isNow = btn.dataset.obsBtn === "now";
+        obsBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        if (nowList) nowList.hidden = !isNow;
+        if (nextList) nextList.hidden = isNow;
+        if (obsHeading) obsHeading.textContent = isNow ? (obsHeading.dataset.now || "Right now") : (obsHeading.dataset.next || "Up next");
+      });
+    });
+
+    const raw = document.getElementById("builds-data")?.textContent;
+    if (raw) {
+      const tabs = JSON.parse(raw) as { id: string; title: string; copy: string; tags: string[] }[];
+      const btns = [...document.querySelectorAll<HTMLButtonElement>("[data-bench-btn]")];
+      const titleEl = document.getElementById("bench-title");
+      const copyEl = document.getElementById("bench-copy");
+      const tagsEl = document.getElementById("bench-tags");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = tabs.find((x) => x.id === btn.dataset.benchBtn);
+          if (!item) return;
+          btns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          if (titleEl) titleEl.textContent = item.title;
+          if (copyEl) copyEl.textContent = item.copy;
+          if (tagsEl) {
+            tagsEl.replaceChildren(...item.tags.map((tg) => {
+              const li = document.createElement("li");
+              li.className = "mono";
+              li.style.cssText = "font-size:0.78rem;padding:0.26rem 0.65rem;border-radius:999px;border:1px solid var(--border-strong);";
+              li.textContent = tg;
+              return li;
+            }));
+          }
+        });
+      });
+    }
+  </script>
+</Base>

@@ -36,7 +36,7 @@ export function initZoomShowcase(
   const N = ordered.length;
   const SMALL = 0.18;
 
-  const imgs = ordered.map((p) => {
+  const imgs = ordered.map(() => {
     const img = new Image();
     img.alt = "";
     img.decoding = "async";
