@@ -1,0 +1,53 @@
+// ==========================================================================
+// AlbertTalksTech — Sky & Beacon Editorial Lab
+// Selective Bootstrap 6 (oklch() color system) + Parcel Entrypoint
+// Warm paper (#f7f5f0) & warm charcoal (#131210) configured at compile time.
+// Zero indigo/purple AI gradients, zero @import.
+// ==========================================================================
+
+@use "bootstrap/scss/colors" with (
+  $blue: oklch(54% 0.17 244),
+  $indigo: oklch(54% 0.15 244),
+  $purple: oklch(54% 0.14 200),
+  $red: oklch(55% 0.19 26),
+  $orange: oklch(64% 0.18 48),
+  $amber: oklch(72% 0.15 74),
+  $yellow: oklch(80% 0.15 84),
+  $green: oklch(56% 0.15 152),
+  $teal: oklch(57% 0.11 196),
+  $cyan: oklch(62% 0.12 214),
+  $gray: oklch(52% 0.015 78)
+);
+@use "bootstrap/scss/theme" with (
+  $theme-bgs: (
+    "body": light-dark(#f7f5f0, #131210),
+    "1": light-dark(#fffdf9, #1c1a17),
+    "2": light-dark(#eeeae1, #26231e),
+    "3": light-dark(#e3ded3, #302c26),
+    "4": light-dark(#d5cfc2, #3c3730)
+  ),
+  $theme-fgs: (
+    "body": light-dark(#181613, #f4f1ea),
+    "1": light-dark(#292621, #e2ddd3),
+    "2": light-dark(#444038, #c4beb2),
+    "3": light-dark(#59544b, #a8a296),
+    "4": light-dark(#6d675d, #8c867a)
+  ),
+  $theme-borders: (
+    "body": light-dark(rgba(24, 22, 19, 0.16), rgba(244, 241, 234, 0.16)),
+    "muted": light-dark(rgba(24, 22, 19, 0.14), rgba(244, 241, 234, 0.14)),
+    "subtle": light-dark(rgba(24, 22, 19, 0.09), rgba(244, 241, 234, 0.09)),
+    "emphasized": light-dark(rgba(24, 22, 19, 0.28), rgba(244, 241, 234, 0.28))
+  )
+);
+@use "bootstrap/scss/root" with (
+  $root-tokens: (
+    --border-color: light-dark(rgba(24, 22, 19, 0.14), rgba(244, 241, 234, 0.14)),
+    --body-font-family: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    --font-mono: "'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace"
+  )
+);
+@use "bootstrap/scss/content/reboot";
+@use "bootstrap/scss/helpers/visually-hidden";
+@use "colors-att";
+@use "components-att";

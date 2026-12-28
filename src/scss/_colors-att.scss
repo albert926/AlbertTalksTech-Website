@@ -1,0 +1,76 @@
+// ==========================================================================
+// AlbertTalksTech — Sky & Beacon Editorial Lab Color System
+// Powered by Bootstrap 6 oklch() scales. Zero indigo/purple on dark.
+// Never defines --bg (Bootstrap 6 registers @property --bg { inherits: false }).
+// ==========================================================================
+
+@layer root {
+  :root,
+  :host {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    // Neutral aliases tied straight to Bootstrap 6 warm Editorial Lab tokens
+    --surface: var(--bg-1);
+    --surface-alt: var(--bg-2);
+    --label: var(--fg-body);
+    --label-secondary: var(--fg-3);
+    --separator: var(--border-muted);
+    --bar-bg: light-dark(#f7f5f0, #131210);
+    --system-red: light-dark(var(--red-700), var(--red-300));
+
+    // Self-hosted Editorial Lab typography (Newsreader Variable + IBM Plex Sans + IBM Plex Mono)
+    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+    --font-mono-stack: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+    --radius-media: 6px;
+    --radius-panel: 8px;
+    --radius-control: 6px;
+    --att-max-width: 1120px;
+
+    // Default: Sky & Beacon (aviation sky blue + airfield teal + beacon orange)
+    --accent-1: light-dark(var(--blue-600), var(--blue-400));
+    --accent-2: light-dark(var(--teal-600), var(--teal-400));
+    --accent-pop: light-dark(var(--orange-600), var(--orange-400));
+    --accent-1-text: light-dark(var(--blue-700), var(--blue-300));
+    --accent-2-text: light-dark(var(--teal-800), var(--teal-300));
+    --accent-pop-text: light-dark(var(--orange-800), var(--orange-300));
+    --on-accent-1: light-dark(#ffffff, #0a1420);
+
+    // Sync Bootstrap 6 semantic theme tokens with active palette
+    --primary-base: var(--accent-1);
+    --primary-bg: var(--accent-1);
+    --primary-fg: var(--accent-1-text);
+    --primary-bg-subtle: color-mix(in oklch, var(--accent-1) 12%, transparent);
+    --primary-border: color-mix(in oklch, var(--accent-1) 45%, transparent);
+    --primary-contrast: var(--on-accent-1);
+    --accent-base: var(--accent-2);
+    --accent-bg: var(--accent-2);
+    --accent-fg: var(--accent-2-text);
+    --focus-ring-color: color-mix(in oklch, var(--accent-1) 55%, transparent);
+
+    --accent-1-soft: color-mix(in oklch, var(--accent-1) 13%, transparent);
+    --accent-2-soft: color-mix(in oklch, var(--accent-2) 13%, transparent);
+    --accent-pop-soft: color-mix(in oklch, var(--accent-pop) 16%, transparent);
+
+    --scrollbar-track: var(--bg-body);
+    --scrollbar-thumb: light-dark(#8d867a, #5c564c);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    accent-color: var(--accent-1);
+  }
+
+  @media (prefers-contrast: more) {
+    :root,
+    :host {
+      --separator: light-dark(rgba(0, 0, 0, 0.36), rgba(255, 255, 255, 0.38));
+      --label-secondary: light-dark(#24201b, #e8e4dc);
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alberttalkstech",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-28",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  "vars": {
+    "FROM_EMAIL": "noreply@alberttalkstech.com",
+    "TO_EMAIL": "albert@alberttalkstech.com"
+  }
+}

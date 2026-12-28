@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        var qp = new URLSearchParams(location.search);
+        var qScheme = qp.get("scheme");
+        var savedScheme = (qScheme === "light" || qScheme === "dark") ? qScheme : localStorage.getItem("color-scheme");
+        if (savedScheme === "light" || savedScheme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+          document.documentElement.dataset.bsTheme = savedScheme;
+        }
+      } catch (e) {}
+    </script>
+    <meta name="description" content="Albert's Canon EOS R photography gallery featuring planes, birds, and fireworks with EXIF data and real RAW vs. final edit comparisons.">
+    <title>Photos | AlbertTalksTech</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6fa8'/%3E%3Cpath d='M16 36l14-6 8-14h4l-3 14 11 4v4l-11 1-4 11h-4l-1-11-14-3z' fill='%23f7f5f0'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./scss/styles.scss">
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="./index.html" aria-label="AlbertTalksTech Home">AlbertTalksTech</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./photos.html" aria-current="page">Photos</a>
+          <a href="./guides.html">Guides</a>
+          <a href="./homelab.html">Homelab</a>
+          <a href="./builds.html">Builds</a>
+          <a href="./ask.html">Ask</a>
+        </nav>
+
+        <div class="nav-controls">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            aria-label="Switch light or dark mode"
+            title="Toggle Light or Dark mode"
+          >
+            <span class="theme-state theme-state-to-dark">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+              </svg>
+              <span class="visually-hidden">Switch to dark mode</span>
+            </span>
+            <span class="theme-state theme-state-to-light">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <span class="visually-hidden">Switch to light mode</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-intro container">
+        <div class="page-crumb mono">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Photos</span>
+        </div>
+        <h1 class="page-title">Planes, birds, and fireworks.</h1>
+        <p class="page-lead">Twelve Canon EOS R frames shot across Hong Kong and Xiamen, uniformly cropped to 16:9 with embedded EXIF and copyright metadata.</p>
+      </div>
+
+      <section id="photos" class="section section-photos container" aria-labelledby="photos-title">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="photos-title" class="section-title">Gallery</h2>
+            <p class="section-lead">Browse the fanned arch, open the grid, or scrub the filmstrip. Select any frame for Canon EOS R camera settings.</p>
+          </div>
+
+          <div class="photos-controls">
+            <div class="underline-tabs" role="group" aria-label="Filter photos by category">
+              <button type="button" class="tab-btn is-active" data-photo-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="tab-btn" data-photo-filter="planes" aria-pressed="false">Planes</button>
+              <button type="button" class="tab-btn" data-photo-filter="birds" aria-pressed="false">Birds</button>
+              <button type="button" class="tab-btn" data-photo-filter="fireworks" aria-pressed="false">Fireworks</button>
+            </div>
+
+            <lg-segmented id="gallery-view-seg" class="lg-view-seg" value="arch" label="Gallery view">
+              <button value="arch">Arch</button>
+              <button value="grid">Grid</button>
+              <button value="strip">Strip</button>
+            </lg-segmented>
+          </div>
+        </div>
+
+        <div id="arch-gallery" class="arch-gallery" aria-label="Fanned photo arch gallery">
+          <div id="arch-stage" class="arch-stage"></div>
+          <div class="arch-footer">
+            <div class="arch-meta">
+              <h3 id="arch-title" class="arch-title">Disney A320 Over Qingshui Temple</h3>
+              <span id="arch-exif" class="photo-exif-tag mono">24mm, f/4.0</span>
+            </div>
+            <div class="arch-actions">
+              <button type="button" id="arch-inspect" class="control-btn-sm">Inspect EXIF</button>
+              <button type="button" id="arch-prev" class="icon-btn" aria-label="Previous photo in arch">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" id="arch-next" class="icon-btn" aria-label="Next photo in arch">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="photo-grid" class="photo-grid" aria-live="polite" hidden></div>
+
+        <div id="filmstrip-view" class="filmstrip-view" hidden>
+          <div class="filmstrip-stage" data-lg-backdrop="#filmstrip-main-img">
+            <img id="filmstrip-main-img" src="./assets/photos/web/disney-a320-qingshui-temple.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            <div class="filmstrip-scrim">
+              <div>
+                <h3 id="filmstrip-title" class="filmstrip-title">Disney A320 Over Qingshui Temple</h3>
+                <p id="filmstrip-story" class="filmstrip-story"></p>
+              </div>
+              <lg-button id="filmstrip-inspect" class="lg-photo-btn" radius="999" blur="1" refraction="16">Inspect EXIF</lg-button>
+            </div>
+          </div>
+          <div id="filmstrip-bar" class="filmstrip-bar" role="group" aria-label="Select photo from filmstrip"></div>
+        </div>
+
+        <div class="compare-block" id="raw-compare" aria-labelledby="compare-title">
+          <div class="compare-head">
+            <div class="compare-head-copy">
+              <h3 id="compare-title" class="sub-heading-lg">RAW vs. final edit</h3>
+              <p class="compare-lead">Drag the divider to compare the unedited Canon EOS R RAW frame with the finished Camera Raw edit.</p>
+            </div>
+            <div class="underline-tabs compact-tabs" role="group" aria-label="Choose comparison photo">
+              <button type="button" class="tab-btn is-active" data-compare-id="cathay-a350-climbout" aria-pressed="true">Cathay A350</button>
+              <button type="button" class="tab-btn" data-compare-id="victoria-harbour-fireworks" aria-pressed="false">Harbour Fireworks</button>
+              <button type="button" class="tab-btn" data-compare-id="bali-myna-perch" aria-pressed="false">Bali Myna</button>
+              <button type="button" class="tab-btn" data-compare-id="emirates-a380-dusk" aria-pressed="false">Emirates A380</button>
+            </div>
+          </div>
+
+          <div class="compare-stage" id="compare-stage" style="--pos: 52%;" data-lg-backdrop="#compare-after-img">
+            <img id="compare-after-img" src="./assets/photos/web/cathay-a350-climbout.jpg" alt="Edited final color grade of Cathay A350-1000 Climbout" width="1920" height="1080" loading="lazy" decoding="async">
+            <div class="compare-before" aria-hidden="true">
+              <img id="compare-before-img" src="./assets/photos/web/cathay-a350-climbout-raw.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            </div>
+            <lg-panel class="compare-tag compare-tag-left lg-photo-pill mono" radius="999" blur="1" refraction="14" aria-hidden="true">RAW</lg-panel>
+            <lg-panel class="compare-tag compare-tag-right lg-photo-pill mono" radius="999" blur="1" refraction="14" aria-hidden="true">Edited</lg-panel>
+            <div class="compare-divider" aria-hidden="true">
+              <span class="compare-knob photo-tag-solid">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5"></path>
+                </svg>
+              </span>
+            </div>
+            <input type="range" id="compare-range" class="compare-range" min="5" max="95" value="52" aria-label="Drag to compare unedited RAW and edited photo">
+          </div>
+        </div>
+
+        <div class="guide-callout">
+          <div class="guide-callout-copy">
+            <strong>Want to build this slider or arch carousel on your own site?</strong>
+            <span>Check out the live interactive tutorials with copy-and-paste HTML, CSS, and JavaScript.</span>
+          </div>
+          <a class="att-btn att-btn-primary" href="./guides.html">Open Code Guides</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <div class="footer-left">
+        <span class="footer-brand">AlbertTalksTech</span>
+        <a class="footer-email mono" href="mailto:albert@alberttalkstech.com">albert@alberttalkstech.com</a>
+      </div>
+      <nav class="site-footer-nav" aria-label="Footer navigation">
+        <a href="./index.html">Home</a>
+        <a href="./guides.html">Guides</a>
+        <a href="./homelab.html">Homelab</a>
+        <a href="./builds.html">Builds</a>
+        <a href="./ask.html">Ask</a>
+        <a class="footer-top" href="#top">Top &uarr;</a>
+      </nav>
+      <div class="footer-legal">
+        <p>&copy; 2026 AlbertTalksTech. Photos are licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> (credit required, non-commercial sharing only, no edits or cropping; ask before any commercial use). Code snippets and server configs are <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licensed</a>.</p>
+      </div>
+    </footer>
+
+    <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox-toolbar">
+        <div class="lightbox-meta-top photo-tag-solid">
+          <span id="lightbox-category" class="lightbox-cat">Planes</span>
+          <span id="lightbox-counter" class="mono lightbox-count">1 / 12</span>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" id="lightbox-prev" class="icon-btn photo-tag-solid" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button type="button" id="lightbox-next" class="icon-btn photo-tag-solid" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+          <form method="dialog">
+            <button type="submit" id="lightbox-close" class="icon-btn photo-tag-solid" aria-label="Close photo viewer" autofocus>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightbox-img" alt="">
+      </div>
+
+      <div class="lightbox-info">
+        <div class="lightbox-copy">
+          <h1 id="lightbox-title" class="lightbox-title">Photo title</h1>
+          <p id="lightbox-story" class="lightbox-story"></p>
+        </div>
+        <dl id="lightbox-exif" class="exif-grid"></dl>
+      </div>
+    </dialog>
+  </body>
+</html>

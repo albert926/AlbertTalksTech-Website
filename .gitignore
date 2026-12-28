@@ -1,0 +1,16 @@
+node_modules/
+.parcel-cache/
+.wrangler/
+dist/
+.env
+.dev.vars
+*.log
+.DS_Store
+
+# Keep original large camera RAWs local (web JPGs in src/assets/photos/web/ are tracked)
+*.CR3
+*.cr3
+*.dng
+*.DNG
+*.xmp
+*.acr
