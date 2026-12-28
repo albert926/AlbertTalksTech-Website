@@ -76,7 +76,7 @@
             </p>
 
             <div class="hero-actions">
-              <a class="att-btn att-btn-primary" href="./photos.html">See the photos</a>
+              <a class="att-btn att-btn-primary" href="#photos">See the photos</a>
               <a class="hero-text-link" href="./guides.html">Code guides</a>
             </div>
 
@@ -158,46 +158,99 @@
         </div>
       </section>
 
-      <!-- SECTION 01: FEATURED MIX PREVIEW (Planes · Fireworks · Birds) -->
-      <section id="featured-frames" class="section container" aria-labelledby="featured-title">
+      <!-- SECTION 01: INTERACTIVE PHOTO GALLERY + RAW VS. FINAL EDIT SLIDER -->
+      <section id="photos" class="section section-photos container" aria-labelledby="photos-title">
         <div class="section-head">
           <div class="section-head-copy">
-            <h2 id="featured-title" class="section-title">Planes, birds, and fireworks</h2>
-            <p class="section-lead">Three starting points from the Canon EOS R gallery. Open the full Photos page for all 12 frames, EXIF specs, and the RAW vs. final edit slider.</p>
+            <h2 id="photos-title" class="section-title">Planes, birds, and fireworks</h2>
+            <p class="section-lead">Swipe or click through the fanned arch, switch to Grid or Strip, or drag the RAW vs. final edit slider below.</p>
           </div>
-          <a class="hero-text-link" href="./photos.html">Open full gallery &rarr;</a>
+
+          <div class="photos-controls">
+            <div class="underline-tabs" role="group" aria-label="Filter photos by category">
+              <button type="button" class="tab-btn is-active" data-photo-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="tab-btn" data-photo-filter="planes" aria-pressed="false">Planes</button>
+              <button type="button" class="tab-btn" data-photo-filter="birds" aria-pressed="false">Birds</button>
+              <button type="button" class="tab-btn" data-photo-filter="fireworks" aria-pressed="false">Fireworks</button>
+            </div>
+
+            <lg-segmented id="gallery-view-seg" class="lg-view-seg" value="arch" label="Gallery view">
+              <button value="arch">Arch</button>
+              <button value="grid">Grid</button>
+              <button value="strip">Strip</button>
+            </lg-segmented>
+          </div>
         </div>
 
-        <div class="home-trio">
-          <a class="home-trio-card" href="./photos.html#planes">
-            <div class="home-trio-media">
-              <img src="./assets/photos/web/disney-a320-qingshui-temple.jpg" alt="China Eastern Airbus A320 in blue Shanghai Disney Resort livery flying low over Qingshui Temple in Xiamen" width="1920" height="1080" loading="lazy" decoding="async">
+        <div id="arch-gallery" class="arch-gallery" aria-label="Fanned photo arch gallery">
+          <div id="arch-stage" class="arch-stage"></div>
+          <div class="arch-footer">
+            <div class="arch-meta">
+              <h3 id="arch-title" class="arch-title">Disney A320 Over Qingshui Temple</h3>
+              <span id="arch-exif" class="photo-exif-tag mono">24mm, f/4.0</span>
             </div>
-            <div class="home-trio-meta">
-              <h3 class="home-trio-title">Plane Spotting</h3>
-              <span class="home-trio-cat mono">7 frames</span>
+            <div class="arch-actions">
+              <button type="button" id="arch-inspect" class="control-btn-sm">Inspect EXIF</button>
+              <button type="button" id="arch-prev" class="icon-btn" aria-label="Previous photo in arch">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" id="arch-next" class="icon-btn" aria-label="Next photo in arch">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
             </div>
-          </a>
+          </div>
+        </div>
 
-          <a class="home-trio-card" href="./photos.html#fireworks">
-            <div class="home-trio-media">
-              <img src="./assets/photos/web/victoria-harbour-fireworks.jpg" alt="Pink and crimson National Day fireworks bursting above Victoria Harbour and the Hong Kong skyline" width="1920" height="1080" loading="lazy" decoding="async">
-            </div>
-            <div class="home-trio-meta">
-              <h3 class="home-trio-title">Harbour Fireworks</h3>
-              <span class="home-trio-cat mono">3.2s night</span>
-            </div>
-          </a>
+        <div id="photo-grid" class="photo-grid" aria-live="polite" hidden></div>
 
-          <a class="home-trio-card" href="./photos.html#birds">
-            <div class="home-trio-media">
-              <img src="./assets/photos/web/bali-myna-perch.jpg" alt="White Bali Myna with bright cobalt blue eye patch perched on a branch" width="1920" height="1080" loading="lazy" decoding="async">
+        <div id="filmstrip-view" class="filmstrip-view" hidden>
+          <div class="filmstrip-stage" data-lg-backdrop="#filmstrip-main-img">
+            <img id="filmstrip-main-img" src="./assets/photos/web/disney-a320-qingshui-temple.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            <div class="filmstrip-scrim">
+              <div>
+                <h3 id="filmstrip-title" class="filmstrip-title">Disney A320 Over Qingshui Temple</h3>
+                <p id="filmstrip-story" class="filmstrip-story"></p>
+              </div>
+              <lg-button id="filmstrip-inspect" class="lg-photo-btn" radius="999" blur="1" refraction="16">Inspect EXIF</lg-button>
             </div>
-            <div class="home-trio-meta">
-              <h3 class="home-trio-title">Bird Photography</h3>
-              <span class="home-trio-cat mono">4 frames</span>
+          </div>
+          <div id="filmstrip-bar" class="filmstrip-bar" role="group" aria-label="Select photo from filmstrip"></div>
+        </div>
+
+        <div class="compare-block" id="raw-compare" aria-labelledby="compare-title">
+          <div class="compare-head">
+            <div class="compare-head-copy">
+              <h3 id="compare-title" class="sub-heading-lg">RAW vs. final edit</h3>
+              <p class="compare-lead">Drag the divider to compare the unedited Canon EOS R RAW frame with the finished Camera Raw edit.</p>
             </div>
-          </a>
+            <div class="underline-tabs compact-tabs" role="group" aria-label="Choose comparison photo">
+              <button type="button" class="tab-btn is-active" data-compare-id="cathay-a350-climbout" aria-pressed="true">Cathay A350</button>
+              <button type="button" class="tab-btn" data-compare-id="victoria-harbour-fireworks" aria-pressed="false">Harbour Fireworks</button>
+              <button type="button" class="tab-btn" data-compare-id="bali-myna-perch" aria-pressed="false">Bali Myna</button>
+              <button type="button" class="tab-btn" data-compare-id="emirates-a380-dusk" aria-pressed="false">Emirates A380</button>
+            </div>
+          </div>
+
+          <div class="compare-stage" id="compare-stage" style="--pos: 52%;" data-lg-backdrop="#compare-after-img">
+            <img id="compare-after-img" src="./assets/photos/web/cathay-a350-climbout.jpg" alt="Edited final color grade of Cathay A350-1000 Climbout" width="1920" height="1080" loading="lazy" decoding="async">
+            <div class="compare-before" aria-hidden="true">
+              <img id="compare-before-img" src="./assets/photos/web/cathay-a350-climbout-raw.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            </div>
+            <lg-panel class="compare-tag compare-tag-left lg-photo-pill mono" radius="999" blur="1" refraction="14" aria-hidden="true">RAW</lg-panel>
+            <lg-panel class="compare-tag compare-tag-right lg-photo-pill mono" radius="999" blur="1" refraction="14" aria-hidden="true">Edited</lg-panel>
+            <div class="compare-divider" aria-hidden="true">
+              <span class="compare-knob photo-tag-solid">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5"></path>
+                </svg>
+              </span>
+            </div>
+            <input type="range" id="compare-range" class="compare-range" min="5" max="95" value="52" aria-label="Drag to compare unedited RAW and edited photo">
+          </div>
         </div>
       </section>
 
