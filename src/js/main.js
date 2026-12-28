@@ -1202,3 +1202,83 @@ renderQa();
 hydrateCodeBoxes();
 initGuideDemos(CONTENT.photos);
 globeCtrl = document.getElementById("flight-globe") ? initFlightGlobe({ reducedMotionQuery }) : null;
+
+/* ------------------------------------------------------------------------
+   8. Editorial Scroll Motion (HKIS-inspired progressive reveals + progress bar)
+   ------------------------------------------------------------------------ */
+function initScrollMotion() {
+  // Subtle hairline reading progress bar tucked under the sticky header
+  const header = document.querySelector(".site-header");
+  if (header && !document.getElementById("scroll-progress")) {
+    const bar = document.createElement("div");
+    bar.id = "scroll-progress";
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    header.append(bar);
+
+    if (!CSS.supports("animation-timeline", "scroll()")) {
+      let ticking = false;
+      const syncBar = () => {
+        ticking = false;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        bar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max))})`;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(syncBar);
+        }
+      }, { passive: true });
+      syncBar();
+    }
+  }
+
+  if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) return;
+
+  const targets = document.querySelectorAll([
+    ".section-head",
+    ".compare-block",
+    ".editorial-banner-inner",
+    ".topic-dir-row",
+    ".link-row",
+    ".topo-node",
+    ".topo-mesh-bar",
+    ".guide-article",
+    ".form-panel",
+    ".guide-callout",
+    ".workbench-figure"
+  ].join(", "));
+
+  const vh = window.innerHeight || 900;
+  const toObserve = [];
+
+  targets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    // Never hide elements already visible above the fold on initial paint
+    if (rect.top > vh * 0.94) {
+      el.classList.add("reveal-ready");
+      // Gentle stagger for sibling rows/nodes inside the same parent
+      const siblings = [...(el.parentElement?.children || [])].filter((c) => c.matches(el.tagName));
+      const idx = siblings.indexOf(el);
+      if (idx > 0 && idx < 6) {
+        el.style.setProperty("--reveal-delay", `${idx * 55}ms`);
+      }
+      toObserve.push(el);
+    }
+  });
+
+  if (!toObserve.length) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-revealed");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+
+  toObserve.forEach((el) => io.observe(el));
+}
+
+initScrollMotion();

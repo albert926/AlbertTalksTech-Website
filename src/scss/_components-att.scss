@@ -156,6 +156,196 @@
     transform: translateZ(0);
   }
 
+  // Hairline scroll progress bar along bottom edge of header
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-pop));
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: att-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @keyframes att-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  // HKIS-inspired full-width scrolling visual showcase banner
+  .editorial-banner {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(360px, 48vw, 520px);
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--separator);
+    border-bottom: 1px solid var(--separator);
+    background: #131210;
+  }
+
+  .editorial-banner-media {
+    position: absolute;
+    inset: -14% 0;
+    pointer-events: none;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .editorial-banner-media img {
+        animation: att-banner-parallax linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+
+      .hero-frame > img {
+        animation: att-hero-settle linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+
+  @keyframes att-banner-parallax {
+    from { transform: translateY(-7%) scale(1.06); }
+    to { transform: translateY(7%) scale(1.06); }
+  }
+
+  @keyframes att-hero-settle {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+
+  .editorial-banner-scrim {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-block: clamp(52px, 7vw, 88px);
+    background: linear-gradient(
+      95deg,
+      rgba(15, 14, 12, 0.86) 0%,
+      rgba(15, 14, 12, 0.66) 55%,
+      rgba(15, 14, 12, 0.34) 100%
+    );
+  }
+
+  .editorial-banner-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 640px;
+    color: #f7f5f0;
+  }
+
+  .editorial-banner-kicker {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #f3c192;
+  }
+
+  .editorial-banner-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+    color: #f7f5f0;
+  }
+
+  .editorial-banner-copy {
+    margin: 0;
+    font-size: 1.04rem;
+    line-height: 1.58;
+    color: #dfd9cd;
+    max-width: 52ch;
+  }
+
+  .editorial-banner-actions {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .editorial-banner-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #f7f5f0;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--accent-pop);
+    padding-bottom: 2px;
+    transition: opacity 0.14s ease;
+
+    &:hover {
+      opacity: 0.84;
+    }
+  }
+
+  // Hero entrance & progressive below-the-fold scroll reveals
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-title,
+    .hero-subtitle,
+    .hero-actions,
+    .hero-socials,
+    .globe-stage {
+      animation: att-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-subtitle { animation-delay: 60ms; }
+    .hero-actions { animation-delay: 110ms; }
+    .hero-socials { animation-delay: 160ms; }
+    .globe-stage { animation-delay: 120ms; }
+
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-ready.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes att-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   // Dark Liquid Glass surface for photo overlays & lightbox chrome
   .photo-tag-solid {
     background: var(--glass-dark-bg);
