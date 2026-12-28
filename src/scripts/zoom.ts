@@ -73,9 +73,14 @@ export function initZoomShowcase(
   let currentRaw = 0;
   let rafId = 0;
 
+  let nearViewport = false;
   function ensureLoaded(idx: number) {
+    if (!nearViewport) return;
     const im = imgs[idx];
-    if (im && !im.src && ordered[idx]) im.src = ordered[idx].src;
+    const p = ordered[idx];
+    if (im && !im.src && p) {
+      im.src = window.innerWidth <= 900 && p.midSrc ? p.midSrc : p.src;
+    }
   }
 
   function measure() {
@@ -261,11 +266,19 @@ export function initZoomShowcase(
   nextBtn?.addEventListener("click", () => scrollToIndex(Math.max(0, shownIndex) + 1));
 
   measure();
-  ensureLoaded(0);
-  ensureLoaded(1);
   targetRaw = readTargetRaw();
   currentRaw = targetRaw;
   render(currentRaw);
+
+  const io = new IntersectionObserver(([entry]) => {
+    if (entry?.isIntersecting) {
+      nearViewport = true;
+      ensureLoaded(Math.max(0, shownIndex));
+      ensureLoaded(Math.max(0, shownIndex) + 1);
+      render(currentRaw);
+    }
+  }, { rootMargin: "400px 0px" });
+  io.observe(root);
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", () => {

@@ -24,24 +24,26 @@ const patch = PHOTO_I18N[locale];
 const catLabel = (cat: string) =>
   cat === "planes" ? c.catPlanes : cat === "birds" ? c.catBirds : c.catFireworks;
 
-const lightboxData = await Promise.all(
-  PHOTOS.map(async (p) => {
-    const opt = await getImage({ src: p.image, width: 1920, format: "webp", quality: 84 });
-    return {
-      id: p.id,
-      src: opt.src,
-      originalUrl: p.originalUrl,
-      alt: p.alt,
-      title: patch?.[p.id]?.title ?? p.title,
-      category: p.category,
-      categoryLabel: catLabel(p.category),
-      city: p.city,
-      location: patch?.[p.id]?.location ?? p.location,
-      story: patch?.[p.id]?.story ?? p.story,
-      exif: p.exif
-    };
-  })
-);
+  const lightboxData = await Promise.all(
+    PHOTOS.map(async (p) => {
+      const opt = await getImage({ src: p.image, width: 1920, format: "webp", quality: 82 });
+      const mid = await getImage({ src: p.image, width: 1000, format: "webp", quality: 78 });
+      return {
+        id: p.id,
+        src: opt.src,
+        midSrc: mid.src,
+        originalUrl: p.originalUrl,
+        alt: p.alt,
+        title: patch?.[p.id]?.title ?? p.title,
+        category: p.category,
+        categoryLabel: catLabel(p.category),
+        city: p.city,
+        location: patch?.[p.id]?.location ?? p.location,
+        story: patch?.[p.id]?.story ?? p.story,
+        exif: p.exif
+      };
+    })
+  );
 
 const compareData = await Promise.all(
   COMPARE_PHOTOS.map(async (p) => {
@@ -132,6 +134,7 @@ const spanClass = (idx: number) =>
               widths={[480, 800, 1200]}
               sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 45vw"
               loading={idx < 2 ? "eager" : "lazy"}
+              fetchpriority={idx === 0 ? "high" : "auto"}
             />
           </div>
           <div class="gallery-tile-info">

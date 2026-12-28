@@ -21,7 +21,7 @@ const t = pickDict(commonDict, locale);
     aria-haspopup="true"
     aria-expanded="false"
     aria-controls="lang-menu"
-    aria-label={t.langMenuLabel}
+    aria-label={`${current.short}, ${t.langMenuLabel}`}
   >
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9"></circle>

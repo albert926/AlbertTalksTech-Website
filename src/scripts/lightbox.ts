@@ -4,6 +4,7 @@ import { showToast } from "./toast";
 export interface LightboxPhotoData {
   id: string;
   src: string;
+  midSrc?: string;
   originalUrl: string;
   alt: string;
   title: string;

@@ -1,39 +1,45 @@
 # How to Edit & Host AlbertTalksTech
 
-Multi-page personal showcase in **Sky & Beacon — Editorial Lab**, built with **Bootstrap 6 (`oklch()` color system)** and **Parcel**. Outputs a plain static `dist/` folder for your homelab (Caddy, Nginx, or Docker) or GitHub Pages.
+Built with **Astro**, typed **8-language i18n**, and responsive **AVIF / WebP** photography powered by `sharp`. Static output goes into `dist/` and deploys to both your Cloudflare Worker and your homelab (`server.mjs`).
 
-## 1. Run Locally & Build
-- Live dev server (all 6 pages):
-  ```bash
-  npm start
-  ```
-- Build static output into `dist/`:
-  ```bash
-  npm run build
-  ```
+## 1. Run, Check, and Build
+- Dev server: `npm run dev`
+- Type and Astro checks: `npm run check`
+- Build static output to `dist/`: `npm run build`
+- Build and serve locally on port 4100: `npm run preview`
+- Check internal links after building: `node tools/check-links.mjs`
+- Deploy to Cloudflare Workers: `npm run deploy`
 
-## 2. Site Pages
-- `src/index.html` — Home hero, 3D Antarctica flight globe, featured photo trio, topic directory, and links.
-- `src/photos.html` — Full 12-photo Canon EOS R gallery (`Planes`, `Birds`, `Fireworks`) with Arch/Grid/Strip views, EXIF lightbox, and real RAW vs. Final Edit compare slider.
-- `src/guides.html` — Interactive code & server tutorials with live demos and copy-and-paste code boxes (RAW compare slider, fanned arch carousel, scroll-snap carousel, copy button, and Caddy/Docker/Nginx/RAW backup configs).
-- `src/homelab.html` — Desk mini-rack overview, interactive service inspector, and copy-and-paste server configs.
-- `src/builds.html` — About Albert, 3D printing & hardware tabs, and copy-and-paste ESP32 starter sketch.
-- `src/ask.html` — Filterable Q&A accordion, Ask Albert form, and social links.
+## 2. Where Content Lives
+- **Photos & EXIF:** `src/data/photos.ts` (web JPGs live in `src/assets/photos/web/`, untouched original URLs are imported with `?url` so EXIF stays intact, RAW files stay local in `src/assets/photos/` and are gitignored).
+- **Homelab nodes:** `src/data/homelab.ts`
+- **Builds (Now / Next, 3D printing & hardware tabs):** `src/data/builds.ts`
+- **FAQ items:** `src/data/qa.ts`
+- **Social links & creator metadata:** `src/data/socials.ts`
 
-## 3. Photos & EXIF Metadata
-- Web-ready `1920x1080` (16:9) exports live inside `src/assets/photos/web/` with embedded camera EXIF, copyright metadata, and a subtle `© AlbertTalksTech` watermark.
-- `.parcelrc` disables Parcel's default JPEG optimizer so `npm run build` keeps all EXIF and copyright metadata intact in `dist/`.
-- Original RAW (`.CR3`, `.dng`, `.xmp`, `.acr`) files remain untouched inside `src/assets/photos/`.
+## 3. Adding or Editing Translations (8 Languages)
+Supported locales: `en`, `zh-Hant`, `zh-Hans`, `ja`, `ko`, `es`, `fr`, `de`.
+- **UI strings:** `src/i18n/dict/*.ts` (`common`, `home`, `photos`, `homelab`, `builds`, `guides`, `ask`). TypeScript enforces that every locale has the exact same keys as `en`.
+- **Content overlays (photos, homelab, builds, FAQ):** `src/i18n/content/*.ts`.
+- **Copy rule:** keep Albert's first-person voice. Avoid AI filler, em dashes, semicolons, and invented stats.
 
-## 4. Customize Content & Code Snippets
-- **Photos, EXIF, homelab notes, Q&As:** Edit `src/js/content.js`.
-- **Code tutorials, server configs, and copy boxes:** Edit `src/js/guides.js`.
-- **Warm paper & charcoal ground:** Configured inside `src/scss/styles.scss` (`$theme-bgs`, `$theme-fgs`, `$theme-borders`).
-- **Email / contact form (`worker/index.js` + `wrangler.jsonc`):** The Ask form posts to `/api/ask`, which sends from `noreply@alberttalkstech.com` to `albert@alberttalkstech.com` and emails a confirmation if the sender enters an email address.
-  - **iCloud+ Custom Email Domain (App-Specific Password):**
-    ```powershell
-    npx wrangler secret put ICLOUD_USER          # your primary Apple ID email (e.g. albertwu926@icloud.com)
-    npx wrangler secret put ICLOUD_APP_PASSWORD  # xxxx-xxxx-xxxx-xxxx from account.apple.com
-    npx wrangler deploy
-    ```
-  - Make sure `noreply@alberttalkstech.com` is created as an address under your iCloud+ Custom Email Domain (or change `FROM_EMAIL` in `wrangler.jsonc` to `albert@alberttalkstech.com`).
+## 4. Adding a Photo
+1. Export a 16:9 JPG (`1920x1080`) with EXIF intact into `src/assets/photos/web/`.
+2. Import both the default asset and its `?url` variant in `src/data/photos.ts`, then append a `PhotoItem`.
+3. Optionally add localized `title`, `location`, and `story` entries under each locale in `src/i18n/content/photos.ts`.
+4. Run `npm run check && npm run build`.
+
+## 5. Switching or Removing the Temporary Design Switcher
+This remake ships three switchable designs on the same markup:
+- `flightdeck` (default, dark-first cinematic HUD)
+- `editorial` (warm paper & charcoal serif)
+- `neo` (light-first bold bento with ink borders)
+
+Preview any design via the floating bottom-left switcher or `?design=flightdeck|editorial|neo`.
+Once you pick a final design:
+1. Delete `src/components/DesignSwitcher.astro` and its import in `src/layouts/Base.astro`.
+2. Remove the unused two files under `src/styles/designs/` and their imports in `Base.astro`.
+3. Lock `data-design` in `Base.astro` (and remove the design switcher logic from `src/scripts/prefs.ts`).
+
+## 6. Ask Form Backend
+`POST /api/ask` is handled by `worker/index.js` (Cloudflare) and `server.mjs` (homelab). Accepted `topic` values are `"Aviation"`, `"Homelab"`, `"3D & Hardware"`, and `"General"`.
