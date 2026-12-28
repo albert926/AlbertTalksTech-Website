@@ -225,43 +225,128 @@ function mountCornerSpotter(wrap) {
 }
 
 // ========================================================================
-// SCENE 3: VHHH ADS-B APPROACH RADAR ARC
+// SCENE 3: VHHH ADS-B APPROACH RADAR SCOPE (6 LIVE TRACKS + PHOSPHOR SWEEP)
 // ========================================================================
 function mountRadarScope(wrap) {
+  const tracks = [
+    { call: "CPA888", type: "A35K", alt: "FL120", x0: -490, y0: -255, x1: -155, y1: -48 },
+    { call: "UAE380", type: "A388", alt: "07R",   x0: -430, y0: 210,  x1: -120, y1: 18 },
+    { call: "CXA821", type: "B738", alt: "4500",  x0: -220, y0: -340, x1: -310, y1: -120 },
+    { call: "CES507", type: "A320", alt: "07C",   x0: -520, y0: 42,   x1: -210, y1: -12 },
+    { call: "CPA252", type: "B77W", alt: "CLIMB", x0: -115, y0: -14,  x1: -460, y1: -140 },
+    { call: "HKE604", type: "A21N", alt: "3200",  x0: -350, y0: 330,  x1: -160, y1: 145 }
+  ];
+
+  // Radial azimuth spokes + degree labels around the western approach sector
+  const spokes = [-60, -30, 0, 30, 60].map((deg) => {
+    const rad = (deg * Math.PI) / 180;
+    const x2 = (-Math.cos(rad) * 520).toFixed(1);
+    const y2 = (Math.sin(rad) * 520).toFixed(1);
+    const lx = (-Math.cos(rad) * 538).toFixed(1);
+    const ly = (Math.sin(rad) * 538).toFixed(1);
+    const hdg = (270 + deg + 360) % 360;
+    return `
+      <line class="radar-spoke" x1="0" y1="0" x2="${x2}" y2="${y2}" />
+      <text class="flight-waypoints" x="${lx}" y="${ly}" text-anchor="middle">${String(hdg).padStart(3, "0")}°</text>
+    `;
+  }).join("");
+
+  const trackMarkup = tracks.map((tr, i) => `
+    <g id="radar-trk-${i}" class="radar-blip">
+      <circle class="radar-dot-trail" id="radar-d1-${i}" r="1.4" />
+      <circle class="radar-dot-trail" id="radar-d2-${i}" r="1.2" opacity="0.65" />
+      <circle class="radar-dot-trail" id="radar-d3-${i}" r="1.0" opacity="0.38" />
+      <g id="radar-ac-${i}">
+        <circle class="radar-ping" r="11" fill="none" />
+        <line id="radar-vec-${i}" class="radar-vec" x1="0" y1="0" x2="18" y2="0" />
+        <rect x="-4" y="-4" width="8" height="8" fill="none" />
+        <line class="radar-leader" x1="4" y1="-4" x2="14" y2="-12" />
+        <text class="flight-waypoints radar-tag" x="17" y="-13">${tr.call} · ${tr.type}</text>
+        <text class="flight-waypoints radar-sub" x="17" y="-3">${tr.alt}</text>
+      </g>
+    </g>
+  `).join("");
+
   wrap.innerHTML = `
     <svg class="flight-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet">
-      <g transform="translate(1380, 450)">
-        <circle class="flight-corridor" r="180" fill="none" />
-        <circle class="flight-corridor" r="320" fill="none" />
-        <circle class="flight-corridor" r="460" fill="none" />
-        <line id="radar-sweep" class="spotter-sightline" x1="0" y1="0" x2="-460" y2="0" />
+      <defs>
+        <linearGradient id="radar-wedge-grad" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <g transform="translate(1375, 450)">
+        <!-- Concentric ADS-B range rings -->
+        <circle class="flight-corridor" r="120" fill="none" />
+        <circle class="flight-corridor" r="245" fill="none" />
+        <circle class="flight-corridor" r="380" fill="none" />
+        <circle class="flight-corridor" r="520" fill="none" />
+        ${spokes}
+
+        <!-- Parallel VHHH 07R/25L & 07C/25C runway strips near center -->
+        <g class="radar-runways" transform="rotate(-17)">
+          <line x1="-55" y1="-6" x2="20" y2="-6" />
+          <line x1="-55" y1="6" x2="20" y2="6" />
+        </g>
+
+        <!-- Range ring labels -->
         <g class="flight-waypoints">
-          <text x="-175" y="-8">10 NM</text>
-          <text x="-315" y="-8">25 NM</text>
-          <text x="-455" y="-8">VHHH · ADS-B</text>
+          <text x="-116" y="-8">5 NM</text>
+          <text x="-240" y="-8">15 NM</text>
+          <text x="-375" y="-8">25 NM</text>
+          <text x="-515" y="-8">35 NM</text>
+          <text x="-175" y="420">VHHH APP · 119.1 MHz · 6 TRACKS</text>
         </g>
-        <g id="blip-1" class="radar-blip" transform="translate(-380, -160)">
-          <rect x="-4" y="-4" width="8" height="8" fill="none" />
-          <text class="flight-waypoints" x="10" y="3">CPA888 · FL120</text>
+
+        <!-- Phosphor radar sweep wedge + leading beam -->
+        <g id="radar-sweep-group">
+          <path class="radar-wedge" d="M 0 0 L -520 0 A 520 520 0 0 0 -470 -220 Z" fill="url(#radar-wedge-grad)" />
+          <line class="radar-beam" x1="0" y1="0" x2="-520" y2="0" />
         </g>
-        <g id="blip-2" class="radar-blip" transform="translate(-260, 140)">
-          <rect x="-4" y="-4" width="8" height="8" fill="none" />
-          <text class="flight-waypoints" x="10" y="3">UAE380 · 07R</text>
-        </g>
+
+        <!-- 6 live aircraft tracks with velocity vectors & breadcrumb trails -->
+        ${trackMarkup}
       </g>
     </svg>
   `;
-  const sweep = wrap.querySelector("#radar-sweep");
-  const b1 = wrap.querySelector("#blip-1");
-  const b2 = wrap.querySelector("#blip-2");
+
+  const sweepGroup = wrap.querySelector("#radar-sweep-group");
+  const els = tracks.map((tr, i) => ({
+    tr,
+    ac: wrap.querySelector(`#radar-ac-${i}`),
+    vec: wrap.querySelector(`#radar-vec-${i}`),
+    d1: wrap.querySelector(`#radar-d1-${i}`),
+    d2: wrap.querySelector(`#radar-d2-${i}`),
+    d3: wrap.querySelector(`#radar-d3-${i}`)
+  }));
 
   return (t) => {
-    const deg = -48 + t * 96;
-    const rad = (deg * Math.PI) / 180;
-    sweep.setAttribute("x2", (-Math.cos(rad) * 460).toFixed(1));
-    sweep.setAttribute("y2", (Math.sin(rad) * 460).toFixed(1));
-    b1.setAttribute("transform", `translate(${(-410 + t * 210).toFixed(1)}, ${(-190 + t * 145).toFixed(1)})`);
-    b2.setAttribute("transform", `translate(${(-290 + t * 165).toFixed(1)}, ${(170 - t * 130).toFixed(1)})`);
+    // Sweep glides smoothly through a 150-deg western approach sector as you scroll
+    const sweepDeg = -70 + t * 140;
+    sweepGroup.setAttribute("transform", `rotate(${sweepDeg.toFixed(1)})`);
+
+    els.forEach(({ tr, ac, vec, d1, d2, d3 }) => {
+      const dx = tr.x1 - tr.x0;
+      const dy = tr.y1 - tr.y0;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+
+      const x = tr.x0 + dx * t;
+      const y = tr.y0 + dy * t;
+      ac.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      vec.setAttribute("x2", (ux * 22).toFixed(1));
+      vec.setAttribute("y2", (uy * 22).toFixed(1));
+
+      // 3 historical radar breadcrumb dots trailing behind each jet
+      d1.setAttribute("cx", (x - ux * 14).toFixed(1));
+      d1.setAttribute("cy", (y - uy * 14).toFixed(1));
+      d2.setAttribute("cx", (x - ux * 28).toFixed(1));
+      d2.setAttribute("cy", (y - uy * 28).toFixed(1));
+      d3.setAttribute("cx", (x - ux * 42).toFixed(1));
+      d3.setAttribute("cy", (y - uy * 42).toFixed(1));
+    });
   };
 }
 
