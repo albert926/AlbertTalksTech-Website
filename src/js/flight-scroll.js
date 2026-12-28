@@ -1,17 +1,15 @@
 /*
- * AlbertTalksTech — Scroll-driven Airbus A350-1000 Blueprint Flight Backdrop
- * Precision top-down CAD planform following a smooth cubic Bezier flight corridor
- * with dynamic twin contrails, true tangent heading, and zero-idle-CPU RAF damping.
+ * AlbertTalksTech — Desktop-Only Randomized Aviation Background Scenes
+ * Rolls one of 3 precision technical scenes per page visit (no back-to-back repeats):
+ *   1. A350-1000 CAD Blueprint Flyover (top-down planform + twin contrails)
+ *   2. Corner Plane Spotter Tracking an ILS Landing Jet (camera pans smoothly as jet descends)
+ *   3. VHHH ADS-B Approach Radar Arc (range rings + live scroll-driven aircraft tracks)
+ * Strictly desktop-only (>= 1024px) and auto-disabled on prefers-reduced-motion.
  */
 
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-// Precision top-down Airbus A350-1000 planform centered at (0,0), nose pointing UP (-Y)
-// Proportions: length ~140u, wingspan ~132u, 32-deg swept supercritical wings, curved winglets, twin Trent XWB nacelles
 function buildA350Markup() {
   return `
     <g class="a350-plane" filter="url(#a350-soft-shadow)">
-      <!-- Subtle ground/altitude cast shadow offset slightly down-right -->
       <g class="a350-cast" transform="translate(10, 14)" opacity="0.16">
         <path d="M 0 -68 C 4.2 -60 5.4 -48 5.4 -32 L 5.4 36 C 5.4 52 3.2 63 0 70 C -3.2 63 -5.4 52 -5.4 36 L -5.4 -32 C -5.4 -48 -4.2 -60 0 -68 Z" />
         <path d="M 5 -20 L 64 14 L 66 19 L 61 20 L 5 8 Z" />
@@ -19,59 +17,26 @@ function buildA350Markup() {
         <path d="M 3.2 46 L 24 60 L 24 64 L 2.2 58 Z" />
         <path d="M -3.2 46 L -24 60 L -24 64 L -2.2 58 Z" />
       </g>
-
-      <!-- Twin Trent XWB underwing turbofan nacelles + pylons -->
       <g class="a350-engines">
-        <!-- Starboard engine -->
         <path class="a350-fill-mid" d="M 19 -14 C 19 -20 25 -20 25 -14 L 25.4 -2 C 25.4 2 24 4.5 22 4.5 C 20 4.5 18.6 2 18.6 -2 Z" />
         <line class="a350-line-fine" x1="22" y1="-18" x2="22" y2="4" />
-        <path class="a350-line-fine" d="M 19.3 -13.5 Q 22 -15.5 24.7 -13.5" fill="none" />
-        <!-- Port engine -->
         <path class="a350-fill-mid" d="M -19 -14 C -19 -20 -25 -20 -25 -14 L -25.4 -2 C -25.4 2 -24 4.5 -22 4.5 C -20 4.5 -18.6 2 -18.6 -2 Z" />
         <line class="a350-line-fine" x1="-22" y1="-18" x2="-22" y2="4" />
-        <path class="a350-line-fine" d="M -19.3 -13.5 Q -22 -15.5 -24.7 -13.5" fill="none" />
       </g>
-
-      <!-- Swept supercritical main wings with curved A350 blended sharklets -->
       <g class="a350-wings">
-        <!-- Starboard wing -->
         <path class="a350-fill-wing" d="M 5.2 -22 L 24 -10 L 60 12 C 63.5 14.2 65.5 16.5 66.2 19.6 C 63.8 19.6 60.5 18.6 56 17 L 28 10.5 L 5.2 10 Z" />
-        <!-- Port wing -->
         <path class="a350-fill-wing" d="M -5.2 -22 L -24 -10 L -60 12 C -63.5 14.2 -65.5 16.5 -66.2 19.6 C -63.8 19.6 -60.5 18.6 -56 17 L -28 10.5 L -5.2 10 Z" />
-
-        <!-- Leading-edge slat & trailing-edge flap panel lines -->
-        <path class="a350-line-hair" d="M 6 -16 L 62 15.5 M 6 4.5 L 57 15.8" fill="none" />
-        <path class="a350-line-hair" d="M -6 -16 L -62 15.5 M -6 4.5 L -57 15.8" fill="none" />
-
-        <!-- Flap track fairings (subtle aerodynamic canoes) -->
-        <line class="a350-line-fine" x1="16" y1="6" x2="16" y2="11.5" />
-        <line class="a350-line-fine" x1="33" y1="8.5" x2="33" y2="13.5" />
-        <line class="a350-line-fine" x1="47" y1="11.8" x2="47" y2="16.2" />
-        <line class="a350-line-fine" x1="-16" y1="6" x2="-16" y2="11.5" />
-        <line class="a350-line-fine" x1="-33" y1="8.5" x2="-33" y2="13.5" />
-        <line class="a350-line-fine" x1="-47" y1="11.8" x2="-47" y2="16.2" />
-
-        <!-- Curved wingtip accent tips (beacon/nav lights subtle dots) -->
+        <path class="a350-line-hair" d="M 6 -16 L 62 15.5 M 6 4.5 L 57 15.8 M -6 -16 L -62 15.5 M -6 4.5 L -57 15.8" fill="none" />
         <circle class="a350-nav-stbd" cx="65.2" cy="18.6" r="1.4" />
         <circle class="a350-nav-port" cx="-65.2" cy="18.6" r="1.4" />
       </g>
-
-      <!-- Horizontal stabilizers -->
       <g class="a350-tailplane">
         <path class="a350-fill-wing" d="M 3.2 46 L 23.5 59.5 L 23.5 63.8 L 2.2 58.2 Z" />
         <path class="a350-fill-wing" d="M -3.2 46 L -23.5 59.5 L -23.5 63.8 L -2.2 58.2 Z" />
-        <line class="a350-line-hair" x1="4" y1="53.5" x2="22.5" y2="62" />
-        <line class="a350-line-hair" x1="-4" y1="53.5" x2="-22.5" y2="62" />
       </g>
-
-      <!-- Fuselage with realistic A350-1000 nose taper, wingbox fairing & dorsal spine -->
       <g class="a350-fuselage">
         <path class="a350-fill-body" d="M 0 -69 C 3.4 -63.5 5.3 -52 5.4 -36 L 5.4 36 C 5.4 51 3.1 62.5 0 70 C -3.1 62.5 -5.4 51 -5.4 36 L -5.4 -36 C -5.3 -52 -3.4 -63.5 0 -69 Z" />
-        <!-- Wing-root belly fairing contour -->
-        <path class="a350-line-hair" d="M 5.4 -24 C 7.2 -14 7.2 2 5.4 13 M -5.4 -24 C -7.2 -14 -7.2 2 -5.4 13" fill="none" />
-        <!-- Iconic A350 curved black cockpit mask -->
         <path class="a350-cockpit" d="M -3.4 -57.5 Q 0 -61.5 3.4 -57.5 L 2.8 -55.2 Q 0 -58.4 -2.8 -55.2 Z" />
-        <!-- Subtle fuselage centerline & vertical fin dorsal ridge -->
         <line class="a350-line-hair" x1="0" y1="-54" x2="0" y2="38" />
         <path class="a350-fin" d="M 0 38 L 1.2 66.5 L 0 69.5 L -1.2 66.5 Z" />
       </g>
@@ -79,9 +44,10 @@ function buildA350Markup() {
   `;
 }
 
-// Evaluate a multi-segment smooth path in 1440x900 viewport coords (always inside visible bounds)
+// ========================================================================
+// SCENE 1: A350-1000 CAD BLUEPRINT FLYOVER
+// ========================================================================
 const ROUTE_SEGMENTS = [
-  // Starts upper-right in open margin, sweeps diagonally across mid-page, banks cleanly toward lower-right
   { p0: [1295, 130], c1: [1340, 290], c2: [1040, 340], p1: [740, 415] },
   { p0: [740, 415],  c1: [440, 490],  c2: [125, 535],  p1: [175, 680] },
   { p0: [175, 680],  c1: [225, 815],  c2: [860, 775],  p1: [1275, 815] }
@@ -103,49 +69,33 @@ function sampleRoute(t) {
   const total = ROUTE_SEGMENTS.length;
   const scaled = clamped * total;
   const idx = Math.min(total - 1, Math.floor(scaled));
-  const localU = scaled - idx;
-  return sampleCubic(ROUTE_SEGMENTS[idx], localU);
+  return sampleCubic(ROUTE_SEGMENTS[idx], scaled - idx);
 }
 
 function buildRoutePathD() {
   const s0 = ROUTE_SEGMENTS[0];
   let d = `M ${s0.p0[0]} ${s0.p0[1]}`;
-  for (const s of ROUTE_SEGMENTS) {
-    d += ` C ${s.c1[0]} ${s.c1[1]}, ${s.c2[0]} ${s.c2[1]}, ${s.p1[0]} ${s.p1[1]}`;
-  }
+  for (const s of ROUTE_SEGMENTS) d += ` C ${s.c1[0]} ${s.c1[1]}, ${s.c2[0]} ${s.c2[1]}, ${s.p1[0]} ${s.p1[1]}`;
   return d;
 }
 
-// Offset twin contrails slightly left/right of the main centerline
 function buildOffsetTrailD(offsetPx) {
   const steps = 64;
   let d = "";
   for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const { x, y, dx, dy } = sampleRoute(t);
+    const { x, y, dx, dy } = sampleRoute(i / steps);
     const len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len;
-    const ny = dx / len;
-    const px = (x + nx * offsetPx).toFixed(1);
-    const py = (y + ny * offsetPx).toFixed(1);
+    const px = (x - (dy / len) * offsetPx).toFixed(1);
+    const py = (y + (dx / len) * offsetPx).toFixed(1);
     d += i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`;
   }
   return d;
 }
 
-export function initFlightScroll({ reducedMotionQuery } = {}) {
-  if (typeof document === "undefined") return;
-  if (reducedMotionQuery?.matches) return;
-  if (document.querySelector(".flight-backdrop")) return;
-
-  const wrap = document.createElement("div");
-  wrap.className = "flight-backdrop";
-  wrap.setAttribute("aria-hidden", "true");
-
+function mountA350Flyover(wrap) {
   const routeD = buildRoutePathD();
-  const contrailLeftD = buildOffsetTrailD(-11);
-  const contrailRightD = buildOffsetTrailD(11);
-
+  const trailLD = buildOffsetTrailD(-11);
+  const trailRD = buildOffsetTrailD(11);
   wrap.innerHTML = `
     <svg class="flight-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet">
       <defs>
@@ -153,10 +103,7 @@ export function initFlightScroll({ reducedMotionQuery } = {}) {
           <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/>
           <feOffset dx="0" dy="3" result="offset"/>
           <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
-          <feMerge>
-            <feMergeNode/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
+          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
         <linearGradient id="contrail-grad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="currentColor" stop-opacity="0.06"/>
@@ -164,48 +111,191 @@ export function initFlightScroll({ reducedMotionQuery } = {}) {
           <stop offset="100%" stop-color="currentColor" stop-opacity="0.48"/>
         </linearGradient>
       </defs>
-
-      <!-- Faint Jeppesen-style dashed flight corridor -->
       <path class="flight-corridor" d="${routeD}" fill="none" />
-
-      <!-- Subtle aviation chart waypoints -->
       <g class="flight-waypoints">
-        <g transform="translate(1295, 130)">
-          <circle r="3" />
-          <text x="-74" y="-8">VHHH · 07R</text>
-        </g>
-        <g transform="translate(740, 415)">
-          <circle r="2.5" />
-          <text x="10" y="-8">FL350</text>
-        </g>
-        <g transform="translate(175, 680)">
-          <circle r="2.5" />
-          <text x="10" y="4">A350-1000</text>
-        </g>
+        <g transform="translate(1295, 130)"><circle r="3" /><text x="-74" y="-8">VHHH · 07R</text></g>
+        <g transform="translate(740, 415)"><circle r="2.5" /><text x="10" y="-8">FL350</text></g>
+        <g transform="translate(175, 680)"><circle r="2.5" /><text x="10" y="4">A350-1000</text></g>
       </g>
-
-      <!-- Twin aerodynamic contrails that draw smoothly behind the aircraft -->
-      <path id="flight-trail-l" class="flight-contrail" d="${contrailLeftD}" fill="none" stroke="url(#contrail-grad)" />
-      <path id="flight-trail-r" class="flight-contrail" d="${contrailRightD}" fill="none" stroke="url(#contrail-grad)" />
-
-      <!-- Aircraft transform group -->
-      <g id="flight-aircraft" transform="translate(1295, 130) rotate(172) scale(0.95)">
-        ${buildA350Markup()}
-      </g>
+      <path id="flight-trail-l" class="flight-contrail" d="${trailLD}" fill="none" stroke="url(#contrail-grad)" />
+      <path id="flight-trail-r" class="flight-contrail" d="${trailRD}" fill="none" stroke="url(#contrail-grad)" />
+      <g id="flight-aircraft" transform="translate(1295, 130) rotate(172) scale(0.95)">${buildA350Markup()}</g>
     </svg>
   `;
-
-  document.body.prepend(wrap);
-
   const aircraft = wrap.querySelector("#flight-aircraft");
   const trailL = wrap.querySelector("#flight-trail-l");
   const trailR = wrap.querySelector("#flight-trail-r");
-  if (!aircraft || !trailL || !trailR) return;
-
   const lenL = trailL.getTotalLength();
   const lenR = trailR.getTotalLength();
   trailL.style.strokeDasharray = `${lenL}`;
   trailR.style.strokeDasharray = `${lenR}`;
+
+  return (t) => {
+    const { x, y, dx, dy } = sampleRoute(t);
+    const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+    aircraft.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angleDeg.toFixed(1)}) scale(0.96)`);
+    trailL.style.strokeDashoffset = `${(lenL * (1 - t)).toFixed(1)}`;
+    trailR.style.strokeDashoffset = `${(lenR * (1 - t)).toFixed(1)}`;
+  };
+}
+
+// ========================================================================
+// SCENE 2: CORNER PLANE SPOTTER TRACKING AN ILS LANDING JET
+// ========================================================================
+function mountCornerSpotter(wrap) {
+  // Spotter stands in bottom-right corner (1315, 815) with an RF 100-500mm telephoto lens
+  // Widebody jet descends along a smooth 3-deg glideslope from (130, 150) down to (1020, 745)
+  wrap.innerHTML = `
+    <svg class="flight-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet">
+      <!-- Subtle ILS 3-deg glideslope dashed approach line -->
+      <line class="flight-corridor" x1="110" y1="145" x2="1080" y2="785" />
+      <g class="flight-waypoints">
+        <g transform="translate(160, 178)"><circle r="2.5" /><text x="10" y="-6">ILS 07R · 3.0° GS</text></g>
+        <g transform="translate(1035, 755)"><circle r="3" /><text x="-64" y="18">TOUCHDOWN</text></g>
+      </g>
+
+      <!-- Live AF tracking sightline from spotter's telephoto lens to the landing jet -->
+      <line id="spotter-sightline" class="spotter-sightline" x1="1292" y1="760" x2="220" y2="218" />
+
+      <!-- Descending widebody jetliner (side-3/4 landing profile with gear down) -->
+      <g id="landing-jet" class="a350-plane" transform="translate(220, 218) rotate(33) scale(0.92)">
+        <!-- Landing gear struts + bogies -->
+        <line class="a350-line-fine" x1="24" y1="7" x2="25" y2="17" />
+        <circle class="a350-fill-body" cx="25" cy="18" r="2" />
+        <line class="a350-line-fine" x1="-4" y1="8" x2="-4" y2="19" />
+        <rect class="a350-fill-body" x="-8" y="18" width="8" height="2.6" rx="1" />
+        <!-- Fuselage & tailfin -->
+        <path class="a350-fill-body" d="M 52 0 C 44 -6.5 28 -7.5 10 -7.5 L -34 -7 L -54 -28 L -60 -28 L -49 -6 L -57 -2.5 L -57 3 L -42 6 L 26 7 C 44 6.5 52 3 52 0 Z" />
+        <path class="a350-fin" d="M -39 -7 L -54 -28 L -58 -28 L -47 -6.5 Z" />
+        <path class="a350-cockpit" d="M 38 -5 L 47 -2.2 L 45 -0.2 L 37 -2.2 Z" />
+        <!-- Swept wing + large turbofan nacelle -->
+        <path class="a350-fill-wing" d="M 10 1 L -18 16 L -25 15 L -6 3 Z" />
+        <path class="a350-fill-mid" d="M -2 6 L 11 6 C 14 6 14 13 11 13 L -2 13 C -4 13 -4 6 -2 6 Z" />
+      </g>
+
+      <!-- Plane spotter silhouette in bottom-right corner with pivoting RF 100-500mm lens -->
+      <g class="spotter-figure" transform="translate(1320, 815)">
+        <!-- Seawall fence post line -->
+        <line class="spotter-ground" x1="-110" y1="62" x2="90" y2="62" />
+        <!-- Torso, backpack & legs -->
+        <path class="spotter-body" d="M -8 -26 C -16 -24 -22 -14 -22 4 L -18 62 L -4 62 L -2 24 L 4 24 L 8 62 L 22 62 L 20 2 C 20 -14 14 -24 6 -26 Z" />
+        <!-- Backpack silhouette -->
+        <path class="spotter-pack" d="M 10 -22 C 22 -20 28 -8 27 12 C 26 22 20 26 14 25 L 12 -18 Z" />
+        <!-- Head with baseball cap -->
+        <circle class="spotter-body" cx="-2" cy="-42" r="12" />
+        <path class="spotter-body" d="M -12 -46 L -23 -43 L -12 -40 Z" />
+        <!-- Pivoting camera + long 500mm white telephoto lens + arms -->
+        <g id="spotter-lens-rig" transform="translate(-10, -34) rotate(-28)">
+          <!-- Camera body -->
+          <rect class="spotter-cam" x="-16" y="-8" width="16" height="13" rx="2.5" />
+          <!-- White RF 100-500mm telephoto barrel + red L-ring + lens hood -->
+          <rect class="spotter-lens" x="-52" y="-7.5" width="36" height="12" rx="2" />
+          <line class="spotter-l-ring" x1="-46" y1="-7.5" x2="-46" y2="4.5" />
+          <path class="spotter-hood" d="M -64 -9.5 L -52 -7.5 L -52 4.5 L -64 6.5 Z" />
+        </g>
+        <text class="flight-waypoints" x="-92" y="78">SPOTTER · RF 100-500mm</text>
+      </g>
+    </svg>
+  `;
+
+  const jet = wrap.querySelector("#landing-jet");
+  const rig = wrap.querySelector("#spotter-lens-rig");
+  const sight = wrap.querySelector("#spotter-sightline");
+
+  const startX = 150, startY = 172;
+  const endX = 1020, endY = 744;
+  const rigX = 1310, rigY = 781;
+
+  return (t) => {
+    const x = startX + (endX - startX) * t;
+    const y = startY + (endY - startY) * t;
+    // Gentle landing flare near touchdown (t > 0.85)
+    const flare = t > 0.82 ? ((t - 0.82) / 0.18) * 14 : 0;
+    const pitch = 33 - flare;
+    jet.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${pitch.toFixed(1)}) scale(0.92)`);
+
+    // Aim the spotter's 500mm lens directly at the descending jet!
+    const angleToJet = (Math.atan2(y - rigY, x - rigX) * 180) / Math.PI + 180;
+    rig.setAttribute("transform", `translate(-10, -34) rotate(${angleToJet.toFixed(1)})`);
+    sight.setAttribute("x1", String(rigX));
+    sight.setAttribute("y1", String(rigY));
+    sight.setAttribute("x2", x.toFixed(1));
+    sight.setAttribute("y2", y.toFixed(1));
+  };
+}
+
+// ========================================================================
+// SCENE 3: VHHH ADS-B APPROACH RADAR ARC
+// ========================================================================
+function mountRadarScope(wrap) {
+  wrap.innerHTML = `
+    <svg class="flight-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet">
+      <g transform="translate(1380, 450)">
+        <circle class="flight-corridor" r="180" fill="none" />
+        <circle class="flight-corridor" r="320" fill="none" />
+        <circle class="flight-corridor" r="460" fill="none" />
+        <line id="radar-sweep" class="spotter-sightline" x1="0" y1="0" x2="-460" y2="0" />
+        <g class="flight-waypoints">
+          <text x="-175" y="-8">10 NM</text>
+          <text x="-315" y="-8">25 NM</text>
+          <text x="-455" y="-8">VHHH · ADS-B</text>
+        </g>
+        <g id="blip-1" class="radar-blip" transform="translate(-380, -160)">
+          <rect x="-4" y="-4" width="8" height="8" fill="none" />
+          <text class="flight-waypoints" x="10" y="3">CPA888 · FL120</text>
+        </g>
+        <g id="blip-2" class="radar-blip" transform="translate(-260, 140)">
+          <rect x="-4" y="-4" width="8" height="8" fill="none" />
+          <text class="flight-waypoints" x="10" y="3">UAE380 · 07R</text>
+        </g>
+      </g>
+    </svg>
+  `;
+  const sweep = wrap.querySelector("#radar-sweep");
+  const b1 = wrap.querySelector("#blip-1");
+  const b2 = wrap.querySelector("#blip-2");
+
+  return (t) => {
+    const deg = -48 + t * 96;
+    const rad = (deg * Math.PI) / 180;
+    sweep.setAttribute("x2", (-Math.cos(rad) * 460).toFixed(1));
+    sweep.setAttribute("y2", (Math.sin(rad) * 460).toFixed(1));
+    b1.setAttribute("transform", `translate(${(-410 + t * 210).toFixed(1)}, ${(-190 + t * 145).toFixed(1)})`);
+    b2.setAttribute("transform", `translate(${(-290 + t * 165).toFixed(1)}, ${(170 - t * 130).toFixed(1)})`);
+  };
+}
+
+function pickRandomSceneIndex() {
+  const count = 3;
+  try {
+    const prev = Number(sessionStorage.getItem("att-bg-scene"));
+    const candidates = [0, 1, 2].filter((i) => i !== prev);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    sessionStorage.setItem("att-bg-scene", String(chosen));
+    return chosen;
+  } catch {
+    return Math.floor(Math.random() * count);
+  }
+}
+
+export function initFlightScroll({ reducedMotionQuery } = {}) {
+  if (typeof document === "undefined") return;
+  if (reducedMotionQuery?.matches) return;
+  // Strictly desktop / large screens only (>= 1024px) so mobile stays fast & uncluttered
+  if (window.innerWidth < 1024) return;
+  if (document.querySelector(".flight-backdrop")) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "flight-backdrop";
+  wrap.setAttribute("aria-hidden", "true");
+  document.body.prepend(wrap);
+
+  const sceneIdx = pickRandomSceneIndex();
+  const updateScene = sceneIdx === 0
+    ? mountA350Flyover(wrap)
+    : sceneIdx === 1
+      ? mountCornerSpotter(wrap)
+      : mountRadarScope(wrap);
 
   let targetT = 0;
   let currentT = 0;
@@ -216,42 +306,28 @@ export function initFlightScroll({ reducedMotionQuery } = {}) {
     return Math.max(0, Math.min(1, window.scrollY / max));
   }
 
-  function applyPosition(t) {
-    const { x, y, dx, dy } = sampleRoute(t);
-    // SVG aircraft nose points UP (-Y), so +90 deg aligns -Y with tangent (dx, dy)
-    const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-    const scale = window.innerWidth < 768 ? 0.78 : 0.96;
-    aircraft.setAttribute(
-      "transform",
-      `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angleDeg.toFixed(1)}) scale(${scale})`
-    );
-    // Keep contrails drawn strictly up to the aircraft position
-    trailL.style.strokeDashoffset = `${(lenL * (1 - t)).toFixed(1)}`;
-    trailR.style.strokeDashoffset = `${(lenR * (1 - t)).toFixed(1)}`;
-  }
-
   function tick() {
     const diff = targetT - currentT;
     if (Math.abs(diff) < 0.0004) {
       currentT = targetT;
-      applyPosition(currentT);
+      updateScene(currentT);
       rafId = 0;
       return;
     }
     currentT += diff * 0.12;
-    applyPosition(currentT);
+    updateScene(currentT);
     rafId = requestAnimationFrame(tick);
   }
 
   function onScroll() {
+    if (window.innerWidth < 1024) return;
     targetT = readScrollT();
     if (!rafId) rafId = requestAnimationFrame(tick);
   }
 
   targetT = readScrollT();
   currentT = targetT;
-  applyPosition(currentT);
+  updateScene(currentT);
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => applyPosition(currentT), { passive: true });
 }

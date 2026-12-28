@@ -443,9 +443,73 @@
     fill: var(--accent-pop);
   }
 
+  // Corner Plane Spotter & ADS-B Radar background scene tokens
+  .spotter-sightline {
+    stroke: var(--accent-1-text);
+    stroke-width: 1;
+    stroke-dasharray: 3 6;
+    opacity: 0.28;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .spotter-figure {
+    opacity: light-dark(0.45, 0.42);
+  }
+
+  .spotter-ground {
+    stroke: var(--separator-strong);
+    stroke-width: 1.5;
+  }
+
+  .spotter-body {
+    fill: light-dark(#2b2824, #d8d2c7);
+  }
+
+  .spotter-pack {
+    fill: light-dark(#4a453e, #9b9488);
+  }
+
+  .spotter-cam,
+  .spotter-hood {
+    fill: light-dark(#1a1815, #f4f1ea);
+  }
+
+  .spotter-lens {
+    fill: light-dark(#f2efe9, #cfd6de);
+    stroke: var(--accent-1-text);
+    stroke-width: 1;
+  }
+
+  .spotter-l-ring {
+    stroke: var(--accent-pop);
+    stroke-width: 2;
+  }
+
+  .radar-blip rect {
+    stroke: var(--accent-2);
+    stroke-width: 1.5;
+  }
+
+  // Desktop / large screens only: hide heavy background scenes below 1024px
+  @media (max-width: 1023px) {
+    .flight-backdrop {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .flight-backdrop {
       display: none;
+    }
+
+    .att-btn,
+    .icon-btn,
+    .control-btn-sm,
+    .copy-btn {
+      &:hover,
+      &:active {
+        transform: none;
+      }
     }
   }
 
@@ -871,7 +935,17 @@
     background: var(--surface);
     color: var(--label-secondary);
     cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+
+    @media (hover: hover) {
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
   }
 
   .site-header .icon-btn {
@@ -982,7 +1056,17 @@
     text-decoration: none;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: background-color 0.12s ease, filter 0.12s ease, border-color 0.12s ease;
+    transition: background-color 0.12s ease, filter 0.12s ease, border-color 0.12s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        transform: scale(1.02);
+      }
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
 
     &:disabled {
       opacity: 0.65;
@@ -1148,7 +1232,17 @@
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+
+    @media (hover: hover) {
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
 
     &:hover {
       background: var(--surface-alt);
@@ -3652,8 +3746,8 @@
       padding: 20px 0 0;
     }
 
-    #flight-globe {
-      max-width: 300px;
+    .globe-stage {
+      display: none;
     }
 
     .arch-stage {

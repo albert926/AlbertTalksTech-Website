@@ -1203,7 +1203,9 @@ initRackTabs();
 renderQa();
 hydrateCodeBoxes();
 initGuideDemos(CONTENT.photos);
-globeCtrl = document.getElementById("flight-globe") ? initFlightGlobe({ reducedMotionQuery }) : null;
+globeCtrl = (document.getElementById("flight-globe") && window.innerWidth >= 960)
+  ? initFlightGlobe({ reducedMotionQuery })
+  : null;
 
 /* ------------------------------------------------------------------------
    8. Editorial Scroll Motion (HKIS-inspired progressive reveals + progress bar)
