@@ -478,6 +478,30 @@
     }
   }
 
+  .vf-stage-crosshair canvas {
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .vf-af-badge.is-locked {
+    color: #34d399;
+    border-color: rgb(52 211 153 / 0.55);
+  }
+
+  .vf-reveal-title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f7f5f0;
+  }
+
+  .vf-reveal-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: #d5cfc2;
+  }
+
   .vf-flash {
     position: absolute;
     inset: 0;
