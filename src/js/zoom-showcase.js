@@ -104,7 +104,14 @@ export function initZoomShowcase(photos = [], { openLightbox, reducedMotionQuery
 
   function ensureLoaded(idx) {
     const im = imgs[idx];
-    if (im && !im.src && ordered[idx]) im.src = ordered[idx].src;
+    const p = ordered[idx];
+    if (im && !im.src && p) {
+      if (p.srcset) {
+        im.srcset = p.srcset;
+        im.sizes = "(max-width: 900px) 100vw, 1920px";
+      }
+      im.src = p.src;
+    }
   }
 
   function measure() {

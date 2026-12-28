@@ -272,6 +272,10 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
     }
 
     if (bRevealImg && current) {
+      if (current.srcset) {
+        bRevealImg.srcset = current.srcset;
+        bRevealImg.sizes = "(max-width: 1000px) 100vw, 960px";
+      }
       bRevealImg.src = current.src;
       bRevealImg.alt = current.alt;
     }
@@ -321,7 +325,13 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
   const pRevealTitle = document.getElementById("pan-reveal-title");
   const pRevealMeta = document.getElementById("pan-reveal-meta");
 
-  if (pRevealImg && railPlane) pRevealImg.src = railPlane.src;
+  if (pRevealImg && railPlane) {
+    if (railPlane.srcset) {
+      pRevealImg.srcset = railPlane.srcset;
+      pRevealImg.sizes = "(max-width: 1000px) 100vw, 960px";
+    }
+    pRevealImg.src = railPlane.src;
+  }
 
   let panRunning = false;
   let panPlaneX = -80;

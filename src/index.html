@@ -19,8 +19,45 @@
         }
       } catch (e) {}
     </script>
-    <meta name="description" content="AlbertTalksTech is Albert's personal showcase of plane spotting, birds, fireworks, self-hosted servers, 3D printing, hardware builds, and interactive coding guides.">
+    <meta name="description" content="Albert's personal showcase of plane spotting, birds, fireworks, self-hosted servers, 3D printing, hardware builds, and code guides.">
     <title>AlbertTalksTech | Planes, Homelabs and Hardware</title>
+    <link rel="canonical" href="https://alberttalkstech.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AlbertTalksTech">
+    <meta property="og:title" content="AlbertTalksTech | Planes, Homelabs and Hardware">
+    <meta property="og:description" content="Albert's personal showcase of plane spotting, birds, fireworks, self-hosted servers, 3D printing, hardware builds, and code guides.">
+    <meta property="og:url" content="https://alberttalkstech.com/">
+    <meta property="og:image" content="https://alberttalkstech.com/og-cathay-a350-v1.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cathay Pacific Airbus A350-1000 climbing out in golden-hour light past Lantau mountains in Hong Kong with landing gear still down">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AlbertTalksTech | Planes, Homelabs and Hardware">
+    <meta name="twitter:description" content="Albert's personal showcase of plane spotting, birds, fireworks, self-hosted servers, 3D printing, hardware builds, and code guides.">
+    <meta name="twitter:image" content="https://alberttalkstech.com/og-cathay-a350-v1.jpg">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Albert",
+            "alternateName": "AlbertTalksTech",
+            "url": "https://alberttalkstech.com/",
+            "sameAs": [
+              "https://www.youtube.com/@AlbertTalksTech",
+              "https://www.instagram.com/AlbertTalksTech/",
+              "https://github.com/albert926"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "AlbertTalksTech",
+            "url": "https://alberttalkstech.com/"
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6fa8'/%3E%3Cpath d='M16 36l14-6 8-14h4l-3 14 11 4v4l-11 1-4 11h-4l-1-11-14-3z' fill='%23f7f5f0'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./scss/styles.scss">
     <script data-cfasync="false" type="module" src="./js/main.js"></script>
@@ -143,6 +180,8 @@
             <img
               id="hero-main-img"
               src="./assets/photos/web/cathay-a350-climbout.jpg"
+              srcset="./assets/photos/web/cathay-a350-climbout.jpg?width=640&amp;quality=82 640w, ./assets/photos/web/cathay-a350-climbout.jpg?width=960&amp;quality=82 960w, ./assets/photos/web/cathay-a350-climbout.jpg?width=1280&amp;quality=82 1280w, ./assets/photos/web/cathay-a350-climbout.jpg 1920w"
+              sizes="(max-width: 1420px) 100vw, 1420px"
               alt="Cathay Pacific Airbus A350-1000 climbing out in golden-hour light past Lantau mountains in Hong Kong with landing gear still down"
               width="1920"
               height="1080"
@@ -213,7 +252,7 @@
 
         <div id="filmstrip-view" class="filmstrip-view" hidden>
           <div class="filmstrip-stage" data-lg-backdrop="#filmstrip-main-img">
-            <img id="filmstrip-main-img" src="./assets/photos/web/disney-a320-qingshui-temple.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            <img id="filmstrip-main-img" src="./assets/photos/web/disney-a320-qingshui-temple.jpg" srcset="./assets/photos/web/disney-a320-qingshui-temple.jpg?width=640&amp;quality=82 640w, ./assets/photos/web/disney-a320-qingshui-temple.jpg?width=960&amp;quality=82 960w, ./assets/photos/web/disney-a320-qingshui-temple.jpg?width=1280&amp;quality=82 1280w, ./assets/photos/web/disney-a320-qingshui-temple.jpg 1920w" sizes="(max-width: 1420px) 100vw, 1420px" alt="" width="1920" height="1080" loading="lazy" decoding="async">
             <div class="filmstrip-scrim">
               <div>
                 <h3 id="filmstrip-title" class="filmstrip-title">Disney A320 Over Qingshui Temple</h3>
@@ -240,9 +279,9 @@
           </div>
 
           <div class="compare-stage" id="compare-stage" style="--pos: 52%;" data-lg-backdrop="#compare-after-img">
-            <img id="compare-after-img" src="./assets/photos/web/cathay-a350-climbout.jpg" alt="Edited final color grade of Cathay A350-1000 Climbout" width="1920" height="1080" loading="lazy" decoding="async">
+            <img id="compare-after-img" src="./assets/photos/web/cathay-a350-climbout.jpg" srcset="./assets/photos/web/cathay-a350-climbout.jpg?width=640&amp;quality=82 640w, ./assets/photos/web/cathay-a350-climbout.jpg?width=960&amp;quality=82 960w, ./assets/photos/web/cathay-a350-climbout.jpg?width=1280&amp;quality=82 1280w, ./assets/photos/web/cathay-a350-climbout.jpg 1920w" sizes="(max-width: 1420px) 100vw, 1420px" alt="Edited final color grade of Cathay A350-1000 Climbout" width="1920" height="1080" loading="lazy" decoding="async">
             <div class="compare-before" aria-hidden="true">
-              <img id="compare-before-img" src="./assets/photos/web/cathay-a350-climbout-raw.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+              <img id="compare-before-img" src="./assets/photos/web/cathay-a350-climbout-raw.jpg" srcset="./assets/photos/web/cathay-a350-climbout-raw.jpg?width=640&amp;quality=82 640w, ./assets/photos/web/cathay-a350-climbout-raw.jpg?width=960&amp;quality=82 960w, ./assets/photos/web/cathay-a350-climbout-raw.jpg?width=1280&amp;quality=82 1280w, ./assets/photos/web/cathay-a350-climbout-raw.jpg 1920w" sizes="(max-width: 1420px) 100vw, 1420px" alt="" width="1920" height="1080" loading="lazy" decoding="async">
             </div>
             <lg-panel class="compare-tag compare-tag-left lg-photo-pill mono" radius="999" blur="1" refraction="14" aria-hidden="true">RAW</lg-panel>
             <lg-panel class="compare-tag compare-tag-right lg-photo-pill mono" radius="999" blur="1" refraction="14" aria-hidden="true">Edited</lg-panel>
@@ -261,7 +300,7 @@
       <!-- SCROLLING SHOWCASE BANNER (HKIS-inspired full-width parallax band) -->
       <section class="editorial-banner" aria-labelledby="banner-title">
         <div class="editorial-banner-media" aria-hidden="true">
-          <img src="./assets/photos/web/victoria-harbour-fireworks.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+          <img src="./assets/photos/web/victoria-harbour-fireworks.jpg" srcset="./assets/photos/web/victoria-harbour-fireworks.jpg?width=640&amp;quality=82 640w, ./assets/photos/web/victoria-harbour-fireworks.jpg?width=960&amp;quality=82 960w, ./assets/photos/web/victoria-harbour-fireworks.jpg?width=1280&amp;quality=82 1280w, ./assets/photos/web/victoria-harbour-fireworks.jpg 1920w" sizes="100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
         </div>
         <div class="editorial-banner-scrim">
           <div class="container editorial-banner-inner">
@@ -297,7 +336,7 @@
             <div id="bird-flash" class="vf-flash" aria-hidden="true"></div>
 
             <div id="bird-reveal" class="vf-reveal">
-              <img id="bird-reveal-img" src="./assets/photos/web/red-billed-leiothrix.jpg" alt="Albert's real Hong Kong Park bird photo">
+              <img id="bird-reveal-img" src="./assets/photos/web/red-billed-leiothrix.jpg" srcset="./assets/photos/web/red-billed-leiothrix.jpg?width=640&amp;quality=82 640w, ./assets/photos/web/red-billed-leiothrix.jpg?width=960&amp;quality=82 960w, ./assets/photos/web/red-billed-leiothrix.jpg?width=1280&amp;quality=82 1280w, ./assets/photos/web/red-billed-leiothrix.jpg 1920w" sizes="(max-width: 1000px) 100vw, 960px" alt="Albert's real Hong Kong Park bird photo" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="vf-reveal-bar">
                 <div>
                   <strong id="bird-reveal-title" class="vf-reveal-title">Spotted!</strong>
@@ -331,7 +370,7 @@
             <canvas id="pan-canvas" width="960" height="540" aria-label="Interactive runway panning challenge. Keep your cursor or finger locked on the climbing jetliner."></canvas>
 
             <div id="pan-reveal" class="vf-reveal">
-              <img id="pan-reveal-img" src="./assets/photos/web/shandong-737-highspeed-rail.jpg" alt="Albert's real aviation panning photo">
+              <img id="pan-reveal-img" src="./assets/photos/web/shandong-737-highspeed-rail.jpg" srcset="./assets/photos/web/shandong-737-highspeed-rail.jpg?width=640&amp;quality=82 640w, ./assets/photos/web/shandong-737-highspeed-rail.jpg?width=960&amp;quality=82 960w, ./assets/photos/web/shandong-737-highspeed-rail.jpg?width=1280&amp;quality=82 1280w, ./assets/photos/web/shandong-737-highspeed-rail.jpg 1920w" sizes="(max-width: 1000px) 100vw, 960px" alt="Albert's real aviation panning photo" width="1920" height="1080" loading="lazy" decoding="async">
               <div class="vf-reveal-bar">
                 <div>
                   <strong id="pan-reveal-title" class="vf-reveal-title">Tack-sharp pan!</strong>
@@ -496,7 +535,7 @@
 
       <div class="lightbox-info">
         <div class="lightbox-copy">
-          <h1 id="lightbox-title" class="lightbox-title">Photo title</h1>
+          <h2 id="lightbox-title" class="lightbox-title">Photo title</h2>
           <p id="lightbox-story" class="lightbox-story"></p>
         </div>
         <dl id="lightbox-exif" class="exif-grid"></dl>

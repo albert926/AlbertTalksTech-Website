@@ -21,6 +21,23 @@ const goldenTempleImg = new URL("../assets/photos/web/xiamenair-golden-temple.jp
 const babblerImg = new URL("../assets/photos/web/scimitar-babbler.jpg", import.meta.url).href;
 const gaoqiApproachImg = new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg", import.meta.url).href;
 
+const cathayA350Srcset = `${new URL("../assets/photos/web/cathay-a350-climbout.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/cathay-a350-climbout.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/cathay-a350-climbout.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${cathayA350Img} 1920w`;
+const cathayA350RawSrcset = `${new URL("../assets/photos/web/cathay-a350-climbout-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/cathay-a350-climbout-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/cathay-a350-climbout-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${cathayA350Raw} 1920w`;
+const fireworksSrcset = `${new URL("../assets/photos/web/victoria-harbour-fireworks.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/victoria-harbour-fireworks.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/victoria-harbour-fireworks.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${fireworksImg} 1920w`;
+const fireworksRawSrcset = `${new URL("../assets/photos/web/victoria-harbour-fireworks-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/victoria-harbour-fireworks-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/victoria-harbour-fireworks-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${fireworksRaw} 1920w`;
+const baliMynaSrcset = `${new URL("../assets/photos/web/bali-myna-perch.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/bali-myna-perch.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/bali-myna-perch.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${baliMynaImg} 1920w`;
+const baliMynaRawSrcset = `${new URL("../assets/photos/web/bali-myna-perch-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/bali-myna-perch-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/bali-myna-perch-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${baliMynaRaw} 1920w`;
+const emiratesA380Srcset = `${new URL("../assets/photos/web/emirates-a380-dusk.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/emirates-a380-dusk.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/emirates-a380-dusk.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${emiratesA380Img} 1920w`;
+const emiratesA380RawSrcset = `${new URL("../assets/photos/web/emirates-a380-dusk-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/emirates-a380-dusk-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/emirates-a380-dusk-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${emiratesA380Raw} 1920w`;
+const orioleSrcset = `${new URL("../assets/photos/web/black-hooded-oriole.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/black-hooded-oriole.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/black-hooded-oriole.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${orioleImg} 1920w`;
+const disneyTempleSrcset = `${new URL("../assets/photos/web/disney-a320-qingshui-temple.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/disney-a320-qingshui-temple.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/disney-a320-qingshui-temple.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${disneyTempleImg} 1920w`;
+const solarTransitSrcset = `${new URL("../assets/photos/web/sunset-solar-transit.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/sunset-solar-transit.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/sunset-solar-transit.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${solarTransitImg} 1920w`;
+const leiothrixSrcset = `${new URL("../assets/photos/web/red-billed-leiothrix.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/red-billed-leiothrix.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/red-billed-leiothrix.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${leiothrixImg} 1920w`;
+const shandongRailSrcset = `${new URL("../assets/photos/web/shandong-737-highspeed-rail.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/shandong-737-highspeed-rail.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/shandong-737-highspeed-rail.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${shandongRailImg} 1920w`;
+const goldenTempleSrcset = `${new URL("../assets/photos/web/xiamenair-golden-temple.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/xiamenair-golden-temple.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/xiamenair-golden-temple.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${goldenTempleImg} 1920w`;
+const babblerSrcset = `${new URL("../assets/photos/web/scimitar-babbler.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/scimitar-babbler.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/scimitar-babbler.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${babblerImg} 1920w`;
+const gaoqiApproachSrcset = `${new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${gaoqiApproachImg} 1920w`;
+
 const benchImg = new URL("../assets/photos/maker-bench.jpg", import.meta.url).href;
 
 export const SITE_CONTENT = {
@@ -66,6 +83,7 @@ export const SITE_CONTENT = {
     {
       id: "disney-a320-qingshui-temple",
       src: disneyTempleImg,
+      srcset: disneyTempleSrcset,
       alt: "China Eastern Airbus A320 in blue Shanghai Disney Resort livery flying low over the colorful dragon roof of Qingshui Temple in Xiamen",
       title: "Disney A320 Over Qingshui Temple",
       category: "planes",
@@ -84,7 +102,9 @@ export const SITE_CONTENT = {
     {
       id: "victoria-harbour-fireworks",
       src: fireworksImg,
+      srcset: fireworksSrcset,
       rawSrc: fireworksRaw,
+      rawSrcset: fireworksRawSrcset,
       alt: "Pink and crimson National Day fireworks bursting above the illuminated Hong Kong Island skyline across Victoria Harbour with spectators along the waterfront",
       title: "Victoria Harbour Fireworks",
       category: "fireworks",
@@ -103,7 +123,9 @@ export const SITE_CONTENT = {
     {
       id: "bali-myna-perch",
       src: baliMynaImg,
+      srcset: baliMynaSrcset,
       rawSrc: baliMynaRaw,
+      rawSrcset: baliMynaRawSrcset,
       alt: "White Bali Myna with a bright cobalt blue eye patch and feathered crest perched on a diagonal branch against soft green foliage",
       title: "Bali Myna",
       category: "birds",
@@ -122,7 +144,9 @@ export const SITE_CONTENT = {
     {
       id: "cathay-a350-climbout",
       src: cathayA350Img,
+      srcset: cathayA350Srcset,
       rawSrc: cathayA350Raw,
+      rawSrcset: cathayA350RawSrcset,
       alt: "Cathay Pacific Airbus A350-1000 climbing out in golden-hour light past Lantau mountains in Hong Kong with landing gear still down",
       title: "Cathay A350-1000 Climbout",
       category: "planes",
@@ -141,6 +165,7 @@ export const SITE_CONTENT = {
     {
       id: "black-hooded-oriole",
       src: orioleImg,
+      srcset: orioleSrcset,
       alt: "Black-hooded Oriole with a jet-black head, coral-pink bill, red eye, and bright yellow back perched in dense green leaves",
       title: "Black-hooded Oriole",
       category: "birds",
@@ -159,7 +184,9 @@ export const SITE_CONTENT = {
     {
       id: "emirates-a380-dusk",
       src: emiratesA380Img,
+      srcset: emiratesA380Srcset,
       rawSrc: emiratesA380Raw,
+      rawSrcset: emiratesA380RawSrcset,
       alt: "Black-and-white telephoto shot of an Emirates Airbus A380 on short final above the airport seawall fence with a steep mountain peak behind it",
       title: "Emirates A380 at Dusk",
       category: "planes",
@@ -178,6 +205,7 @@ export const SITE_CONTENT = {
     {
       id: "sunset-solar-transit",
       src: solarTransitImg,
+      srcset: solarTransitSrcset,
       alt: "Silhouette of a passenger jetliner crossing directly across the center of a glowing sunset sun disc in a deep crimson sky",
       title: "Sunset Solar Transit",
       category: "planes",
@@ -196,6 +224,7 @@ export const SITE_CONTENT = {
     {
       id: "red-billed-leiothrix",
       src: leiothrixImg,
+      srcset: leiothrixSrcset,
       alt: "Small Red-billed Leiothrix with a coral-red beak, orange-yellow throat, and yellow-and-crimson wing bar perched on a twig",
       title: "Red-billed Leiothrix",
       category: "birds",
@@ -214,6 +243,7 @@ export const SITE_CONTENT = {
     {
       id: "shandong-737-highspeed-rail",
       src: shandongRailImg,
+      srcset: shandongRailSrcset,
       alt: "Shandong Airlines Boeing 737 on approach directly above a white CRH high-speed train rounding curved railway tracks in Xiamen",
       title: "737 Over High-Speed Rail",
       category: "planes",
@@ -232,6 +262,7 @@ export const SITE_CONTENT = {
     {
       id: "xiamenair-golden-temple",
       src: goldenTempleImg,
+      srcset: goldenTempleSrcset,
       alt: "XiamenAir Boeing 737 flying over a sunlit red-tiled Minnan temple roof topped with ceramic dragons against a clear afternoon sky",
       title: "XiamenAir Over Minnan Roof",
       category: "planes",
@@ -250,6 +281,7 @@ export const SITE_CONTENT = {
     {
       id: "scimitar-babbler",
       src: babblerImg,
+      srcset: babblerSrcset,
       alt: "Streak-breasted Scimitar Babbler with a curved pale bill, bold white eyebrow stripe, rufous back, and streaked chest perched among broad green leaves",
       title: "Streak-breasted Scimitar Babbler",
       category: "birds",
@@ -268,6 +300,7 @@ export const SITE_CONTENT = {
     {
       id: "xiamenair-gaoqi-interchange",
       src: gaoqiApproachImg,
+      srcset: gaoqiApproachSrcset,
       alt: "XiamenAir Boeing 737 descending low over busy multi-lane highway traffic and blue directional signs at Gaoqi Interchange in Xiamen",
       title: "Final Over Gaoqi Interchange",
       category: "planes",

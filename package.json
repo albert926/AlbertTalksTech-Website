@@ -5,15 +5,18 @@
   "description": "AlbertTalksTech personal showcase powered by Bootstrap 6 oklch() color system and Parcel.",
   "scripts": {
     "start": "parcel serve src/index.html src/photos.html src/guides.html src/homelab.html src/builds.html src/ask.html --public-url / --dist-dir dist",
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true,maxRetries:5,retryDelay:100})\" && parcel build src/index.html src/photos.html src/guides.html src/homelab.html src/builds.html src/ask.html --public-url ./ --dist-dir dist --no-source-maps",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true,maxRetries:5,retryDelay:100})\" && parcel build src/index.html src/photos.html src/guides.html src/homelab.html src/builds.html src/ask.html --public-url ./ --dist-dir dist --no-source-maps && node scripts/copy-static.mjs dist",
     "serve": "node server.mjs"
   },
   "overrides": {
     "@lezer/lr": "1.4.13"
   },
   "devDependencies": {
+    "@parcel/packager-raw-url": "^2.16.4",
+    "@parcel/transformer-jsonld": "^2.16.4",
     "@parcel/transformer-sass": "^2.16.4",
-    "parcel": "^2.16.4"
+    "parcel": "^2.16.4",
+    "sharp": "^0.33.5"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^6.0.1",

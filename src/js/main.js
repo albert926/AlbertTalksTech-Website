@@ -174,8 +174,20 @@ function buildArchCards() {
 
     const img = document.createElement("img");
     img.src = photo.src;
+    if (photo.srcset) {
+      img.srcset = photo.srcset;
+      img.sizes = "(max-width: 632px) 76vw, 480px";
+    }
     img.alt = photo.alt;
-    img.decoding = "sync";
+    img.width = 1920;
+    img.height = 1080;
+    const diff = computeArchDiff(idx, activeArchIndex, visiblePhotos.length);
+    if (Math.abs(diff) <= 1) {
+      img.decoding = "sync";
+    } else {
+      img.loading = "lazy";
+      img.decoding = "async";
+    }
     img.draggable = false;
     card.append(img);
 
@@ -279,7 +291,13 @@ function buildFilmstripThumbs() {
 
     const img = document.createElement("img");
     img.src = photo.src;
+    if (photo.srcset) {
+      img.srcset = photo.srcset;
+      img.sizes = "(max-width: 720px) 25vw, 180px";
+    }
     img.alt = "";
+    img.width = 1920;
+    img.height = 1080;
     img.loading = "lazy";
     img.decoding = "async";
     thumb.append(img);
@@ -300,6 +318,10 @@ function updateFilmstripFrame() {
   const current = localizePhoto(visiblePhotos[activeStripIndex]);
   if (filmstripMainImg) {
     if (filmstripMainImg.src !== current.src) filmstripMainImg.src = current.src;
+    if (current.srcset) {
+      filmstripMainImg.srcset = current.srcset;
+      filmstripMainImg.sizes = "(max-width: 1420px) 100vw, 1420px";
+    }
     filmstripMainImg.alt = current.alt;
     syncBackdropCopies(".filmstrip-stage", current.src);
   }
@@ -380,9 +402,19 @@ comparePresetBtns.forEach((btn) => {
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-pressed", String(active));
     });
-    if (compareBeforeImg) compareBeforeImg.src = photo.rawSrc || photo.src;
+    if (compareBeforeImg) {
+      compareBeforeImg.src = photo.rawSrc || photo.src;
+      if (photo.rawSrcset || photo.srcset) {
+        compareBeforeImg.srcset = photo.rawSrcset || photo.srcset;
+        compareBeforeImg.sizes = "(max-width: 1420px) 100vw, 1420px";
+      }
+    }
     if (compareAfterImg) {
       compareAfterImg.src = photo.src;
+      if (photo.srcset) {
+        compareAfterImg.srcset = photo.srcset;
+        compareAfterImg.sizes = "(max-width: 1420px) 100vw, 1420px";
+      }
       compareAfterImg.alt = `Edited final color grade of ${photo.title}`;
       syncBackdropCopies("#compare-stage", photo.src);
     }
@@ -420,7 +452,16 @@ function renderGallery() {
     media.className = "photo-tile-media";
     const img = document.createElement("img");
     img.src = photo.src;
+    if (photo.srcset) {
+      img.srcset = photo.srcset;
+      const span = getGridSpanClass(idx, visiblePhotos.length);
+      img.sizes = span === "is-span-6"
+        ? "(max-width: 720px) 100vw, (max-width: 1420px) 50vw, 700px"
+        : "(max-width: 720px) 100vw, (max-width: 1420px) 34vw, 460px";
+    }
     img.alt = photo.alt;
+    img.width = 1920;
+    img.height = 1080;
     img.loading = "lazy";
     img.decoding = "async";
     media.append(img);
@@ -447,14 +488,17 @@ function hydrateStaticMedia() {
   const lead = CONTENT.photos.find((p) => p.featured) || CONTENT.photos[0];
   if (heroImg && lead) {
     if (heroImg.src !== lead.src) heroImg.src = lead.src;
+    if (lead.srcset && !heroImg.srcset) heroImg.srcset = lead.srcset;
     syncBackdropCopies(".hero-frame", lead.src);
   }
   if (compareBeforeImg && lead) {
     const rawTarget = lead.rawSrc || lead.src;
     if (compareBeforeImg.src !== rawTarget) compareBeforeImg.src = rawTarget;
+    if ((lead.rawSrcset || lead.srcset) && !compareBeforeImg.srcset) compareBeforeImg.srcset = lead.rawSrcset || lead.srcset;
   }
   if (compareAfterImg && lead) {
     if (compareAfterImg.src !== lead.src) compareAfterImg.src = lead.src;
+    if (lead.srcset && !compareAfterImg.srcset) compareAfterImg.srcset = lead.srcset;
     syncBackdropCopies("#compare-stage", lead.src);
   }
   if (makerImg && CONTENT.siteMedia?.bench && makerImg.src !== CONTENT.siteMedia.bench) {

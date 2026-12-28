@@ -1682,7 +1682,7 @@ function syncLangUi() {
   const meta = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
   if (langCodeSpan) langCodeSpan.textContent = meta.short;
   if (langTriggerEl) {
-    langTriggerEl.setAttribute("aria-label", `${t("langMenuLabel")}: ${meta.native}`);
+    langTriggerEl.setAttribute("aria-label", `${meta.short}, ${t("langMenuLabel")}: ${meta.native}`);
     langTriggerEl.title = `${meta.native}`;
   }
   if (langMenuEl) {

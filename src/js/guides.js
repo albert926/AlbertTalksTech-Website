@@ -789,7 +789,13 @@ export function initGuideDemos(photos) {
       btn.className = "arch-card mini-arch-card";
       const img = document.createElement("img");
       img.src = p.src;
+      if (p.srcset) {
+        img.srcset = p.srcset;
+        img.sizes = "(max-width: 632px) 76vw, 400px";
+      }
       img.alt = p.alt;
+      img.width = 1920;
+      img.height = 1080;
       img.loading = "lazy";
       btn.append(img);
       btn.addEventListener("click", () => {
@@ -855,7 +861,13 @@ export function initGuideDemos(photos) {
         fig.setAttribute("aria-label", `${i + 1} of ${trio.length}`);
         const img = document.createElement("img");
         img.src = photo.src;
+        if (photo.srcset) {
+          img.srcset = photo.srcset;
+          img.sizes = "(max-width: 720px) 85vw, 520px";
+        }
         img.alt = photo.alt;
+        img.width = 1920;
+        img.height = 1080;
         img.loading = "lazy";
         const cap = document.createElement("figcaption");
         cap.textContent = `${photo.title} (${photo.exif.focal}, ${photo.exif.aperture})`;

@@ -39,3 +39,9 @@ Multi-page personal showcase in **Sky & Beacon — Editorial Lab**, built with *
     npx wrangler deploy
     ```
   - Make sure `noreply@alberttalkstech.com` is created as an address under your iCloud+ Custom Email Domain (or change `FROM_EMAIL` in `wrangler.jsonc` to `albert@alberttalkstech.com`).
+
+## 5. SEO & Performance
+- **Static SEO files (`static/`):** `robots.txt`, `sitemap.xml`, `_headers` (1-year immutable cache for hashed JS/CSS/woff2/jpg/jpeg assets), and `og-cathay-a350-v1.jpg` (1200x630 social preview image) are copied into `dist/` by `scripts/copy-static.mjs` at the end of `npm run build`.
+- **Responsive thumbnails:** Display images use Parcel image transformer query params (`?width=640|960|1280&quality=82` via `sharp@^0.33.5`) alongside the untouched `1920px` originals, so phones download small thumbnails while the lightbox keeps the original EXIF-intact JPG.
+- **Updating the OG image:** Replace `static/og-cathay-a350-v1.jpg` (prefer bumping the filename version, e.g. `-v2.jpg`, and updating `og:image`/`twitter:image` in `src/*.html` so caches refresh immediately).
+
