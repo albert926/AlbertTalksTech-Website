@@ -37,6 +37,59 @@ const HOST = process.env.HOST || "0.0.0.0";
 const ALLOWED_TOPICS = new Set(["Aviation", "Homelab", "3D & Hardware", "General"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Anti-spam rate limiter: max 1 per 45s and 3 per 15 min per IP, plus 30/hr global ceiling
+const ipHistory = new Map();
+let globalSends = [];
+const IP_COOLDOWN_MS = 45_000;
+const IP_WINDOW_MS = 15 * 60_000;
+const IP_MAX_IN_WINDOW = 3;
+const GLOBAL_WINDOW_MS = 60 * 60_000;
+const GLOBAL_MAX_PER_HOUR = 30;
+
+function getClientIp(req) {
+  const cfIp = req.headers["cf-connecting-ip"];
+  if (typeof cfIp === "string" && cfIp.trim()) return cfIp.trim();
+  const xff = req.headers["x-forwarded-for"];
+  if (typeof xff === "string" && xff.trim()) return xff.split(",")[0].trim();
+  return req.socket?.remoteAddress || "unknown";
+}
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  globalSends = globalSends.filter((t) => now - t < GLOBAL_WINDOW_MS);
+  if (globalSends.length >= GLOBAL_MAX_PER_HOUR) {
+    const retryAfter = Math.ceil((GLOBAL_WINDOW_MS - (now - globalSends[0])) / 1000);
+    return { allowed: false, retryAfter, reason: "Inbox is busy right now. Please try again later." };
+  }
+
+  const prev = (ipHistory.get(ip) || []).filter((t) => now - t < IP_WINDOW_MS);
+  if (prev.length) {
+    const sinceLast = now - prev[prev.length - 1];
+    if (sinceLast < IP_COOLDOWN_MS) {
+      const retryAfter = Math.ceil((IP_COOLDOWN_MS - sinceLast) / 1000);
+      return { allowed: false, retryAfter, reason: `Please wait ${retryAfter}s before sending another question.` };
+    }
+    if (prev.length >= IP_MAX_IN_WINDOW) {
+      const retryAfter = Math.ceil((IP_WINDOW_MS - (now - prev[0])) / 1000);
+      return { allowed: false, retryAfter, reason: `You've sent ${IP_MAX_IN_WINDOW} questions recently. Try again in ${Math.ceil(retryAfter / 60)} min.` };
+    }
+  }
+  return { allowed: true, prev };
+}
+
+function recordSend(ip) {
+  const now = Date.now();
+  globalSends.push(now);
+  const prev = (ipHistory.get(ip) || []).filter((t) => now - t < IP_WINDOW_MS);
+  prev.push(now);
+  ipHistory.set(ip, prev);
+  if (ipHistory.size > 1000) {
+    for (const [k, arr] of ipHistory) {
+      if (!arr.some((t) => now - t < IP_WINDOW_MS)) ipHistory.delete(k);
+    }
+  }
+}
+
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
@@ -241,6 +294,17 @@ function sendJson(res, status, body) {
 async function handleAsk(req, res) {
   if (req.method !== "POST") return sendJson(res, 405, { ok: false, error: "Method not allowed" });
 
+  const clientIp = getClientIp(req);
+  const rate = checkRateLimit(clientIp);
+  if (!rate.allowed) {
+    res.writeHead(429, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Retry-After": String(rate.retryAfter)
+    });
+    return res.end(JSON.stringify({ ok: false, rateLimited: true, retryAfter: rate.retryAfter, error: rate.reason }));
+  }
+
   let raw = "";
   for await (const chunk of req) {
     raw += chunk;
@@ -284,6 +348,7 @@ async function handleAsk(req, res) {
       text: ownerText,
       html: ownerHtml
     });
+    recordSend(clientIp);
 
     let confirmationSent = false;
     if (visitorIsEmail) {

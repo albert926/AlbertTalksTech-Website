@@ -993,6 +993,49 @@ if (askForm) {
   }
 
   let confirmResetTimer = null;
+  let cooldownInterval = null;
+  let isSubmitting = false;
+  const COOLDOWN_KEY = "att-ask-cooldown-until";
+
+  function getCooldownRemainingSec() {
+    try {
+      const until = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
+      return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    } catch {
+      return 0;
+    }
+  }
+
+  function startCooldown(seconds) {
+    const until = Date.now() + seconds * 1000;
+    try {
+      localStorage.setItem(COOLDOWN_KEY, String(until));
+    } catch {}
+    syncCooldownUi();
+  }
+
+  function syncCooldownUi() {
+    clearInterval(cooldownInterval);
+    const tick = () => {
+      const rem = getCooldownRemainingSec();
+      if (!askSubmitBtn) return;
+      if (isSubmitting) return;
+      if (rem > 0) {
+        askSubmitBtn.disabled = true;
+        askSubmitBtn.textContent = `Sent — wait ${rem}s before sending another`;
+      } else {
+        askSubmitBtn.disabled = false;
+        askSubmitBtn.textContent = "Send Question";
+        clearInterval(cooldownInterval);
+      }
+    };
+    tick();
+    if (getCooldownRemainingSec() > 0) {
+      cooldownInterval = setInterval(tick, 1000);
+    }
+  }
+
+  syncCooldownUi();
 
   function returnToEmptyForm() {
     clearTimeout(confirmResetTimer);
@@ -1004,6 +1047,7 @@ if (askForm) {
       askConfirm.hidden = true;
     }
     if (askFormFields) askFormFields.hidden = false;
+    syncCooldownUi();
   }
 
   function showPaymentConfirmation({ topic, contact, question, confirmationSent }) {
@@ -1028,7 +1072,7 @@ if (askForm) {
     }
     void askConfirm.offsetWidth;
     askConfirm.classList.add("is-active");
-    toast("Question sent", { icon: "check", duration: 2400 });
+    toast("Question sent to Albert", { icon: "check", duration: 3000 });
 
     confirmResetTimer = setTimeout(() => {
       returnToEmptyForm();
@@ -1041,7 +1085,15 @@ if (askForm) {
 
   askForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (askForm.elements.website?.value.trim()) return;
+
+    const rem = getCooldownRemainingSec();
+    if (rem > 0) {
+      syncCooldownUi();
+      toast(`Please wait ${rem}s before sending another`, { icon: "alert", duration: 2200 });
+      return;
+    }
 
     if (!askForm.checkValidity()) {
       const firstInvalid = askForm.querySelector(":invalid");
@@ -1064,8 +1116,11 @@ if (askForm) {
     const mailtoUrl = `mailto:${emailAddr}?subject=${encodeURIComponent(`[${topic}] Question from ${name}`)}&body=${encodeURIComponent(formatted)}`;
 
     if (CONTENT.formEndpoint) {
+      isSubmitting = true;
       askSubmitBtn.disabled = true;
-      askSubmitBtn.textContent = "Sending...";
+      askSubmitBtn.classList.add("is-sending");
+      askSubmitBtn.textContent = "Sending to Albert...";
+      if (askStatus) askStatus.hidden = true;
       try {
         const res = await fetch(CONTENT.formEndpoint, {
           method: "POST",
@@ -1073,7 +1128,21 @@ if (askForm) {
           body: JSON.stringify({ name, contact, topic, question, website: "" })
         });
         const data = await res.json().catch(() => ({}));
+        if (res.status === 429 || data.rateLimited) {
+          const waitSec = Number(data.retryAfter) || 45;
+          startCooldown(waitSec);
+          showStatusCard({
+            heading: "Slow down a bit",
+            body: data.error || `Please wait ${waitSec}s before sending another question.`,
+            formatted: null,
+            showCopy: false,
+            mailtoUrl: null
+          });
+          toast(`Please wait ${waitSec}s`, { icon: "alert", duration: 2500 });
+          return;
+        }
         if (!res.ok || !data.ok) throw new Error(data.error || "Request failed");
+        startCooldown(60);
         showPaymentConfirmation({
           topic,
           contact,
@@ -1083,14 +1152,15 @@ if (askForm) {
       } catch {
         showStatusCard({
           heading: "Couldn't send automatically right now",
-          body: "Deploy with Cloudflare Workers to send directly, or email / copy your question below.",
+          body: "Email or copy your question below and I'll still get it.",
           formatted,
           showCopy: true,
           mailtoUrl
         });
       } finally {
-        askSubmitBtn.disabled = false;
-        askSubmitBtn.textContent = "Send Question";
+        isSubmitting = false;
+        askSubmitBtn.classList.remove("is-sending");
+        syncCooldownUi();
       }
     } else {
       showStatusCard({

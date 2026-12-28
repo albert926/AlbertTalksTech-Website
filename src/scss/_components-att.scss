@@ -205,8 +205,8 @@
       display: inline-flex;
       align-items: center;
       min-height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
+      padding: 0 13px;
+      border-radius: 8px;
       border: 1px solid transparent;
       text-decoration: none;
       font-size: 0.9rem;
@@ -248,7 +248,7 @@
     min-height: 34px;
     padding: 0;
     border: 1px solid var(--glass-border);
-    border-radius: 999px;
+    border-radius: 10px;
     background: var(--glass-bg);
     color: var(--label-secondary);
     backdrop-filter: blur(16px) saturate(1.7);
@@ -365,19 +365,40 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     min-height: 46px;
-    padding: 0 24px;
-    border-radius: 999px;
+    padding: 0 22px;
+    border-radius: 10px;
     font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: filter 0.16s ease, background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    transition: filter 0.14s ease, background-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
 
-    &:active {
-      transform: scale(0.98);
+    &:active:not(:disabled) {
+      transform: scale(0.985);
     }
+
+    &:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      filter: saturate(0.75);
+    }
+
+    &.is-sending::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      animation: att-spin 0.65s linear infinite;
+    }
+  }
+
+  @keyframes att-spin {
+    to { transform: rotate(360deg); }
   }
 
   .att-btn-primary {
@@ -520,11 +541,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    height: 32px;
+    min-height: 34px;
+    height: 34px;
     min-width: 44px;
-    padding: 0 14px;
-    border-radius: 999px;
+    padding: 0 13px;
+    border-radius: 8px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
     backdrop-filter: blur(14px) saturate(1.7);
@@ -679,7 +700,7 @@
     color: var(--label);
   }
 
-  // Liquid Glass segmented pill tabs (matches <lg-segmented>)
+  // Anthropic / Linear-style soft-squared segmented tracks (matches <lg-segmented>)
   .underline-tabs {
     max-width: 100%;
     min-width: 0;
@@ -688,7 +709,7 @@
     align-items: center;
     gap: 4px;
     padding: 4px;
-    border-radius: 999px;
+    border-radius: 10px;
     background: var(--glass-track);
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 2px light-dark(rgb(19 18 16 / 0.05), rgb(0 0 0 / 0.28));
@@ -709,10 +730,10 @@
     position: relative;
     flex-shrink: 0;
     min-width: 44px;
-    min-height: 36px;
-    padding: 0 16px;
+    min-height: 34px;
+    padding: 0 14px;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: 7px;
     background: transparent;
     color: var(--label-secondary);
     font-size: 0.86rem;
@@ -2299,8 +2320,8 @@
     align-items: center;
     gap: 10px;
     min-height: 36px;
-    padding: 0 14px;
-    border-radius: 999px;
+    padding: 0 13px;
+    border-radius: 8px;
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -2828,7 +2849,7 @@
     min-height: 32px;
     padding: 0 12px;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: 7px;
     background: transparent;
     color: var(--label-secondary);
     font-size: 0.82rem;
@@ -2873,9 +2894,9 @@
     gap: 6px;
     min-inline-size: 32px;
     min-block-size: 32px;
-    padding: 0 13px;
+    padding: 0 12px;
     border: 1px solid var(--glass-border);
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--glass-bg);
     box-shadow: var(--glass-rim), var(--glass-shadow-sm);
     color: var(--label);
@@ -3324,27 +3345,27 @@ lg-segmented.lg-view-seg {
   --lg-track: var(--surface-alt);
   --lg-text-muted: var(--label-secondary);
   --lg-accent: var(--accent-1-text);
-  border: 1px solid var(--separator);
-  border-radius: 999px;
-  padding: 3px;
-  gap: 2px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
 lg-segmented.lg-view-seg .lg-seg__option {
   min-width: 48px;
-  height: 28px;
-  line-height: 28px;
+  height: 30px;
+  line-height: 30px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 7px;
   font-size: 0.78rem;
   font-weight: 500;
 }
 
 lg-segmented.lg-view-seg .lg-refract {
-  border-radius: 999px;
-  padding: 3px;
-  gap: 2px;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
 }
 
 lg-segmented.lg-view-seg .lg-refract .lg-seg__option {
