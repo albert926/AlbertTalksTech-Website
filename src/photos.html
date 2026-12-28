@@ -70,7 +70,41 @@
           <span>Photos</span>
         </div>
         <h1 class="page-title">Planes, birds, and fireworks.</h1>
-        <p class="page-lead">Twelve real shots from Hong Kong and Xiamen on my Canon EOS R. Click any frame for the camera settings and the story behind it.</p>
+        <p class="page-lead">Twelve real shots from Hong Kong and Xiamen on my Canon EOS R. Scroll through the continuous 24mm to 500mm zoom below, or skip straight to the full gallery.</p>
+      </div>
+
+      <!-- CONTINUOUS 24mm TO 500mm OPTICAL ZOOM SHOWCASE -->
+      <div id="zoom-showcase" class="zoom-showcase" role="region" aria-label="Continuous 24mm to 500mm focal length photo zoom">
+        <div class="zoom-stage">
+          <div class="zoom-world" aria-hidden="true"></div>
+
+          <div class="zoom-top-bar">
+            <div class="zoom-focal-readout mono">
+              <span id="zoom-mm-val" class="zoom-mm-num">24</span><span class="zoom-mm-unit">mm</span>
+              <span id="zoom-counter" class="zoom-counter">1 / 12</span>
+            </div>
+            <a href="#photos" class="zoom-skip-btn">Skip to all photos &darr;</a>
+          </div>
+
+          <div class="zoom-bottom-bar">
+            <div class="zoom-caption">
+              <h2 id="zoom-title" class="zoom-title">Disney A320 Over Qingshui Temple</h2>
+              <p id="zoom-meta" class="zoom-meta mono">Qingshui Temple, Xiamen &middot; 1/1250s &middot; f/4.0 &middot; ISO 200</p>
+            </div>
+
+            <div class="zoom-controls">
+              <button type="button" id="zoom-prev" class="icon-btn photo-tag-solid" aria-label="Previous focal length">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+              </button>
+              <button type="button" id="zoom-next" class="icon-btn photo-tag-solid" aria-label="Next focal length">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </button>
+              <button type="button" id="zoom-inspect" class="control-btn-sm photo-tag-solid">Inspect EXIF</button>
+            </div>
+
+            <div id="zoom-barrel" class="zoom-barrel" role="group" aria-label="Jump to focal length"></div>
+          </div>
+        </div>
       </div>
 
       <section id="photos" class="section section-photos container" aria-labelledby="photos-title">

@@ -314,11 +314,36 @@ async function handleAsk(request, env) {
   }
 }
 
+const COUNTRY_TO_LANG = {
+  HK: "zh-Hant", TW: "zh-Hant", MO: "zh-Hant",
+  CN: "zh-Hans", SG: "zh-Hans",
+  JP: "ja",
+  KR: "ko",
+  ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es", UY: "es", CR: "es", PA: "es",
+  FR: "fr", MC: "fr", LU: "fr",
+  DE: "de", AT: "de", LI: "de"
+};
+
+function handleLocale(request) {
+  const cfCountry = (request.cf?.country || request.headers.get("cf-ipcountry") || "").toUpperCase();
+  const country = /^[A-Z]{2}$/.test(cfCountry) && cfCountry !== "XX" && cfCountry !== "T1" ? cfCountry : null;
+  const suggestedLang = (country && COUNTRY_TO_LANG[country]) || null;
+  return json({
+    ok: true,
+    country,
+    suggestedLang,
+    acceptLanguage: request.headers.get("accept-language") || ""
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/ask") {
       return handleAsk(request, env);
+    }
+    if (url.pathname === "/api/locale") {
+      return handleLocale(request);
     }
     return env.ASSETS.fetch(request);
   }

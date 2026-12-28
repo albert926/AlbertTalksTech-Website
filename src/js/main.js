@@ -13,8 +13,10 @@ import { SITE_CONTENT as CONTENT } from "./content.js";
 import { initFlightGlobe } from "./globe.js";
 import { initFlightScroll } from "./flight-scroll.js";
 import { initCameraPlay } from "./camera-play.js";
+import { initZoomShowcase } from "./zoom-showcase.js";
 import { hydrateCodeBoxes, initGuideDemos } from "./guides.js";
 import { toast } from "../lib/components.js";
+import { initI18n, t, localizePhoto, localizeObsessions, localizeBench, localizeHomelab, localizeQa } from "./i18n.js";
 
 const SCHEME_KEY = "color-scheme";
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -137,9 +139,9 @@ let filmstripThumbs = [];
 let archSwipeMoved = false;
 
 function formatCategory(cat) {
-  if (cat === "planes") return "Planes";
-  if (cat === "birds") return "Birds";
-  if (cat === "fireworks") return "Fireworks";
+  if (cat === "planes") return t("catPlanes");
+  if (cat === "birds") return t("catBirds");
+  if (cat === "fireworks") return t("catFireworks");
   return cat;
 }
 
@@ -197,7 +199,7 @@ function updateArchPositions(instant = false) {
   const total = visiblePhotos.length;
   activeArchIndex = ((activeArchIndex % total) + total) % total;
 
-  const focused = visiblePhotos[activeArchIndex];
+  const focused = localizePhoto(visiblePhotos[activeArchIndex]);
   if (archTitleEl) archTitleEl.textContent = focused.title;
   if (archExifEl) archExifEl.textContent = `${focused.exif.focal}, ${focused.exif.aperture}`;
 
@@ -289,7 +291,7 @@ function buildFilmstripThumbs() {
 function updateFilmstripFrame() {
   if (!visiblePhotos.length) return;
   activeStripIndex = Math.min(activeStripIndex, visiblePhotos.length - 1);
-  const current = visiblePhotos[activeStripIndex];
+  const current = localizePhoto(visiblePhotos[activeStripIndex]);
   if (filmstripMainImg) {
     if (filmstripMainImg.src !== current.src) filmstripMainImg.src = current.src;
     filmstripMainImg.alt = current.alt;
@@ -401,7 +403,8 @@ function renderGallery() {
 
   if (!photoGrid) return;
   photoGrid.replaceChildren();
-  visiblePhotos.forEach((photo, idx) => {
+  visiblePhotos.forEach((rawPhoto, idx) => {
+    const photo = localizePhoto(rawPhoto);
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = `photo-tile ${getGridSpanClass(idx, visiblePhotos.length)}`;
@@ -462,7 +465,7 @@ function hydrateStaticMedia() {
 
 function updateLightboxContent() {
   const list = visiblePhotos.length ? visiblePhotos : CONTENT.photos;
-  const photo = list[currentLightboxIndex];
+  const photo = localizePhoto(list[currentLightboxIndex]);
   if (!photo) return;
 
   lbImg.src = photo.src;
@@ -474,12 +477,12 @@ function updateLightboxContent() {
 
   lbExif.replaceChildren();
   const entries = [
-    ["Focal length", photo.exif.focal],
-    ["Aperture", photo.exif.aperture],
-    ["Shutter", photo.exif.shutter],
-    ["ISO", photo.exif.iso],
-    ["Location", photo.location],
-    ["Gear", photo.exif.camera ? `${photo.exif.camera} · ${photo.exif.gear}` : photo.exif.gear]
+    [t("exifFocal"), photo.exif.focal],
+    [t("exifAperture"), photo.exif.aperture],
+    [t("exifShutter"), photo.exif.shutter],
+    [t("exifIso"), photo.exif.iso],
+    [t("exifLocation"), photo.location],
+    [t("exifGear"), photo.exif.camera ? `${photo.exif.camera} · ${photo.exif.gear}` : photo.exif.gear]
   ];
   entries.forEach(([label, value]) => {
     const cell = document.createElement("div");
@@ -564,8 +567,8 @@ function renderObsessions(key) {
   const listEl = document.getElementById("obs-list");
   const headingEl = document.getElementById("obs-heading");
   if (!listEl) return;
-  const items = CONTENT.bento.obsessions[key] || [];
-  if (headingEl) headingEl.textContent = key === "now" ? "Right now" : "Up next";
+  const items = localizeObsessions(key, CONTENT.bento.obsessions[key] || []);
+  if (headingEl) headingEl.textContent = key === "now" ? t("rightNow") : t("upNext");
   listEl.replaceChildren();
   items.forEach((item) => {
     const li = document.createElement("li");
@@ -591,7 +594,7 @@ const benchTopics = {
 };
 
 function renderBenchDetail(key) {
-  const data = benchTopics[key];
+  const data = localizeBench(key, benchTopics[key]);
   if (!data) return;
   const titleEl = document.getElementById("bench-title");
   const copyEl = document.getElementById("bench-copy");
@@ -646,7 +649,8 @@ function selectRackById(id) {
   syncTopoHighlight(target);
 }
 
-function renderRackPanel(node) {
+function renderRackPanel(rawNode) {
+  const node = localizeHomelab(rawNode);
   if (!rackPanelEl || !node) return;
   rackPanelEl.setAttribute("aria-labelledby", `rack-tab-${node.id}`);
   rackPanelEl.replaceChildren();
@@ -673,7 +677,7 @@ function renderRackPanel(node) {
   whyBox.className = "rack-why";
   const whyLabel = document.createElement("span");
   whyLabel.className = "rack-why-label";
-  whyLabel.textContent = "Why I run it";
+  whyLabel.textContent = t("whyIRunIt");
   const whyText = document.createElement("span");
   whyText.className = "rack-why-text";
   whyText.textContent = node.why;
@@ -698,7 +702,8 @@ function initRackTabs() {
   if (!rackTabsEl) return;
   rackButtons = [];
   rackTabsEl.replaceChildren();
-  CONTENT.homelab.forEach((node, idx) => {
+  CONTENT.homelab.forEach((rawNode, idx) => {
+    const node = localizeHomelab(rawNode);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.id = `rack-tab-${node.id}`;
@@ -769,7 +774,8 @@ function renderQa() {
     : CONTENT.qa.filter((item) => item.category === activeQaFilter);
 
   qaListEl.replaceChildren();
-  items.forEach((item, idx) => {
+  items.forEach((rawItem, idx) => {
+    const item = localizeQa(rawItem);
     const details = document.createElement("details");
     details.className = "qa-row";
     if (idx === 0) details.open = true;
@@ -1024,10 +1030,10 @@ if (askForm) {
       if (isSubmitting) return;
       if (rem > 0) {
         askSubmitBtn.disabled = true;
-        askSubmitBtn.textContent = `Sent — wait ${rem}s before sending another`;
+        askSubmitBtn.textContent = t("cooldownWait", rem);
       } else {
         askSubmitBtn.disabled = false;
-        askSubmitBtn.textContent = "Send Question";
+        askSubmitBtn.textContent = t("sendQuestion");
         clearInterval(cooldownInterval);
       }
     };
@@ -1058,8 +1064,8 @@ if (askForm) {
     if (askStatus) askStatus.hidden = true;
     if (askConfirmDetail) {
       askConfirmDetail.textContent = confirmationSent
-        ? `Confirmation emailed from noreply@alberttalkstech.com to ${contact}. I'll reply soon.`
-        : `Sent to albert@alberttalkstech.com. I'll get back to you via ${contact}.`;
+        ? t("confirmWithEmail", contact)
+        : t("confirmNoEmail", contact);
     }
     if (askConfirmSummary) {
       askConfirmSummary.textContent = `[${topic}] ${question}`;
@@ -1074,7 +1080,7 @@ if (askForm) {
     }
     void askConfirm.offsetWidth;
     askConfirm.classList.add("is-active");
-    toast("Question sent to Albert", { icon: "check", duration: 3000 });
+    toast(t("toastSent"), { icon: "check", duration: 3000 });
 
     confirmResetTimer = setTimeout(() => {
       returnToEmptyForm();
@@ -1121,7 +1127,7 @@ if (askForm) {
       isSubmitting = true;
       askSubmitBtn.disabled = true;
       askSubmitBtn.classList.add("is-sending");
-      askSubmitBtn.textContent = "Sending to Albert...";
+      askSubmitBtn.textContent = t("sendingToAlbert");
       if (askStatus) askStatus.hidden = true;
       try {
         const res = await fetch(CONTENT.formEndpoint, {
@@ -1239,52 +1245,73 @@ function initScrollMotion() {
 
   if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) return;
 
-  const targets = document.querySelectorAll([
-    ".section-head",
-    ".compare-block",
-    ".editorial-banner-inner",
-    ".topic-dir-row",
-    ".link-row",
-    ".topo-node",
-    ".topo-mesh-bar",
-    ".guide-article",
-    ".form-panel",
-    ".guide-callout",
-    ".workbench-figure"
-  ].join(", "));
-
-  const vh = window.innerHeight || 900;
-  const toObserve = [];
-
-  targets.forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    // Never hide elements already visible above the fold on initial paint
-    if (rect.top > vh * 0.94) {
-      el.classList.add("reveal-ready");
-      // Gentle stagger for sibling rows/nodes inside the same parent
-      const siblings = [...(el.parentElement?.children || [])].filter((c) => c.matches(el.tagName));
-      const idx = siblings.indexOf(el);
-      if (idx > 0 && idx < 6) {
-        el.style.setProperty("--reveal-delay", `${idx * 55}ms`);
-      }
-      toObserve.push(el);
-    }
-  });
-
-  if (!toObserve.length) return;
+  const REVEAL_CONFIG = [
+    { selector: ".hero-media-wrap, .arch-gallery, .filmstrip-view, .compare-stage, .play-card, .homelab-stage, .workbench-figure, .guide-demo", variant: "reveal-scale" },
+    { selector: ".about-rail, .qa-column", variant: "reveal-left" },
+    { selector: ".photos-controls, .about-main, .form-panel", variant: "reveal-right" },
+    { selector: ".topic-dir-row, .link-row, .topo-node, .topo-mesh-bar, .qa-row, .photo-tile", variant: "reveal-row" },
+    { selector: ".section-head-copy > *, .compare-head, .editorial-banner-inner > *, .guide-article, .guide-callout, .rack-inspector, .site-footer", variant: "" }
+  ];
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("is-revealed");
-        io.unobserve(entry.target);
+        const el = entry.target;
+        el.classList.add("is-revealed");
+        el.addEventListener("transitionend", () => el.classList.add("is-settled"), { once: true });
+        io.unobserve(el);
       }
     });
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
 
-  toObserve.forEach((el) => io.observe(el));
+  // Batch all geometry reads before mutating classes to prevent layout thrashing
+  const vh = window.innerHeight || 900;
+  const candidates = [];
+  const seen = new Set();
+
+  REVEAL_CONFIG.forEach(({ selector, variant }) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.top > vh * 0.92 && rect.height > 0) {
+        candidates.push({ el, variant });
+      }
+    });
+  });
+
+  // Group siblings inside the same parent for clean Canva/HKIS cascade stagger
+  const parentCounts = new Map();
+  candidates.forEach(({ el, variant }) => {
+    const parent = el.parentElement;
+    const idx = parentCounts.get(parent) || 0;
+    parentCounts.set(parent, idx + 1);
+    el.classList.add("reveal-ready");
+    if (variant) el.classList.add(variant);
+    if (idx > 0 && idx < 8) {
+      el.style.setProperty("--reveal-delay", `${idx * 85}ms`);
+    }
+    io.observe(el);
+  });
 }
 
 initScrollMotion();
 initFlightScroll({ reducedMotionQuery });
 initCameraPlay(CONTENT.photos, { reducedMotionQuery });
+initZoomShowcase(CONTENT.photos, { openLightbox, reducedMotionQuery });
+
+window.addEventListener("att:langchange", () => {
+  renderGallery();
+  const activeObs = document.querySelector("[data-obs-tab].is-active")?.dataset.obsTab || "now";
+  renderObsessions(activeObs);
+  const activeBench = document.querySelector("[data-bench-tab].is-active")?.dataset.benchTab || "functional";
+  renderBenchDetail(activeBench);
+  initRackTabs();
+  renderQa();
+  if (lightbox?.open) updateLightboxContent();
+  if (askSubmitBtn && !askSubmitBtn.classList.contains("is-sending") && !askSubmitBtn.disabled) {
+    askSubmitBtn.textContent = t("sendQuestion");
+  }
+});
+
+initI18n();

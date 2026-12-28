@@ -378,10 +378,35 @@ async function handleAsk(req, res) {
   }
 }
 
+const COUNTRY_TO_LANG = {
+  HK: "zh-Hant", TW: "zh-Hant", MO: "zh-Hant",
+  CN: "zh-Hans", SG: "zh-Hans",
+  JP: "ja",
+  KR: "ko",
+  ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es", UY: "es", CR: "es", PA: "es",
+  FR: "fr", MC: "fr", LU: "fr",
+  DE: "de", AT: "de", LI: "de"
+};
+
+function handleLocale(req, res) {
+  const raw = typeof req.headers["cf-ipcountry"] === "string" ? req.headers["cf-ipcountry"].trim().toUpperCase() : "";
+  const country = /^[A-Z]{2}$/.test(raw) && raw !== "XX" && raw !== "T1" ? raw : null;
+  const suggestedLang = (country && COUNTRY_TO_LANG[country]) || null;
+  return sendJson(res, 200, {
+    ok: true,
+    country,
+    suggestedLang,
+    acceptLanguage: typeof req.headers["accept-language"] === "string" ? req.headers["accept-language"] : ""
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   if (url.pathname === "/api/ask") {
     return handleAsk(req, res);
+  }
+  if (url.pathname === "/api/locale") {
+    return handleLocale(req, res);
   }
 
   let relPath = decodeURIComponent(url.pathname);

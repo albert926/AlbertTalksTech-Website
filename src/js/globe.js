@@ -6,6 +6,8 @@
  * ResizeObserver, and auto-pausing rAF loop when paused/offscreen/hidden.
  */
 
+import { t } from "./i18n.js";
+
 const TAU = Math.PI * 2;
 
 // Strictly ascending longitude profile [lon, northCoastLat] for Antarctica
@@ -521,8 +523,10 @@ export function initFlightGlobe({ reducedMotionQuery }) {
   }
 
   function updateButtons() {
-    if (pauseBtn) pauseBtn.textContent = paused ? "Play" : "Pause";
+    if (pauseBtn) pauseBtn.textContent = paused ? t("play") : t("pause");
   }
+
+  window.addEventListener("att:langchange", updateButtons);
 
   function shouldAnimate() {
     return !document.hidden && isVisible && !paused;
