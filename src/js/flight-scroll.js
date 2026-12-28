@@ -276,6 +276,38 @@ function mountRadarScope(wrap) {
         </linearGradient>
       </defs>
 
+      <!-- Left-side VHHH live altitude tape & active arrival strip (balances left margin) -->
+      <g class="radar-left-strip" transform="translate(36, 150)">
+        <text class="flight-waypoints radar-tag" x="0" y="0">VHHH ATIS · INFO K</text>
+        <text class="flight-waypoints radar-sub" x="0" y="14">RWY 07R/07C · WIND 080/12KT</text>
+        <text class="flight-waypoints radar-sub" x="0" y="28">QNH 1013 · CAVOK</text>
+        <line class="flight-corridor" x1="0" y1="42" x2="145" y2="42" />
+        <text class="flight-waypoints" x="0" y="64">FL120 ─ CPA888</text>
+        <text class="flight-waypoints" x="0" y="84"> 4500 ─ CXA821</text>
+        <text class="flight-waypoints" x="0" y="104"> 3200 ─ HKE604</text>
+        <text class="flight-waypoints" x="0" y="124"> 1800 ─ UAE380</text>
+        <text class="flight-waypoints" x="0" y="144">  900 ─ CES507</text>
+
+        <!-- Vertical scroll-linked altitude ladder -->
+        <g transform="translate(8, 185)">
+          <line class="flight-corridor" x1="0" y1="0" x2="0" y2="390" />
+          <line class="radar-spoke" x1="-5" y1="0" x2="6" y2="0" />
+          <line class="radar-spoke" x1="-5" y1="97" x2="6" y2="97" />
+          <line class="radar-spoke" x1="-5" y1="195" x2="6" y2="195" />
+          <line class="radar-spoke" x1="-5" y1="292" x2="6" y2="292" />
+          <line class="radar-spoke" x1="-5" y1="390" x2="6" y2="390" />
+          <text class="flight-waypoints" x="14" y="3">FL350</text>
+          <text class="flight-waypoints" x="14" y="100">FL240</text>
+          <text class="flight-waypoints" x="14" y="198">FL120</text>
+          <text class="flight-waypoints" x="14" y="295">3000 FT</text>
+          <text class="flight-waypoints" x="14" y="393">07R GND</text>
+          <g id="radar-alt-bug" transform="translate(0, 0)">
+            <polygon class="radar-dot-trail" points="-8,-4 0,0 -8,4" />
+            <line class="radar-beam" x1="0" y1="0" x2="10" y2="0" />
+          </g>
+        </g>
+      </g>
+
       <g transform="translate(1375, 450)">
         <!-- Concentric ADS-B range rings -->
         <circle class="flight-corridor" r="120" fill="none" />
@@ -312,6 +344,7 @@ function mountRadarScope(wrap) {
   `;
 
   const sweepGroup = wrap.querySelector("#radar-sweep-group");
+  const altBug = wrap.querySelector("#radar-alt-bug");
   const els = tracks.map((tr, i) => ({
     tr,
     ac: wrap.querySelector(`#radar-ac-${i}`),
@@ -325,6 +358,7 @@ function mountRadarScope(wrap) {
     // Sweep glides smoothly through a 150-deg western approach sector as you scroll
     const sweepDeg = -70 + t * 140;
     sweepGroup.setAttribute("transform", `rotate(${sweepDeg.toFixed(1)})`);
+    if (altBug) altBug.setAttribute("transform", `translate(0, ${(t * 390).toFixed(1)})`);
 
     els.forEach(({ tr, ac, vec, d1, d2, d3 }) => {
       const dx = tr.x1 - tr.x0;
