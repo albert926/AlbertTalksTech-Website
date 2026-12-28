@@ -220,18 +220,31 @@ export const CONTENT_I18N = {
         title: "前後對比 RAW 滑桿",
         badge: "滑桿與介面",
         summary: "把修好的相片疊在未修的 RAW 檔下方，用單一 CSS 變數 --pos 裁切上層，再交給原生 <input type=\"range\"> 免費搞定滑鼠、觸控與鍵盤支援。",
+        points: [
+          "<strong>兩張相片裁切必須完全一致：</strong>用相同的長寬比、像素裁切與鏡頭變形校正匯出 RAW 與後製圖，拖動分隔線時邊緣才不會跳動。",
+          "<strong>用 <code>clip-path: inset()</code> 而非改寬度：</strong>裁切不會縮放或壓扁圖片，讓上下兩層逐像素精準對齊。",
+          "<strong>零手寫拖曳計算：</strong>把透明的 range 滑桿鋪滿整個畫面，只要 6 行 JavaScript 就能同時支援方向鍵與觸控拖動。"
+        ],
         demoBar: "互動示範：左右拖動"
       },
       "guide-arch": {
         title: "扇形相簿輪播",
         badge: "輪播效果",
         summary: "每張相片卡片只需要 JavaScript 傳入兩個 CSS 變數：帶正負號的距離 --offset（-2 到 +2）與絕對距離 --abs（0 到 2），其餘曲線、旋轉、縮放與透明度全交給 GPU 計算。",
+        points: [
+          "<strong>一行做出拋物線弧度：</strong>把 <code>var(--abs) * var(--abs)</code> 相乘，讓外側卡片像實體相片扇一樣自然下垂。",
+          "<strong>頭尾無縫循環：</strong>計算最短帶號距離，讓第一張與最後一張相片自然相鄰，不需要複製 DOM 節點。"
+        ],
         demoBar: "互動示範：點擊任一卡片或切換"
       },
       "guide-snap": {
         title: "原生 Scroll-Snap 輪播",
         badge: "輪播效果",
         summary: "想要在 JavaScript 載入失敗時依然絲滑的觸控板與觸控滑動，先以原生 CSS scroll-snap 打底，再疊加輕量的上一張、下一張與頁碼控制。",
+        points: [
+          "<strong>只限制橫向過度捲動：</strong>使用 <code>overscroll-behavior-x: contain</code>，滑過最後一張時不會誤觸瀏覽器上一頁，同時保持頁面直向捲動順暢。",
+          "<strong>溫和播報切換結果：</strong>監聽 <code>scrollend</code>（搭配去抖動的 <code>scroll</code> 後備方案），即時更新 <code>aria-live=\"polite\"</code> 狀態與當前頁碼指示器。"
+        ],
         demoBar: "滑動、捲動或點擊按鈕"
       },
       "guide-copy": {
@@ -468,18 +481,31 @@ export const CONTENT_I18N = {
         title: "前后对比 RAW 滑块",
         badge: "滑块与界面",
         summary: "把修好的照片叠在未修的 RAW 文件下方，用单个 CSS 变量 --pos 裁剪上层，再交给原生 <input type=\"range\"> 免费实现鼠标、触控与键盘支持。",
+        points: [
+          "<strong>两张照片裁剪必须完全一致：</strong>用相同的长宽比、像素裁剪和镜头畸变校正导出 RAW 与成片，拖动分隔线时边缘才不会跳动。",
+          "<strong>用 <code>clip-path: inset()</code> 而非改宽度：</strong>裁剪不会缩放或压扁图片，让上下两层逐像素精准对齐。",
+          "<strong>零手写拖拽计算：</strong>把透明的 range 滑块铺满整个舞台，只需 6 行 JavaScript 即可同时支持方向键与触控滑动。"
+        ],
         demoBar: "实时演示：左右拖动"
       },
       "guide-arch": {
         title: "扇形相册轮播",
         badge: "轮播效果",
         summary: "每张照片卡片只需要 JavaScript 传入两个 CSS 变量：带正负号的距离 --offset（-2 到 +2）和绝对距离 --abs（0 到 2），曲线、旋转、缩放与透明度全由 GPU 计算。",
+        points: [
+          "<strong>一行实现抛物线弧度：</strong>将 <code>var(--abs) * var(--abs)</code> 相乘，让外侧卡片像实体照片扇一样自然下垂。",
+          "<strong>首尾无缝循环：</strong>计算最短带符号距离，让第一张与最后一张自然相邻，无需复制 DOM 节点。"
+        ],
         demoBar: "实时演示：点击任意卡片或切换"
       },
       "guide-snap": {
         title: "原生 Scroll-Snap 轮播",
         badge: "轮播效果",
         summary: "想要在 JavaScript 加载失败时依然丝滑的触控板与触控滑动，先用原生 CSS scroll-snap 打底，再叠加轻量的上一张、下一张和页码控制。",
+        points: [
+          "<strong>仅限制横向过度滚动：</strong>使用 <code>overscroll-behavior-x: contain</code>，滑过最后一张时不会误触浏览器后退，同时保持页面纵向滚动自然。",
+          "<strong>温和播报切换结果：</strong>监听 <code>scrollend</code>（配合防抖 <code>scroll</code> 降级方案），及时更新 <code>aria-live=\"polite\"</code> 状态与当前指示点。"
+        ],
         demoBar: "滑动、滚动或点击按钮"
       },
       "guide-copy": {
@@ -674,9 +700,37 @@ export const CONTENT_I18N = {
       serveit: { role: "ネットワーク DNS", summary: "LAN 全体の Pi-hole FTL 広告ブロックと DNSCrypt-Proxy DoH。" }
     },
     guides: {
-      "guide-compare": { title: "RAW 現像ビフォー・アフター比較スライダー", badge: "スライダー & UI", summary: "編集後の写真を RAW 写真の下に重ね、CSS 変数 --pos で上層をクリップ。ネイティブの range 入力だけでマウス・タッチ・キーボードに対応します。", demoBar: "ライブデモ：左右にドラッグ" },
-      "guide-arch": { title: "扇形フォトアーチ・カルーセル", badge: "カルーセル", summary: "各カードに渡すのは --offset と --abs の 2 つの CSS 変数だけ。カーブ・回転・拡大縮小・透明度はすべて GPU 側で計算します。", demoBar: "ライブデモ：カードをクリックまたは切り替え" },
-      "guide-snap": { title: "ネイティブ Scroll-Snap カルーセル", badge: "カルーセル", summary: "JavaScript がなくても滑らかに動く CSS scroll-snap を土台に、軽量な前後ボタンとインジケーターを足しています。", demoBar: "スワイプ・スクロール・ボタンで操作" },
+      "guide-compare": {
+        title: "RAW 現像ビフォー・アフター比較スライダー",
+        badge: "スライダー & UI",
+        summary: "編集後の写真を RAW 写真の下に重ね、CSS 変数 --pos で上層をクリップ。ネイティブの range 入力だけでマウス・タッチ・キーボードに対応します。",
+        points: [
+          "<strong>2枚のトリミングを完全一致させる：</strong>RAW と現像後の画像を同じ縦横比・ピクセル切り抜き・レンズ補正で書き出すと、境界線がずれません。",
+          "<strong>幅変更ではなく <code>clip-path: inset()</code> を使う：</strong>クリッピングなら画像が伸縮せず、上下のレイヤーがピクセル単位で重なります。",
+          "<strong>ドラッグ計算は不要：</strong>透明な range 入力を全面に重ねるだけで、わずか 6 行の JavaScript でキーボードとタッチ操作に対応できます。"
+        ],
+        demoBar: "ライブデモ：左右にドラッグ"
+      },
+      "guide-arch": {
+        title: "扇形フォトアーチ・カルーセル",
+        badge: "カルーセル",
+        summary: "各カードに渡すのは --offset と --abs の 2 つの CSS 変数だけ。カーブ・回転・拡大縮小・透明度はすべて GPU 側で計算します。",
+        points: [
+          "<strong>1行で放物線アーチ：</strong><code>var(--abs) * var(--abs)</code> を掛けることで、外側のカードが紙の写真のように自然に下がります。",
+          "<strong>シームレスな循環：</strong>最短の符号付き距離を計算すれば、DOM を複製せずに先頭と末尾をつなげられます。"
+        ],
+        demoBar: "ライブデモ：カードをクリックまたは切り替え"
+      },
+      "guide-snap": {
+        title: "ネイティブ Scroll-Snap カルーセル",
+        badge: "カルーセル",
+        summary: "JavaScript がなくても滑らかに動く CSS scroll-snap を土台に、軽量な前後ボタンとインジケーターを足しています。",
+        points: [
+          "<strong>横方向のオーバースクロールだけ制御：</strong><code>overscroll-behavior-x: contain</code> を指定すると、端までスワイプしてもブラウザの戻る動作にならず縦スクロールも自然です。",
+          "<strong>静止したスライドを静かに通知：</strong><code>scrollend</code>（未対応環境ではデバウンスした <code>scroll</code>）を監視して <code>aria-live=\"polite\"</code> とインジケーターを更新します。"
+        ],
+        demoBar: "スワイプ・スクロール・ボタンで操作"
+      },
       "guide-copy": { title: "アクセシブルなコピーコードボックス", badge: "スライダー & UI", summary: "HTML Invoker Commands と Async Clipboard API を使い、視覚的にもスクリーンリーダーにも分かりやすくコピー完了を伝えます。" },
       prev: "← 前へ",
       next: "次へ →"
@@ -757,9 +811,37 @@ export const CONTENT_I18N = {
       serveit: { role: "네트워크 DNS", summary: "전체 LAN을 위한 Pi-hole FTL 광고 차단 및 DNSCrypt-Proxy DoH." }
     },
     guides: {
-      "guide-compare": { title: "전/후 RAW 비교 슬라이더", badge: "슬라이더 & UI", summary: "보정된 사진을 RAW 아래에 두고 CSS 변수 --pos로 위 레이어를 잘라냅니다. 네이티브 range 입력으로 마우스·터치·키보드를 한 번에 지원합니다.", demoBar: "라이브 데모: 좌우로 드래그" },
-      "guide-arch": { title: "부채꼴 포토 아치 캐러셀", badge: "캐러셀", summary: "각 카드에는 --offset과 --abs 두 변수만 넘기면 됩니다. 곡선, 회전, 크기, 투명도는 모두 GPU에서 계산됩니다.", demoBar: "라이브 데모: 카드를 클릭하거나 넘겨 보세요" },
-      "guide-snap": { title: "네이티브 Scroll-Snap 캐러셀", badge: "캐러셀", summary: "JS 없이도 부드러운 CSS scroll-snap 위에 가벼운 이전/다음 버튼과 인디케이터를 얹었습니다.", demoBar: "스와이프, 스크롤 또는 버튼 사용" },
+      "guide-compare": {
+        title: "전/후 RAW 비교 슬라이더",
+        badge: "슬라이더 & UI",
+        summary: "보정된 사진을 RAW 아래에 두고 CSS 변수 --pos로 위 레이어를 잘라냅니다. 네이티브 range 입력으로 마우스·터치·키보드를 한 번에 지원합니다.",
+        points: [
+          "<strong>두 사진의 크롭을 완벽히 맞추기:</strong> RAW와 보정본을 동일한 비율, 픽셀 크롭, 렌즈 왜곡 보정으로 내보내야 구분선을 끌 때 경계가 튀지 않습니다.",
+          "<strong>너비 변경 대신 <code>clip-path: inset()</code> 사용:</strong> 클리핑은 이미지를 늘리거나 찌그러뜨리지 않아 두 레이어가 픽셀 단위로 정확히 겹칩니다.",
+          "<strong>드래그 계산 코드 불필요:</strong> 투명한 range 입력을 무대 전체에 덮으면 6줄의 JavaScript만으로 방향키와 터치 스크러빙을 지원합니다."
+        ],
+        demoBar: "라이브 데모: 좌우로 드래그"
+      },
+      "guide-arch": {
+        title: "부채꼴 포토 아치 캐러셀",
+        badge: "캐러셀",
+        summary: "각 카드에는 --offset과 --abs 두 변수만 넘기면 됩니다. 곡선, 회전, 크기, 투명도는 모두 GPU에서 계산됩니다.",
+        points: [
+          "<strong>한 줄로 포물선 곡선:</strong> <code>var(--abs) * var(--abs)</code>를 곱해 바깥쪽 카드가 인화 사진 부채처럼 자연스럽게 내려갑니다.",
+          "<strong>순환 래핑:</strong> 가장 짧은 부호 거리를 계산해 DOM 노드를 복제하지 않고도 첫 카드와 마지막 카드가 자연스럽게 이어집니다."
+        ],
+        demoBar: "라이브 데모: 카드를 클릭하거나 넘겨 보세요"
+      },
+      "guide-snap": {
+        title: "네이티브 Scroll-Snap 캐러셀",
+        badge: "캐러셀",
+        summary: "JS 없이도 부드러운 CSS scroll-snap 위에 가벼운 이전/다음 버튼과 인디케이터를 얹었습니다.",
+        points: [
+          "<strong>가로 오버스크롤만 제한:</strong> <code>overscroll-behavior-x: contain</code>을 써서 마지막 슬라이드를 넘겨도 브라우저 뒤로가기가 실행되지 않고 세로 스크롤은 자연스럽게 유지됩니다.",
+          "<strong>정착된 슬라이드 안내:</strong> <code>scrollend</code>(또는 디바운스된 <code>scroll</code>)를 감지해 <code>aria-live=\"polite\"</code> 상태와 활성 인디케이터를 갱신합니다."
+        ],
+        demoBar: "스와이프, 스크롤 또는 버튼 사용"
+      },
       "guide-copy": { title: "접근성 복사 코드 박스", badge: "슬라이더 & UI", summary: "HTML Invoker Commands와 Async Clipboard API로 시각 사용자와 스크린 리더 모두에게 즉시 복사 완료를 알립니다." },
       prev: "← 이전",
       next: "다음 →"
@@ -840,9 +922,37 @@ export const CONTENT_I18N = {
       serveit: { role: "DNS de red", summary: "Bloqueo de anuncios Pi-hole FTL y DNSCrypt-Proxy DoH para toda la LAN." }
     },
     guides: {
-      "guide-compare": { title: "Comparador RAW Antes / Después", badge: "Sliders y UI", summary: "Apila la foto editada bajo el RAW sin editar, recorta con --pos y deja que un input range nativo maneje ratón, tacto y teclado.", demoBar: "Demo en vivo: arrastra izquierda o derecha" },
-      "guide-arch": { title: "Carrusel en arco en abanico", badge: "Carruseles", summary: "Cada tarjeta solo necesita --offset y --abs desde JS; CSS calcula curva, rotación, escala y opacidad en GPU.", demoBar: "Demo en vivo: haz clic en cualquier tarjeta" },
-      "guide-snap": { title: "Carrusel nativo Scroll-Snap", badge: "Carruseles", summary: "Construido sobre CSS scroll-snap nativo para fluidez táctil incluso sin JS, con botones ligeros encima.", demoBar: "Desliza, desplaza o usa los botones" },
+      "guide-compare": {
+        title: "Comparador RAW Antes / Después",
+        badge: "Sliders y UI",
+        summary: "Apila la foto editada bajo el RAW sin editar, recorta con --pos y deja que un input range nativo maneje ratón, tacto y teclado.",
+        points: [
+          "<strong>Mantén ambos encuadres idénticos:</strong> Exporta el RAW y la foto editada con la misma relación de aspecto, recorte y corrección de lente para que los bordes nunca salten.",
+          "<strong>Usa <code>clip-path: inset()</code> en lugar de cambiar el ancho:</strong> Recortar nunca deforma ni redimensiona la imagen, manteniendo ambas capas alineadas píxel a píxel.",
+          "<strong>Sin cálculos de arrastre:</strong> Estirar un input range transparente sobre la imagen da soporte accesible de teclado y tacto en 6 líneas de JavaScript."
+        ],
+        demoBar: "Demo en vivo: arrastra izquierda o derecha"
+      },
+      "guide-arch": {
+        title: "Carrusel en arco en abanico",
+        badge: "Carruseles",
+        summary: "Cada tarjeta solo necesita --offset y --abs desde JS; CSS calcula curva, rotación, escala y opacidad en GPU.",
+        points: [
+          "<strong>Arco parabólico en una línea:</strong> Multiplicar <code>var(--abs) * var(--abs)</code> baja suavemente las tarjetas exteriores como un abanico de fotos.",
+          "<strong>Bucle circular:</strong> Calcular la distancia con signo más corta permite que la primera y última tarjeta se toquen sin clonar nodos DOM."
+        ],
+        demoBar: "Demo en vivo: haz clic en cualquier tarjeta"
+      },
+      "guide-snap": {
+        title: "Carrusel nativo Scroll-Snap",
+        badge: "Carruseles",
+        summary: "Construido sobre CSS scroll-snap nativo para fluidez táctil incluso sin JS, con botones ligeros encima.",
+        points: [
+          "<strong>Contén solo el overscroll horizontal:</strong> Usa <code>overscroll-behavior-x: contain</code> para que deslizar al final no active el botón atrás del navegador, dejando libre el scroll vertical.",
+          "<strong>Anuncia la diapositiva activa:</strong> Escucha <code>scrollend</code> (con respaldo de <code>scroll</code>) para actualizar <code>aria-live=\"polite\"</code> y el indicador activo."
+        ],
+        demoBar: "Desliza, desplaza o usa los botones"
+      },
       "guide-copy": { title: "Cajas de código copiables accesibles", badge: "Sliders y UI", summary: "Usa HTML Invoker Commands con fallback de clic, Async Clipboard API y confirmación accesible." },
       prev: "← Anterior",
       next: "Siguiente →"
@@ -923,9 +1033,37 @@ export const CONTENT_I18N = {
       serveit: { role: "DNS Réseau", summary: "Blocage pub Pi-hole FTL et DNSCrypt-Proxy DoH pour tout le LAN." }
     },
     guides: {
-      "guide-compare": { title: "Comparateur RAW Avant / Après", badge: "Sliders & UI", summary: "Superposez l'image retouchée sous le RAW, découpez avec --pos et laissez un input range natif gérer souris, tactile et clavier.", demoBar: "Démo live : glissez à gauche ou à droite" },
-      "guide-arch": { title: "Carrousel en arche", badge: "Carrousels", summary: "Chaque carte ne reçoit que --offset et --abs ; le CSS calcule courbe, rotation, échelle et opacité sur GPU.", demoBar: "Démo live : cliquez sur une carte" },
-      "guide-snap": { title: "Carrousel Scroll-Snap natif", badge: "Carrousels", summary: "Basé sur CSS scroll-snap natif pour un défilement fluide même sans JS, avec contrôles légers.", demoBar: "Glissez, faites défiler ou utilisez les boutons" },
+      "guide-compare": {
+        title: "Comparateur RAW Avant / Après",
+        badge: "Sliders & UI",
+        summary: "Superposez l'image retouchée sous le RAW, découpez avec --pos et laissez un input range natif gérer souris, tactile et clavier.",
+        points: [
+          "<strong>Gardez un cadrage identique :</strong> Exportez le RAW et la photo retouchée au même ratio, recadrage et correction d'objectif pour que les bords ne bougent jamais.",
+          "<strong>Utilisez <code>clip-path: inset()</code> plutôt que la largeur :</strong> Le masquage ne redimensionne jamais l'image et garde les deux calques alignés au pixel près.",
+          "<strong>Aucun calcul de glisser-déposer :</strong> Un input range transparent couvrant la zone offre le contrôle au clavier et au tactile en 6 lignes de JavaScript."
+        ],
+        demoBar: "Démo live : glissez à gauche ou à droite"
+      },
+      "guide-arch": {
+        title: "Carrousel en arche",
+        badge: "Carrousels",
+        summary: "Chaque carte ne reçoit que --offset et --abs ; le CSS calcule courbe, rotation, échelle et opacité sur GPU.",
+        points: [
+          "<strong>Arc parabolique en une ligne :</strong> Multiplier <code>var(--abs) * var(--abs)</code> abaisse doucement les cartes extérieures comme un éventail de tirages.",
+          "<strong>Boucle circulaire :</strong> Calculer la distance signée la plus courte place la première carte à côté de la dernière sans cloner le DOM."
+        ],
+        demoBar: "Démo live : cliquez sur une carte"
+      },
+      "guide-snap": {
+        title: "Carrousel Scroll-Snap natif",
+        badge: "Carrousels",
+        summary: "Basé sur CSS scroll-snap natif pour un défilement fluide même sans JS, avec contrôles légers.",
+        points: [
+          "<strong>Limitez uniquement l'overscroll horizontal :</strong> <code>overscroll-behavior-x: contain</code> évite le retour arrière du navigateur en fin de carrousel tout en gardant le défilement vertical naturel.",
+          "<strong>Annoncez la diapositive active :</strong> Écoutez <code>scrollend</code> (avec repli sur <code>scroll</code>) pour mettre à jour <code>aria-live=\"polite\"</code> et la pastille active."
+        ],
+        demoBar: "Glissez, faites défiler ou utilisez les boutons"
+      },
       "guide-copy": { title: "Boîtes de code copiables accessibles", badge: "Sliders & UI", summary: "Utilise HTML Invoker Commands, Async Clipboard API et retour de statut accessible." },
       prev: "← Précédent",
       next: "Suivant →"
@@ -1006,9 +1144,37 @@ export const CONTENT_I18N = {
       serveit: { role: "Netzwerk-DNS", summary: "Pi-hole FTL Werbeblocker und DNSCrypt-Proxy DoH fürs gesamte LAN." }
     },
     guides: {
-      "guide-compare": { title: "Vorher/Nachher RAW-Vergleichsregler", badge: "Slider & UI", summary: "Bearbeitetes Foto unter das RAW legen, mit --pos zuschneiden und per nativem Range-Input Maus, Touch und Tastatur abdecken.", demoBar: "Live-Demo: links oder rechts ziehen" },
-      "guide-arch": { title: "Fächer-Foto-Karussell", badge: "Karussells", summary: "Jede Karte bekommt nur --offset und --abs aus JS; CSS berechnet Kurve, Drehung, Skalierung und Deckkraft auf der GPU.", demoBar: "Live-Demo: Karte anklicken oder blättern" },
-      "guide-snap": { title: "Natives Scroll-Snap-Karussell", badge: "Karussells", summary: "Basiert auf nativem CSS Scroll-Snap für flüssiges Wischen auch ohne JS, ergänzt um leichte Buttons.", demoBar: "Wischen, scrollen oder Buttons nutzen" },
+      "guide-compare": {
+        title: "Vorher/Nachher RAW-Vergleichsregler",
+        badge: "Slider & UI",
+        summary: "Bearbeitetes Foto unter das RAW legen, mit --pos zuschneiden und per nativem Range-Input Maus, Touch und Tastatur abdecken.",
+        points: [
+          "<strong>Beide Bilder identisch zuschneiden:</strong> Exportiere RAW und bearbeitetes Bild mit gleichem Seitenverhältnis, Zuschnitt und Objektivkorrektur, damit Kanten nie springen.",
+          "<strong><code>clip-path: inset()</code> statt Breite ändern:</strong> Clipping staucht das Bild nicht und hält beide Ebenen pixelgenau übereinander.",
+          "<strong>Keine eigene Zieh-Mathematik:</strong> Ein transparenter Range-Slider über dem Bild liefert Pfeiltasten- und Touch-Steuerung in 6 Zeilen JavaScript."
+        ],
+        demoBar: "Live-Demo: links oder rechts ziehen"
+      },
+      "guide-arch": {
+        title: "Fächer-Foto-Karussell",
+        badge: "Karussells",
+        summary: "Jede Karte bekommt nur --offset und --abs aus JS; CSS berechnet Kurve, Drehung, Skalierung und Deckkraft auf der GPU.",
+        points: [
+          "<strong>Parabelbogen in einer Zeile:</strong> <code>var(--abs) * var(--abs)</code> senkt äußere Karten sanft ab wie einen echten Fotofächer.",
+          "<strong>Endlos-Schleife ohne Klonen:</strong> Über den kürzesten vorzeichenbehafteten Abstand liegt Karte 1 direkt neben der letzten Karte ohne doppelte DOM-Knoten."
+        ],
+        demoBar: "Live-Demo: Karte anklicken oder blättern"
+      },
+      "guide-snap": {
+        title: "Natives Scroll-Snap-Karussell",
+        badge: "Karussells",
+        summary: "Basiert auf nativem CSS Scroll-Snap für flüssiges Wischen auch ohne JS, ergänzt um leichte Buttons.",
+        points: [
+          "<strong>Nur horizontales Overscroll begrenzen:</strong> Mit <code>overscroll-behavior-x: contain</code> löst Wischen am Ende kein Browser-Zurück aus, während vertikales Scrollen frei bleibt.",
+          "<strong>Aktive Folie ansagen:</strong> Lausche auf <code>scrollend</code> (mit gedrosseltem <code>scroll</code>-Fallback), um <code>aria-live=\"polite\"</code> und den aktiven Punkt zu aktualisieren."
+        ],
+        demoBar: "Wischen, scrollen oder Buttons nutzen"
+      },
       "guide-copy": { title: "Barrierefreie Kopier-Codeboxen", badge: "Slider & UI", summary: "Nutzt HTML Invoker Commands, Async Clipboard API und eine Live-Statusmeldung für alle Nutzer." },
       prev: "← Zurück",
       next: "Weiter →"

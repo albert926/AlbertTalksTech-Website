@@ -3,6 +3,7 @@
  * Follows modern Invoker Commands (command="--copy") with click & clipboard fallbacks.
  */
 import { toast } from "../lib/components.js";
+import { t, localizePhoto } from "./i18n.js";
 
 export const CODE_GUIDES = {
   compareSlider: {
@@ -527,7 +528,7 @@ function reportCopy(button, ok) {
   button.removeAttribute("data-copied");
   button.removeAttribute("data-failed");
 
-  let message = ok ? "Copied" : "Copy failed";
+  let message = ok ? t("copiedLabel") : t("copyFailedLabel");
   if (message === lastAnnouncement) message += "\u00A0";
   lastAnnouncement = message;
 
@@ -539,7 +540,7 @@ function reportCopy(button, ok) {
   });
 
   if (ok) {
-    toast("Copied to clipboard", { icon: "check", duration: 1800 });
+    toast(t("copiedToast"), { icon: "check", duration: 1800 });
   }
 
   copyTimers.set(button, setTimeout(() => {
@@ -624,8 +625,23 @@ function makeCopySvg(isDone) {
   return svg;
 }
 
+const codeBoxSyncers = [];
+let codeBoxLangWired = false;
+
+function getTabDisplayLabel(tab) {
+  return tab.id === "esp32-ino" ? t("esp32SketchTab") : tab.label;
+}
+
 export function hydrateCodeBoxes() {
   initCopyEngine();
+  codeBoxSyncers.length = 0;
+
+  if (!codeBoxLangWired) {
+    codeBoxLangWired = true;
+    window.addEventListener("att:langchange", () => {
+      codeBoxSyncers.forEach((fn) => fn());
+    });
+  }
 
   document.querySelectorAll("[data-code-guide]").forEach((host) => {
     const key = host.dataset.codeGuide;
@@ -676,10 +692,22 @@ export function hydrateCodeBoxes() {
 
     const tabButtons = [];
     const panelEls = [];
+    let currentTabIdx = 0;
+
+    function syncLabels() {
+      guide.tabs.forEach((tab, i) => {
+        if (tabButtons[i]) tabButtons[i].textContent = getTabDisplayLabel(tab);
+      });
+      const activeTab = guide.tabs[currentTabIdx];
+      if (activeTab) {
+        copyLabel.textContent = t("copyLabel", getTabDisplayLabel(activeTab));
+      }
+    }
 
     function activateTab(idx) {
       const tab = guide.tabs[idx];
       if (!tab) return;
+      currentTabIdx = idx;
       tabButtons.forEach((btn, i) => {
         const active = i === idx;
         btn.classList.toggle("is-active", active);
@@ -691,7 +719,7 @@ export function hydrateCodeBoxes() {
       });
       filenameEl.textContent = tab.filename;
       copyBtn.setAttribute("commandfor", `code-${tab.id}`);
-      copyLabel.textContent = `Copy ${tab.label}`;
+      copyLabel.textContent = t("copyLabel", getTabDisplayLabel(tab));
     }
 
     guide.tabs.forEach((tab, idx) => {
@@ -700,7 +728,7 @@ export function hydrateCodeBoxes() {
       btn.className = "code-tab-btn";
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-controls", `panel-${tab.id}`);
-      btn.textContent = tab.label;
+      btn.textContent = getTabDisplayLabel(tab);
       btn.addEventListener("click", () => activateTab(idx));
       btn.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight") {
@@ -734,6 +762,7 @@ export function hydrateCodeBoxes() {
     });
 
     activateTab(0);
+    codeBoxSyncers.push(syncLabels);
     box.append(head, panelsWrap);
     host.append(box);
   });
@@ -817,10 +846,10 @@ export function initGuideDemos(photos) {
         card.style.setProperty("--abs", String(Math.min(2, abs)));
         card.classList.toggle("is-center", diff === 0);
         card.classList.toggle("is-hidden-card", abs > 2);
-        card.setAttribute("aria-label", `Focus ${sample[i].title}`);
+        card.setAttribute("aria-label", localizePhoto(sample[i]).title);
       });
       if (miniArchReadout) {
-        miniArchReadout.textContent = `active = ${idx} (${sample[idx].title})`;
+        miniArchReadout.textContent = t("demoActive", idx, localizePhoto(sample[idx]).title);
       }
     }
 
@@ -832,6 +861,7 @@ export function initGuideDemos(photos) {
       idx = (idx + 1) % cards.length;
       updateMiniArch();
     });
+    window.addEventListener("att:langchange", updateMiniArch);
     updateMiniArch();
   }
 
@@ -870,7 +900,7 @@ export function initGuideDemos(photos) {
         img.height = 1080;
         img.loading = "lazy";
         const cap = document.createElement("figcaption");
-        cap.textContent = `${photo.title} (${photo.exif.focal}, ${photo.exif.aperture})`;
+        cap.textContent = `${localizePhoto(photo).title} (${photo.exif.focal}, ${photo.exif.aperture})`;
         fig.append(img, cap);
         track.append(fig);
         return fig;
@@ -880,11 +910,25 @@ export function initGuideDemos(photos) {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "snap-demo-dot";
-        dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+        dot.setAttribute("aria-label", t("goToSlide", i + 1));
         dot.addEventListener("click", () => scrollToSlide(i));
         markers.append(dot);
         return dot;
       });
+
+      function syncSnapLocale() {
+        slides.forEach((fig, i) => {
+          const photo = trio[i];
+          const lp = localizePhoto(photo);
+          fig.setAttribute("aria-label", t("slideOf", i + 1, trio.length));
+          const cap = fig.querySelector("figcaption");
+          if (cap) cap.textContent = `${lp.title} (${photo.exif.focal}, ${photo.exif.aperture})`;
+        });
+        dots.forEach((dot, i) => {
+          dot.setAttribute("aria-label", t("goToSlide", i + 1));
+        });
+      }
+      window.addEventListener("att:langchange", syncSnapLocale);
 
       let settledIdx = 0;
       let pendingIdx = null;
@@ -921,7 +965,7 @@ export function initGuideDemos(photos) {
         syncDots(idx);
         if (idx !== settledIdx) {
           settledIdx = idx;
-          if (status) status.textContent = `Slide ${idx + 1} of ${slides.length}`;
+          if (status) status.textContent = t("slideOf", idx + 1, slides.length);
         }
       }
 

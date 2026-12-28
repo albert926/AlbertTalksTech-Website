@@ -5,6 +5,8 @@
  *   2. Runway Panning (1/125s Tracking) — pan the AF reticle smoothly with a climbing jet to nail a sharp motion-blur panning shot
  */
 
+import { t, localizePhoto } from "./i18n.js";
+
 export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
   const root = document.getElementById("camera-play");
   if (!root) return;
@@ -47,6 +49,8 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
 
   let birdIndex = 0;
   let birdFound = false;
+  let birdHintActive = false;
+  let lastBirdElapsed = "0.0";
   let birdPos = { x: 640, y: 260 };
   let lensPos = { x: W * 0.5, y: H * 0.5 };
   let birdStartTime = 0;
@@ -81,9 +85,26 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
     }
   }
 
+  function updateBirdRoundLabel() {
+    const current = birdPool[birdIndex];
+    const lp = current ? localizePhoto(current) : null;
+    if (bRoundEl) bRoundEl.textContent = `${t("birdLabel")} ${birdIndex + 1} / ${birdPool.length} · ${lp?.title || "Songbird"}`;
+  }
+
+  function updateBirdRevealText() {
+    const current = birdPool[birdIndex];
+    if (!current) return;
+    const lp = localizePhoto(current);
+    if (bRevealTitle) bRevealTitle.textContent = t("birdSpottedIn", lp.title, lastBirdElapsed);
+    if (bRevealMeta) {
+      bRevealMeta.textContent = `${current.exif.focal} · ${current.exif.aperture} · ${current.exif.shutter} · ${current.exif.iso} · ${lp.location}`;
+    }
+  }
+
   function setupBirdRound(idx) {
     birdIndex = idx % Math.max(1, birdPool.length);
     birdFound = false;
+    birdHintActive = false;
     hintPulse = 0;
     birdStartTime = performance.now();
     // Place bird away from center and edges so scanning feels rewarding
@@ -93,11 +114,10 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
       y: 120 + Math.random() * 270
     };
     generateCanopy();
-    const current = birdPool[birdIndex];
-    if (bRoundEl) bRoundEl.textContent = `BIRD ${birdIndex + 1} / ${birdPool.length} · ${current?.title || "Songbird"}`;
+    updateBirdRoundLabel();
     if (bReveal) bReveal.classList.remove("is-visible");
     if (bSnapBtn) bSnapBtn.disabled = true;
-    if (bPrompt) bPrompt.textContent = "Move your 500mm viewfinder through the leaves to lock Eye-AF on the hidden bird.";
+    if (bPrompt) bPrompt.textContent = t("birdPrompt");
     drawBirdScene(performance.now());
     startBirdLoop();
   }
@@ -115,7 +135,7 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
 
     // Update HUD state
     if (bAfEl) {
-      bAfEl.textContent = locked ? "AF LOCK · EYE" : warm ? "AF TRACKING..." : "SCANNING CANOPY";
+      bAfEl.textContent = locked ? t("birdLocked") : warm ? t("birdTracking") : t("birdScanning");
       bAfEl.classList.toggle("is-locked", locked);
     }
     if (bSnapBtn && !birdFound) bSnapBtn.disabled = !locked;
@@ -262,7 +282,7 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
     cancelAnimationFrame(birdRaf);
     birdRaf = 0;
 
-    const elapsed = ((performance.now() - birdStartTime) / 1000).toFixed(1);
+    lastBirdElapsed = ((performance.now() - birdStartTime) / 1000).toFixed(1);
     const current = birdPool[birdIndex];
 
     if (bFlash) {
@@ -279,10 +299,7 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
       bRevealImg.src = current.src;
       bRevealImg.alt = current.alt;
     }
-    if (bRevealTitle && current) bRevealTitle.textContent = `${current.title} — spotted in ${elapsed}s`;
-    if (bRevealMeta && current) {
-      bRevealMeta.textContent = `${current.exif.focal} · ${current.exif.aperture} · ${current.exif.shutter} · ${current.exif.iso} · ${current.location}`;
-    }
+    updateBirdRevealText();
     if (bReveal) bReveal.classList.add("is-visible");
   }
 
@@ -305,7 +322,8 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
   if (bHintBtn) {
     bHintBtn.addEventListener("click", () => {
       hintPulse = 1;
-      if (bPrompt) bPrompt.textContent = "Watch the golden rustle in the canopy — aim your 500mm lens there!";
+      birdHintActive = true;
+      if (bPrompt) bPrompt.textContent = t("birdHintMsg");
       if (reducedMotionQuery?.matches) drawBirdScene(performance.now());
     });
   }
@@ -334,6 +352,8 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
   }
 
   let panRunning = false;
+  let panFinished = false;
+  let lastPanPct = 0;
   let panPlaneX = -80;
   let panPlaneY = 330;
   let panCursor = { x: 200, y: 310 };
@@ -447,21 +467,27 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
     pCtx.restore();
   }
 
-  function finishPanRun() {
-    panRunning = false;
-    cancelAnimationFrame(panRaf);
-    panRaf = 0;
-    const pct = panTicks ? Math.round((panLockedTicks / panTicks) * 100) : 0;
-    if (pScoreEl) pScoreEl.textContent = `SHARPNESS: ${pct}%`;
-    const verdict = pct >= 70
-      ? `Tack-sharp pan (${pct}%)!`
-      : pct >= 40
-        ? `Decent track (${pct}%) — slight motion blur`
-        : `Missed focus (${pct}%) — keep the AF box on the nose`;
+  function updatePanRevealText() {
+    if (pScoreEl) pScoreEl.textContent = t("panSharpness", lastPanPct);
+    const verdict = lastPanPct >= 70
+      ? t("panVerdictSharp", lastPanPct)
+      : lastPanPct >= 40
+        ? t("panVerdictDecent", lastPanPct)
+        : t("panVerdictMiss", lastPanPct);
     if (pRevealTitle) pRevealTitle.textContent = verdict;
     if (pRevealMeta && railPlane) {
-      pRevealMeta.textContent = `${railPlane.title} · ${railPlane.exif.focal}, ${railPlane.exif.aperture}, ${railPlane.exif.shutter}`;
+      const lp = localizePhoto(railPlane);
+      pRevealMeta.textContent = `${lp.title} · ${railPlane.exif.focal}, ${railPlane.exif.aperture}, ${railPlane.exif.shutter}`;
     }
+  }
+
+  function finishPanRun() {
+    panRunning = false;
+    panFinished = true;
+    cancelAnimationFrame(panRaf);
+    panRaf = 0;
+    lastPanPct = panTicks ? Math.round((panLockedTicks / panTicks) * 100) : 0;
+    updatePanRevealText();
     if (pReveal) pReveal.classList.add("is-visible");
   }
 
@@ -488,7 +514,7 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
       if (locked) panLockedTicks++;
     }
     const pct = panTicks ? Math.round((panLockedTicks / panTicks) * 100) : 0;
-    if (pScoreEl) pScoreEl.textContent = `TRACKING: ${pct}%`;
+    if (pScoreEl) pScoreEl.textContent = t("panTracking", pct);
 
     drawPanBackdrop(panPlaneX * 1.4);
     drawPanJet(panPlaneX, panPlaneY, pitch);
@@ -503,25 +529,27 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
 
   function startPanRun() {
     panRunning = true;
+    panFinished = false;
     panPlaneX = -70;
     panPlaneY = 390;
     panTicks = 0;
     panLockedTicks = 0;
     panLastT = 0;
     if (pReveal) pReveal.classList.remove("is-visible");
-    if (pPrompt) pPrompt.textContent = "Track the jet smoothly with your cursor or finger as it rotates and climbs!";
+    if (pPrompt) pPrompt.textContent = t("panActivePrompt");
     if (pStartBtn) pStartBtn.hidden = true;
     panRaf = requestAnimationFrame(stepPan);
   }
 
   function resetPanIdle() {
     panRunning = false;
+    panFinished = false;
     cancelAnimationFrame(panRaf);
     panRaf = 0;
     if (pReveal) pReveal.classList.remove("is-visible");
     if (pStartBtn) pStartBtn.hidden = false;
-    if (pScoreEl) pScoreEl.textContent = "1/125s · PANNING MODE";
-    if (pPrompt) pPrompt.textContent = "Press Launch Takeoff, then keep the AF box locked on the climbing jet.";
+    if (pScoreEl) pScoreEl.textContent = t("panMode");
+    if (pPrompt) pPrompt.textContent = t("panPrompt");
     drawPanBackdrop(0);
     drawPanJet(190, 390, 0);
   }
@@ -579,6 +607,24 @@ export function initCameraPlay(photos = [], { reducedMotionQuery } = {}) {
   } else {
     isInView = true;
   }
+
+  function syncCameraLocale() {
+    updateBirdRoundLabel();
+    if (bPrompt) bPrompt.textContent = birdHintActive ? t("birdHintMsg") : t("birdPrompt");
+    if (birdFound) updateBirdRevealText();
+    else drawBirdScene(performance.now());
+
+    if (panFinished) {
+      updatePanRevealText();
+    } else if (!panRunning) {
+      if (pScoreEl) pScoreEl.textContent = t("panMode");
+      if (pPrompt) pPrompt.textContent = t("panPrompt");
+    } else if (pPrompt) {
+      pPrompt.textContent = t("panActivePrompt");
+    }
+  }
+
+  window.addEventListener("att:langchange", syncCameraLocale);
 
   setupBirdRound(0);
   resetPanIdle();

@@ -82,7 +82,39 @@ const UI = {
     play: "Play",
     pause: "Pause",
     rawTag: "RAW",
-    editedTag: "Edited"
+    editedTag: "Edited",
+    zoomSkip: "Skip to all photos ↓",
+    zoomOpenPhoto: "Open photo",
+    zoomSwapToRf: "LENS SWAP · EF 24-105mm (Black) → RF 100-500mm (White)",
+    zoomSwapToEf: "LENS SWAP · RF 100-500mm (White) → EF 24-105mm (Black)",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter} at ${aperture}, ${iso}`,
+    birdLabel: "BIRD",
+    birdScanning: "SCANNING CANOPY",
+    birdTracking: "AF TRACKING...",
+    birdLocked: "AF LOCK · EYE",
+    birdPrompt: "Move your 500mm viewfinder through the leaves to lock Eye-AF on the hidden bird.",
+    birdHintMsg: "Watch the golden rustle in the canopy, aim your 500mm lens there!",
+    birdSpottedIn: (title, s) => `${title} · spotted in ${s}s`,
+    panMode: "1/125s · PANNING MODE",
+    panTracking: (pct) => `TRACKING: ${pct}%`,
+    panSharpness: (pct) => `SHARPNESS: ${pct}%`,
+    panPrompt: "Press Launch Takeoff, then keep the AF box locked on the climbing jet.",
+    panActivePrompt: "Track the jet smoothly with your cursor or finger as it rotates and climbs!",
+    panVerdictSharp: (pct) => `Tack-sharp pan (${pct}%)!`,
+    panVerdictDecent: (pct) => `Decent track (${pct}%), slight motion blur`,
+    panVerdictMiss: (pct) => `Missed focus (${pct}%), keep the AF box on the nose`,
+    copyLabel: (tab) => `Copy ${tab}`,
+    copiedLabel: "Copied",
+    copyFailedLabel: "Copy failed",
+    copiedToast: "Copied to clipboard",
+    esp32SketchTab: "ESP32 Sketch",
+    demoActive: (idx, title) => `active = ${idx} (${title})`,
+    slideOf: (i, total) => `Slide ${i} of ${total}`,
+    goToSlide: (i) => `Go to slide ${i}`,
+    boringSitePlatform: "Boring Site",
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
+    topoMeshLabel: "HEADSCALE + TAILSCALE MESH"
   },
   "zh-Hant": {
     autoLabel: "自動偵測",
@@ -254,7 +286,37 @@ const UI = {
     askQuestionErr: "請輸入至少 8 個字元的問題。",
     confirmTitle: "問題已送出",
     confirmReceiptLabel: "確認你的問題",
-    askAnother: "再問一個問題"
+    askAnother: "再問一個問題",
+    zoomSkip: "跳至全部作品 ↓",
+    zoomOpenPhoto: "開啟相片",
+    zoomSwapToRf: "更換鏡頭 · EF 24-105mm（黑鏡）→ RF 100-500mm（白鏡）",
+    zoomSwapToEf: "更換鏡頭 · RF 100-500mm（白鏡）→ EF 24-105mm（黑鏡）",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter}、${aperture}、${iso}`,
+    birdLabel: "目標",
+    birdScanning: "掃描樹冠中",
+    birdTracking: "追蹤對焦中...",
+    birdLocked: "眼部對焦鎖定",
+    birdHintMsg: "留意樹冠裡閃過的金色漣漪，把 500mm 鏡頭移過去！",
+    birdSpottedIn: (title, s) => `${title} · ${s} 秒內拍到`,
+    panMode: "1/125s · 追焦模式",
+    panTracking: (pct) => `追蹤中：${pct}%`,
+    panSharpness: (pct) => `銳利度：${pct}%`,
+    panActivePrompt: "隨著客機抬頭爬升，用游標或手指平穩追著它移動！",
+    panVerdictSharp: (pct) => `追焦超銳利（${pct}%）！`,
+    panVerdictDecent: (pct) => `追焦還不錯（${pct}%），略有一點動態模糊`,
+    panVerdictMiss: (pct) => `沒對到焦（${pct}%），讓對焦框穩穩鎖在機鼻上`,
+    copyLabel: (tab) => `複製 ${tab}`,
+    copiedLabel: "已複製",
+    copyFailedLabel: "複製失敗",
+    copiedToast: "已複製到剪貼簿",
+    esp32SketchTab: "ESP32 程式",
+    demoActive: (idx, title) => `目前項目 = ${idx}（${title}）`,
+    slideOf: (i, total) => `第 ${i} / ${total} 張`,
+    goToSlide: (i) => `前往第 ${i} 張`,
+    boringSitePlatform: "無聊網站",
+    themeToDark: "切換深色模式",
+    themeToLight: "切換淺色模式",
+    topoMeshLabel: "HEADSCALE + TAILSCALE 網狀內網"
   },
   "zh-Hans": {
     autoLabel: "自动检测",
@@ -419,7 +481,37 @@ const UI = {
     askQuestionErr: "请输入至少 8 个字符的问题。",
     confirmTitle: "问题已发送",
     confirmReceiptLabel: "核对你的问题",
-    askAnother: "再问一个问题"
+    askAnother: "再问一个问题",
+    zoomSkip: "跳至全部作品 ↓",
+    zoomOpenPhoto: "打开照片",
+    zoomSwapToRf: "更换镜头 · EF 24-105mm（黑镜）→ RF 100-500mm（白镜）",
+    zoomSwapToEf: "更换镜头 · RF 100-500mm（白镜）→ EF 24-105mm（黑镜）",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter}、${aperture}、${iso}`,
+    birdLabel: "目标",
+    birdScanning: "扫描树冠中",
+    birdTracking: "追踪对焦中...",
+    birdLocked: "眼部对焦锁定",
+    birdHintMsg: "留意树冠里闪过的金色涟漪，把 500mm 镜头移过去！",
+    birdSpottedIn: (title, s) => `${title} · ${s} 秒内拍到`,
+    panMode: "1/125s · 追焦模式",
+    panTracking: (pct) => `追踪中：${pct}%`,
+    panSharpness: (pct) => `锐利度：${pct}%`,
+    panActivePrompt: "随着客机抬头爬升，用光标或手指平稳追着它移动！",
+    panVerdictSharp: (pct) => `追焦超锐利（${pct}%）！`,
+    panVerdictDecent: (pct) => `追焦还不错（${pct}%），略有一点动态模糊`,
+    panVerdictMiss: (pct) => `没对上焦（${pct}%），让对焦框稳稳锁在机鼻上`,
+    copyLabel: (tab) => `复制 ${tab}`,
+    copiedLabel: "已复制",
+    copyFailedLabel: "复制失败",
+    copiedToast: "已复制到剪贴板",
+    esp32SketchTab: "ESP32 程序",
+    demoActive: (idx, title) => `当前项 = ${idx}（${title}）`,
+    slideOf: (i, total) => `第 ${i} / ${total} 张`,
+    goToSlide: (i) => `前往第 ${i} 张`,
+    boringSitePlatform: "无聊网站",
+    themeToDark: "切换深色模式",
+    themeToLight: "切换浅色模式",
+    topoMeshLabel: "HEADSCALE + TAILSCALE 网状内网"
   },
   ja: {
     autoLabel: "自動検出",
@@ -584,7 +676,37 @@ const UI = {
     askQuestionErr: "8 文字以上で質問を入力してください。",
     confirmTitle: "送信しました",
     confirmReceiptLabel: "送信内容の確認",
-    askAnother: "別の質問を送る"
+    askAnother: "別の質問を送る",
+    zoomSkip: "すべての写真へ ↓",
+    zoomOpenPhoto: "写真を開く",
+    zoomSwapToRf: "レンズ交換 · EF 24-105mm（黒）→ RF 100-500mm（白）",
+    zoomSwapToEf: "レンズ交換 · RF 100-500mm（白）→ EF 24-105mm（黒）",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter}・${aperture}・${iso}`,
+    birdLabel: "ターゲット",
+    birdScanning: "樹冠をスキャン中",
+    birdTracking: "AF 追尾中...",
+    birdLocked: "瞳 AF ロック",
+    birdHintMsg: "葉の間の金色のかすかな揺れに注目して、500mm レンズを向けてみて！",
+    birdSpottedIn: (title, s) => `${title} · ${s}秒で撮影`,
+    panMode: "1/125s · 流し撮りモード",
+    panTracking: (pct) => `追尾中: ${pct}%`,
+    panSharpness: (pct) => `シャープネス: ${pct}%`,
+    panActivePrompt: "上昇する機体にカーソルや指を滑らかに合わせて追いかけよう！",
+    panVerdictSharp: (pct) => `完璧な流し撮り（${pct}%）！`,
+    panVerdictDecent: (pct) => `まずまずの追尾（${pct}%）、少しブレあり`,
+    panVerdictMiss: (pct) => `ピンぼけ（${pct}%）、AF 枠を機首に合わせ続けて`,
+    copyLabel: (tab) => `${tab} をコピー`,
+    copiedLabel: "コピーしました",
+    copyFailedLabel: "コピー失敗",
+    copiedToast: "クリップボードにコピーしました",
+    esp32SketchTab: "ESP32 スケッチ",
+    demoActive: (idx, title) => `表示中 = ${idx}（${title}）`,
+    slideOf: (i, total) => `${i} / ${total} 枚目`,
+    goToSlide: (i) => `${i} 枚目のスライドへ`,
+    boringSitePlatform: "Boring Site",
+    themeToDark: "ダークモードに切替",
+    themeToLight: "ライトモードに切替",
+    topoMeshLabel: "HEADSCALE + TAILSCALE メッシュ"
   },
   ko: {
     autoLabel: "자동 감지",
@@ -749,7 +871,37 @@ const UI = {
     askQuestionErr: "질문을 8자 이상 입력해 주세요.",
     confirmTitle: "질문이 전송되었습니다",
     confirmReceiptLabel: "보낸 질문 확인",
-    askAnother: "다른 질문 보내기"
+    askAnother: "다른 질문 보내기",
+    zoomSkip: "모든 사진 보기 ↓",
+    zoomOpenPhoto: "사진 열기",
+    zoomSwapToRf: "렌즈 교체 · EF 24-105mm (블랙) → RF 100-500mm (화이트)",
+    zoomSwapToEf: "렌즈 교체 · RF 100-500mm (화이트) → EF 24-105mm (블랙)",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter}, ${aperture}, ${iso}`,
+    birdLabel: "타깃",
+    birdScanning: "나뭇잎 스캔 중",
+    birdTracking: "AF 추적 중...",
+    birdLocked: "Eye-AF 잠금",
+    birdHintMsg: "나뭇잎 사이의 황금빛 흔들림을 보고 500mm 렌즈를 조준하세요!",
+    birdSpottedIn: (title, s) => `${title} · ${s}초 만에 포착`,
+    panMode: "1/125s · 패닝 모드",
+    panTracking: (pct) => `추적: ${pct}%`,
+    panSharpness: (pct) => `선명도: ${pct}%`,
+    panActivePrompt: "이륙해 상승하는 비행기를 커서나 손가락으로 부드럽게 따라가세요!",
+    panVerdictSharp: (pct) => `칼핀 패닝 (${pct}%)!`,
+    panVerdictDecent: (pct) => `괜찮은 추적 (${pct}%), 약간의 모션 블러`,
+    panVerdictMiss: (pct) => `초점 빗나감 (${pct}%), AF 박스를 기수에 맞추세요`,
+    copyLabel: (tab) => `${tab} 복사`,
+    copiedLabel: "복사됨",
+    copyFailedLabel: "복사 실패",
+    copiedToast: "클립보드에 복사되었습니다",
+    esp32SketchTab: "ESP32 스케치",
+    demoActive: (idx, title) => `활성 = ${idx} (${title})`,
+    slideOf: (i, total) => `${total}개 중 ${i}번 슬라이드`,
+    goToSlide: (i) => `${i}번 슬라이드로 이동`,
+    boringSitePlatform: "Boring Site",
+    themeToDark: "다크 모드로 전환",
+    themeToLight: "라이트 모드로 전환",
+    topoMeshLabel: "HEADSCALE + TAILSCALE 메시"
   },
   es: {
     autoLabel: "Auto",
@@ -914,7 +1066,37 @@ const UI = {
     askQuestionErr: "Escribe una pregunta de al menos 8 caracteres.",
     confirmTitle: "Pregunta enviada",
     confirmReceiptLabel: "Revisa tu pregunta",
-    askAnother: "Hacer otra pregunta"
+    askAnother: "Hacer otra pregunta",
+    zoomSkip: "Ir a todas las fotos ↓",
+    zoomOpenPhoto: "Abrir foto",
+    zoomSwapToRf: "CAMBIO DE LENTE · EF 24-105mm (Negro) → RF 100-500mm (Blanco)",
+    zoomSwapToEf: "CAMBIO DE LENTE · RF 100-500mm (Blanco) → EF 24-105mm (Negro)",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter} a ${aperture}, ${iso}`,
+    birdLabel: "AVE",
+    birdScanning: "EXPLORANDO COPA",
+    birdTracking: "SIGUIENDO AF...",
+    birdLocked: "AF BLOQUEADO · OJO",
+    birdHintMsg: "¡Fíjate en el destello dorado entre las hojas y apunta tu 500mm allí!",
+    birdSpottedIn: (title, s) => `${title} · capturada en ${s}s`,
+    panMode: "1/125s · MODO BARRIDO",
+    panTracking: (pct) => `SEGUIMIENTO: ${pct}%`,
+    panSharpness: (pct) => `NITIDEZ: ${pct}%`,
+    panActivePrompt: "¡Sigue el avión suavemente con el cursor o el dedo mientras asciende!",
+    panVerdictSharp: (pct) => `¡Barrido nítido (${pct}%)!`,
+    panVerdictDecent: (pct) => `Buen seguimiento (${pct}%), ligero desenfoque`,
+    panVerdictMiss: (pct) => `Sin foco (${pct}%), mantén el cuadro AF en el morro`,
+    copyLabel: (tab) => `Copiar ${tab}`,
+    copiedLabel: "Copiado",
+    copyFailedLabel: "Error al copiar",
+    copiedToast: "Copiado al portapapeles",
+    esp32SketchTab: "Sketch ESP32",
+    demoActive: (idx, title) => `activo = ${idx} (${title})`,
+    slideOf: (i, total) => `Diapositiva ${i} de ${total}`,
+    goToSlide: (i) => `Ir a la diapositiva ${i}`,
+    boringSitePlatform: "Sitio Aburrido",
+    themeToDark: "Cambiar a modo oscuro",
+    themeToLight: "Cambiar a modo claro",
+    topoMeshLabel: "MALLA HEADSCALE + TAILSCALE"
   },
   fr: {
     autoLabel: "Auto",
@@ -1079,7 +1261,37 @@ const UI = {
     askQuestionErr: "Saisissez une question d'au moins 8 caractères.",
     confirmTitle: "Question envoyée",
     confirmReceiptLabel: "Votre question",
-    askAnother: "Poser une autre question"
+    askAnother: "Poser une autre question",
+    zoomSkip: "Aller à toutes les photos ↓",
+    zoomOpenPhoto: "Ouvrir la photo",
+    zoomSwapToRf: "CHANGEMENT D'OBJECTIF · EF 24-105mm (Noir) → RF 100-500mm (Blanc)",
+    zoomSwapToEf: "CHANGEMENT D'OBJECTIF · RF 100-500mm (Blanc) → EF 24-105mm (Noir)",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter} à ${aperture}, ${iso}`,
+    birdLabel: "OISEAU",
+    birdScanning: "ANALYSE DU FEUILLAGE",
+    birdTracking: "SUIVI AF...",
+    birdLocked: "AF VERROUILLÉ · ŒIL",
+    birdHintMsg: "Repérez le frémissement doré dans les feuilles et visez avec votre 500mm !",
+    birdSpottedIn: (title, s) => `${title} · repéré en ${s}s`,
+    panMode: "1/125s · MODE FILÉ",
+    panTracking: (pct) => `SUIVI : ${pct}%`,
+    panSharpness: (pct) => `NETTETÉ : ${pct}%`,
+    panActivePrompt: "Suivez l'avion avec fluidité au curseur ou au doigt pendant sa montée !",
+    panVerdictSharp: (pct) => `Filé ultra-net (${pct}%) !`,
+    panVerdictDecent: (pct) => `Bon suivi (${pct}%), léger flou de mouvement`,
+    panVerdictMiss: (pct) => `Mise au point ratée (${pct}%), gardez le cadre AF sur le nez`,
+    copyLabel: (tab) => `Copier ${tab}`,
+    copiedLabel: "Copié",
+    copyFailedLabel: "Échec de la copie",
+    copiedToast: "Copié dans le presse-papiers",
+    esp32SketchTab: "Sketch ESP32",
+    demoActive: (idx, title) => `actif = ${idx} (${title})`,
+    slideOf: (i, total) => `Diapositive ${i} sur ${total}`,
+    goToSlide: (i) => `Aller à la diapositive ${i}`,
+    boringSitePlatform: "Site Ennuyeux",
+    themeToDark: "Passer en mode sombre",
+    themeToLight: "Passer en mode clair",
+    topoMeshLabel: "MAILLAGE HEADSCALE + TAILSCALE"
   },
   de: {
     autoLabel: "Auto",
@@ -1244,7 +1456,37 @@ const UI = {
     askQuestionErr: "Bitte gib eine Frage mit mindestens 8 Zeichen ein.",
     confirmTitle: "Frage gesendet",
     confirmReceiptLabel: "Deine Frage prüfen",
-    askAnother: "Noch eine Frage stellen"
+    askAnother: "Noch eine Frage stellen",
+    zoomSkip: "Zu allen Fotos springen ↓",
+    zoomOpenPhoto: "Foto öffnen",
+    zoomSwapToRf: "OBJEKTIVWECHSEL · EF 24-105mm (Schwarz) → RF 100-500mm (Weiß)",
+    zoomSwapToEf: "OBJEKTIVWECHSEL · RF 100-500mm (Weiß) → EF 24-105mm (Schwarz)",
+    zoomMeta: (loc, shutter, aperture, iso) => `${loc} · ${shutter} bei ${aperture}, ${iso}`,
+    birdLabel: "VOGEL",
+    birdScanning: "LAUB WIRD GESCANNT",
+    birdTracking: "AF-VERFOLGUNG...",
+    birdLocked: "AUGEN-AF GESPERRT",
+    birdHintMsg: "Achte auf das goldene Rascheln im Laub und richte dein 500mm dorthin!",
+    birdSpottedIn: (title, s) => `${title} · in ${s}s entdeckt`,
+    panMode: "1/125s · MITZIEHER-MODUS",
+    panTracking: (pct) => `TRACKING: ${pct}%`,
+    panSharpness: (pct) => `SCHÄRFE: ${pct}%`,
+    panActivePrompt: "Folge dem Jet ruhig mit Maus oder Finger beim Abheben und Steigen!",
+    panVerdictSharp: (pct) => `Knackscharfer Mitzieher (${pct}%)!`,
+    panVerdictDecent: (pct) => `Gutes Tracking (${pct}%), leichte Bewegungsunschärfe`,
+    panVerdictMiss: (pct) => `Fokus verfehlt (${pct}%), halte das AF-Feld auf der Nase`,
+    copyLabel: (tab) => `${tab} kopieren`,
+    copiedLabel: "Kopiert",
+    copyFailedLabel: "Kopieren fehlgeschlagen",
+    copiedToast: "In die Zwischenablage kopiert",
+    esp32SketchTab: "ESP32-Sketch",
+    demoActive: (idx, title) => `aktiv = ${idx} (${title})`,
+    slideOf: (i, total) => `Folie ${i} von ${total}`,
+    goToSlide: (i) => `Zu Folie ${i} wechseln`,
+    boringSitePlatform: "Boring Site",
+    themeToDark: "Zum Dunkelmodus wechseln",
+    themeToLight: "Zum Hellmodus wechseln",
+    topoMeshLabel: "HEADSCALE + TAILSCALE MESH"
   }
 };
 
@@ -1384,6 +1626,8 @@ function applyDomTranslations() {
 
   // Shared chrome
   setText(".skip-link", dict.skipLink);
+  setText(".theme-state-to-dark .visually-hidden", dict.themeToDark);
+  setText(".theme-state-to-light .visually-hidden", dict.themeToLight);
 
   const navMap = {
     "index.html": dict.navHome,
@@ -1467,7 +1711,10 @@ function applyDomTranslations() {
     else if (href.includes("instagram.com")) setText(note, dict.noteInstagram);
     else if (href.includes("github.com")) setText(note, dict.noteGithub);
     else if (href.startsWith("mailto:")) setText(note, dict.noteEmail);
-    else if (href.includes("boring.alberttalkstech.com")) setText(note, dict.noteBoring);
+    else if (href.includes("boring.alberttalkstech.com")) {
+      setText(note, dict.noteBoring);
+      setText(row.querySelector(".link-platform"), dict.boringSitePlatform);
+    }
   });
 
   // Home page specifics
@@ -1546,6 +1793,8 @@ function applyDomTranslations() {
   if (page === "photos") {
     setText(".page-title", dict.photosPageTitle);
     setText(".page-lead", dict.photosPageLead);
+    setText(".zoom-skip-btn", dict.zoomSkip);
+    setText("#zoom-inspect", dict.zoomOpenPhoto);
     setText("#photos-title", dict.photosGalleryTitle);
     setText("#photos .section-lead", dict.photosGalleryLead);
     setText(".compare-lead", dict.compareLeadPhotos);
@@ -1572,6 +1821,15 @@ function applyDomTranslations() {
       setText(art.querySelector(".guide-title"), g?.title);
       setText(art.querySelector(".guide-badge"), g?.badge);
       setText(art.querySelector(".guide-summary"), g?.summary);
+      if (g?.points) {
+        art.querySelectorAll(".guide-points li").forEach((li, i) => {
+          setHtml(li, g.points[i]);
+        });
+      } else {
+        art.querySelectorAll(".guide-points li").forEach((li) => {
+          setHtml(li, null);
+        });
+      }
       const demoLabel = art.querySelector(".guide-demo-bar > span:first-child, .snap-demo-top > span:first-child");
       if (demoLabel) setText(demoLabel, g?.demoBar);
     });
@@ -1592,6 +1850,7 @@ function applyDomTranslations() {
     if (legendItems[0]) setHtml(legendItems[0], `<span class="topo-dot topo-dot-primary" aria-hidden="true"></span>${dict.topoLegCompute || "Compute &amp; Edge"}`);
     if (legendItems[1]) setHtml(legendItems[1], `<span class="topo-dot topo-dot-storage" aria-hidden="true"></span>${dict.topoLegStorage || "Storage &amp; Mail"}`);
     if (legendItems[2]) setHtml(legendItems[2], `<span class="topo-dot topo-dot-dns" aria-hidden="true"></span>${dict.topoLegDns || "Network DNS"}`);
+    setText(".topo-mesh-label", dict.topoMeshLabel);
     setText(".topo-mesh-desc", dict.topoMeshDesc);
 
     const topoDict = CONTENT_I18N[currentLang]?.topo;

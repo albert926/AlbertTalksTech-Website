@@ -7,6 +7,8 @@
  * Supports scroll scrubbing, direct grab-and-drag on the zoom ring, tick clicks, and EXIF lightbox.
  */
 
+import { t, localizePhoto } from "./i18n.js";
+
 function parseFocalMm(photo) {
   const m = String(photo?.exif?.focal || "").match(/(\d+)/);
   return m ? Number(m[1]) : 50;
@@ -141,8 +143,8 @@ export function initZoomShowcase(photos = [], { openLightbox, reducedMotionQuery
     }
     if (swapBanner && swapText) {
       swapText.textContent = nextLens === "rf"
-        ? "LENS SWAP · EF 24-105mm (Black) → RF 100-500mm (White)"
-        : "LENS SWAP · RF 100-500mm (White) → EF 24-105mm (Black)";
+        ? t("zoomSwapToRf")
+        : t("zoomSwapToEf");
       swapBanner.hidden = false;
       swapBanner.classList.remove("is-show");
       void swapBanner.offsetWidth;
@@ -153,6 +155,22 @@ export function initZoomShowcase(photos = [], { openLightbox, reducedMotionQuery
         swapTimer = setTimeout(() => { swapBanner.hidden = true; }, 220);
       }, 1500);
     }
+  }
+
+  function syncShownMeta() {
+    const idx = Math.max(0, shownIndex);
+    const p = ordered[idx];
+    if (!p) return;
+    const lp = localizePhoto(p);
+    if (titleEl) titleEl.textContent = lp.title;
+    if (metaEl) metaEl.textContent = t("zoomMeta", lp.location, p.exif.shutter, p.exif.aperture, p.exif.iso);
+    if (swapText) {
+      swapText.textContent = activeLens === "rf" ? t("zoomSwapToRf") : t("zoomSwapToEf");
+    }
+    ticks.forEach((btn, i) => {
+      const tp = ordered[i];
+      if (tp) btn.setAttribute("aria-label", `${localizePhoto(tp).title}, ${tp.mm}mm`);
+    });
   }
 
   function render(rawVal) {
@@ -235,8 +253,7 @@ export function initZoomShowcase(photos = [], { openLightbox, reducedMotionQuery
     if (activeIdx !== shownIndex) {
       shownIndex = activeIdx;
       const p = ordered[activeIdx];
-      if (titleEl) titleEl.textContent = p.title;
-      if (metaEl) metaEl.textContent = `${p.location} · ${p.exif.shutter} at ${p.exif.aperture}, ${p.exif.iso}`;
+      syncShownMeta();
       if (counterEl) counterEl.textContent = `${activeIdx + 1} / ${N}`;
       if (inspectBtn) inspectBtn.dataset.zoomPhotoId = p.id;
       ticks.forEach((btn, idx) => {
@@ -382,4 +399,5 @@ export function initZoomShowcase(photos = [], { openLightbox, reducedMotionQuery
     measure();
     render(currentRaw);
   }, { passive: true });
+  window.addEventListener("att:langchange", syncShownMeta);
 }
