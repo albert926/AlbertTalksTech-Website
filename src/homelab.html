@@ -15,7 +15,7 @@
         }
       } catch (e) {}
     </script>
-    <meta name="description" content="Albert's desktop homelab mini-rack running Linux, Docker Compose, reverse proxies, private game servers, monitoring, and a RAW photo archive.">
+    <meta name="description" content="Albert's four-node homelab (Raspberry Pi 5, Ryzen 7 Mini PC, Synology DS925+ NAS, and Raspberry Pi 4) running websites, game servers, local DNS, and RAW photo backups.">
     <title>The Homelab | AlbertTalksTech</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6fa8'/%3E%3Cpath d='M16 36l14-6 8-14h4l-3 14 11 4v4l-11 1-4 11h-4l-1-11-14-3z' fill='%23f7f5f0'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./scss/styles.scss">
@@ -70,33 +70,74 @@
           <span>Homelab</span>
         </div>
         <h1 class="page-title">The homelab.</h1>
-        <p class="page-lead">A quiet desk rack running self-hosted apps, Canon RAW photo backups, local DNS, and private game servers behind Docker Compose and a closed router.</p>
+        <p class="page-lead">No server rack here, just four quiet machines working together: a Raspberry Pi 5 edge gateway, a Ryzen 7 Mini PC, a Synology DS925+ NAS, and a Raspberry Pi 4 handling local DNS.</p>
       </div>
 
       <section id="homelab" class="section container" aria-labelledby="homelab-title">
         <div class="section-head">
           <div class="section-head-copy">
-            <h2 id="homelab-title" class="section-title">Rack services</h2>
-            <p class="section-lead">Select any service row to see what it handles, why I run it, and the stack behind it.</p>
+            <h2 id="homelab-title" class="section-title">How the four nodes talk</h2>
+            <p class="section-lead">Click any machine in the diagram or select a row below to inspect what it runs and how traffic flows between them.</p>
           </div>
         </div>
 
         <div class="homelab-stage">
-          <img id="homelab-rack-img" src="./assets/photos/homelab-rack.jpg" alt="Compact desktop homelab mini-server rack on a tidy desk with mini PCs, managed switch, and short patch cables" width="1600" height="900" loading="lazy" decoding="async">
-        </div>
+          <div class="topo-board" role="region" aria-label="Four-node homelab architecture diagram">
+            <div class="topo-header">
+              <p class="topo-subtitle">Sized and color-coded by role. Click any machine to inspect its services below.</p>
+              <ul class="topo-legend mono" aria-label="Node color legend">
+                <li><span class="topo-dot topo-dot-primary" aria-hidden="true"></span>Compute &amp; Edge</li>
+                <li><span class="topo-dot topo-dot-storage" aria-hidden="true"></span>Storage &amp; Mail</li>
+                <li><span class="topo-dot topo-dot-dns" aria-hidden="true"></span>Network DNS</li>
+              </ul>
+            </div>
 
-        <div class="spec-strip">
-          <div class="spec-col">
-            <span class="spec-title">Self-hosted</span>
-            <span class="spec-detail">Local first, private VPN</span>
-          </div>
-          <div class="spec-col">
-            <span class="spec-title">Linux and Docker</span>
-            <span class="spec-detail">Compose configs kept in Git</span>
-          </div>
-          <div class="spec-col">
-            <span class="spec-title">Quiet desk rack</span>
-            <span class="spec-detail">Mini PCs and short patch cables</span>
+            <div class="topo-tier-primary">
+              <button type="button" class="topo-node topo-node-xl topo-color-primary" data-topo-node="techybechy" data-rack-target="games" aria-pressed="false">
+                <div class="topo-node-top">
+                  <span class="topo-host mono">techybechy</span>
+                  <span class="topo-hw mono">Ryzen 7 Mini PC &middot; 28 GB</span>
+                </div>
+                <span class="topo-role">Main Compute, Games &amp; Containers</span>
+                <p class="topo-summary">Runs Minecraft SMPs + live stats, Matrix/Element chat with LiveKit voice, Gitea, Plex, Headscale VPN, and the SSH log monitor.</p>
+                <span class="topo-flow mono">Primary workload &middot; Proxied via server0</span>
+              </button>
+
+              <button type="button" class="topo-node topo-node-lg topo-color-primary is-active" data-topo-node="server0" data-rack-target="server0" aria-pressed="true">
+                <div class="topo-node-top">
+                  <span class="topo-host mono">server0</span>
+                  <span class="topo-hw mono">Raspberry Pi 5 &middot; 8 GB</span>
+                </div>
+                <span class="topo-role">Edge Gateway &amp; Web Host</span>
+                <p class="topo-summary">Apache2 HTTPS reverse proxy, CrowdSec firewall, this website, Hong Kong aviation SDR relay, and FindMy gateway.</p>
+                <span class="topo-flow mono">Internet HTTPS &rarr; LAN nodes</span>
+              </button>
+            </div>
+
+            <div class="topo-tier-secondary">
+              <button type="button" class="topo-node topo-node-md topo-color-storage" data-topo-node="acloud" data-rack-target="acloud" aria-pressed="false">
+                <div class="topo-node-top">
+                  <span class="topo-host mono">acloud</span>
+                  <span class="topo-hw mono">Synology DS925+ NAS</span>
+                </div>
+                <span class="topo-role">Storage, Mail &amp; Apps</span>
+                <p class="topo-summary">Canon RAW photo vault, Mailcow + SOGo email, local CDN, and plane spotting / school trackers.</p>
+              </button>
+
+              <button type="button" class="topo-node topo-node-sm topo-color-dns" data-topo-node="serveit" data-rack-target="serveit" aria-pressed="false">
+                <div class="topo-node-top">
+                  <span class="topo-host mono">serveit</span>
+                  <span class="topo-hw mono">Raspberry Pi 4 &middot; 8 GB</span>
+                </div>
+                <span class="topo-role">Network DNS</span>
+                <p class="topo-summary">Pi-hole FTL ad blocking and DNSCrypt-Proxy DoH for the whole LAN.</p>
+              </button>
+            </div>
+
+            <button type="button" class="topo-mesh-bar" data-topo-node="mesh" data-rack-target="mesh" aria-pressed="false">
+              <span class="topo-mesh-label mono">HEADSCALE + TAILSCALE MESH</span>
+              <span class="topo-mesh-desc">Private peer-to-peer tunnel linking all four machines with zero exposed SSH ports</span>
+            </button>
           </div>
         </div>
 
@@ -106,18 +147,6 @@
           </div>
           <div id="rack-panel" class="rack-panel" role="tabpanel" aria-live="polite" tabindex="0"></div>
         </div>
-      </section>
-
-      <section id="server-configs" class="section container" aria-labelledby="configs-title">
-        <div class="section-head">
-          <div class="section-head-copy">
-            <h2 id="configs-title" class="section-title">Copy-and-paste server configs</h2>
-            <p class="section-lead">Starter Caddy, Docker Compose, Nginx, and RAW backup configs ready to adapt for your own mini PC or Raspberry Pi.</p>
-          </div>
-          <a class="hero-text-link" href="./guides.html">All code guides &rarr;</a>
-        </div>
-
-        <div data-code-guide="serverHosting"></div>
       </section>
     </main>
 
@@ -135,7 +164,7 @@
         <a class="footer-top" href="#top">Top &uarr;</a>
       </nav>
       <div class="footer-legal">
-        <p>&copy; 2026 AlbertTalksTech. Photos are licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> (credit required, non-commercial sharing only, no edits or cropping; ask before any commercial use). Code snippets and server configs are <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licensed</a>.</p>
+        <p>&copy; 2026 AlbertTalksTech. Photos are licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> (credit required, non-commercial sharing only, no edits or cropping; ask before any commercial use). Code snippets are <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licensed</a>.</p>
       </div>
     </footer>
   </body>

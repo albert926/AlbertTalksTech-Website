@@ -126,30 +126,56 @@
 }
 
 @layer components {
-  // Crisp solid header bar with 1px hairline (zero glassmorphism blur)
+  // Cohesive Apple Liquid Glass design tokens (crisp outer borders + inner specular rim in Light & Dark)
+  :root {
+    --glass-bg: light-dark(rgb(255 253 249 / 0.78), rgb(26 24 21 / 0.74));
+    --glass-bg-hover: light-dark(rgb(255 253 249 / 0.95), rgb(44 40 35 / 0.88));
+    --glass-track: light-dark(rgb(23 22 19 / 0.06), rgb(255 255 255 / 0.075));
+    --glass-border: light-dark(rgb(23 22 19 / 0.14), rgb(255 255 255 / 0.16));
+    --glass-border-strong: light-dark(rgb(23 22 19 / 0.24), rgb(255 255 255 / 0.26));
+    --glass-rim: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.2)), inset 0 -1px 0 light-dark(rgb(19 18 16 / 0.05), rgb(0 0 0 / 0.35));
+    --glass-shadow: 0 6px 24px light-dark(rgb(19 18 16 / 0.07), rgb(0 0 0 / 0.36)), 0 1px 2px light-dark(rgb(19 18 16 / 0.05), rgb(0 0 0 / 0.24));
+    --glass-shadow-sm: 0 2px 10px light-dark(rgb(19 18 16 / 0.07), rgb(0 0 0 / 0.3)), 0 1px 2px light-dark(rgb(19 18 16 / 0.04), rgb(0 0 0 / 0.2));
+    --glass-dark-bg: rgb(28 26 23 / 0.62);
+    --glass-dark-bg-hover: rgb(48 44 39 / 0.82);
+    --glass-dark-rim: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(0 0 0 / 0.38);
+  }
+
+  // Full-width sticky Apple Liquid Glass top bar (forced GPU backdrop compositing, no nested backdrop-filter)
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--bar-bg);
-    border-bottom: 1px solid var(--separator);
+    width: 100%;
+    isolation: isolate;
+    background: light-dark(rgb(247 245 240 / 0.72), rgb(19 18 16 / 0.72));
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(26px) saturate(1.9);
+    -webkit-backdrop-filter: blur(26px) saturate(1.9);
+    box-shadow: var(--glass-rim), var(--glass-shadow);
+    transform: translateZ(0);
   }
 
-  // Solid high-contrast bar for text over photography & lightbox chrome (zero glass blur)
+  // Dark Liquid Glass surface for photo overlays & lightbox chrome
   .photo-tag-solid {
-    background: #181613;
-    color: #f4f1ea;
-    border: 1px solid rgba(244, 241, 234, 0.22);
+    background: var(--glass-dark-bg);
+    color: #f7f5f0;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    backdrop-filter: blur(18px) saturate(1.8);
+    -webkit-backdrop-filter: blur(18px) saturate(1.8);
+    box-shadow: var(--glass-dark-rim), 0 6px 20px rgba(0, 0, 0, 0.32);
   }
 
   button.photo-tag-solid:hover,
   .icon-btn.photo-tag-solid:hover {
-    background: #2b2722;
+    background: var(--glass-dark-bg-hover);
     color: #ffffff;
+    border-color: rgb(255 255 255 / 0.36);
   }
 
   .nav-inner {
-    min-height: 54px;
+    min-height: 60px;
+    padding-block: 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -159,7 +185,7 @@
   .brand {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px;
     text-decoration: none;
     font-family: var(--font-display);
     font-optical-sizing: auto;
@@ -172,37 +198,34 @@
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 6px;
 
     a {
       position: relative;
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--label-secondary);
       white-space: nowrap;
-      transition: color 0.14s ease;
+      transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 
       &:hover {
         color: var(--label);
+        background: var(--glass-track);
       }
 
       &[aria-current="page"] {
-        color: var(--label);
+        color: var(--accent-1-text);
         font-weight: 600;
-
-        &::after {
-          content: "";
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          height: 2px;
-          background: var(--accent-1);
-        }
+        background: var(--glass-bg-hover);
+        border-color: var(--glass-border);
+        box-shadow: var(--glass-rim), var(--glass-shadow-sm);
       }
     }
   }
@@ -219,24 +242,33 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     min-width: 34px;
     min-height: 34px;
     padding: 0;
-    border: 1px solid var(--separator);
-    border-radius: var(--radius-control);
-    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-bg);
     color: var(--label-secondary);
+    backdrop-filter: blur(16px) saturate(1.7);
+    -webkit-backdrop-filter: blur(16px) saturate(1.7);
+    box-shadow: var(--glass-rim), var(--glass-shadow-sm);
     cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
   }
 
   .site-header .icon-btn {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 
     svg {
       width: 15px;
@@ -246,8 +278,22 @@
 
   .icon-btn:hover {
     color: var(--label);
-    background: var(--surface-alt);
+    background: var(--glass-bg-hover);
     border-color: var(--border-emphasized);
+  }
+
+  // Ensure dark Liquid Glass icon buttons inside the Lightbox never fall back to light-surface .icon-btn
+  .icon-btn.photo-tag-solid {
+    background: var(--glass-dark-bg);
+    color: #f7f5f0;
+    border-color: rgb(255 255 255 / 0.22);
+    box-shadow: var(--glass-dark-rim), 0 6px 18px rgba(0, 0, 0, 0.35);
+
+    &:hover {
+      background: var(--glass-dark-bg-hover);
+      color: #ffffff;
+      border-color: rgb(255 255 255 / 0.38);
+    }
   }
 
   // Two-state icon switching tied to <meta name="color-scheme">
@@ -319,23 +365,36 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    min-height: 46px;
     padding: 0 24px;
-    border-radius: var(--radius-control);
-    font-size: 0.96rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: filter 0.14s ease, background-color 0.14s ease;
+    transition: filter 0.16s ease, background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+
+    &:active {
+      transform: scale(0.98);
+    }
   }
 
   .att-btn-primary {
-    background: var(--accent-1);
+    background: linear-gradient(180deg, color-mix(in oklch, var(--accent-1) 86%, white 14%), var(--accent-1));
     color: var(--on-accent-1);
+    border-color: color-mix(in oklch, var(--accent-1) 70%, white 30%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.42),
+      inset 0 -1px 0 rgb(0 0 0 / 0.18),
+      0 8px 22px color-mix(in oklch, var(--accent-1) 30%, transparent);
 
     &:hover {
-      filter: brightness(0.94);
+      filter: brightness(1.05);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.52),
+        inset 0 -1px 0 rgb(0 0 0 / 0.2),
+        0 10px 26px color-mix(in oklch, var(--accent-1) 38%, transparent);
     }
   }
 
@@ -461,24 +520,31 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 28px;
-    height: 28px;
+    min-height: 32px;
+    height: 32px;
     min-width: 44px;
-    padding: 0 10px;
-    border-radius: var(--radius-control);
-    border: 1px solid var(--separator);
-    background: transparent;
-    color: var(--label-secondary);
-    font-size: 0.76rem;
-    font-weight: 500;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px) saturate(1.7);
+    -webkit-backdrop-filter: blur(14px) saturate(1.7);
+    box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+    color: var(--label);
+    font-size: 0.78rem;
+    font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
 
     &:hover {
-      color: var(--label);
-      background: var(--surface-alt);
+      color: var(--accent-1-text);
+      background: var(--glass-bg-hover);
       border-color: var(--border-emphasized);
+    }
+
+    &:active {
+      transform: scale(0.96);
     }
 
     &.is-active {
@@ -613,15 +679,19 @@
     color: var(--label);
   }
 
-  // Underlined editorial tabs
+  // Liquid Glass segmented pill tabs (matches <lg-segmented>)
   .underline-tabs {
     max-width: 100%;
     min-width: 0;
-    display: flex;
+    display: inline-flex;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 20px;
-    border-bottom: 1px solid var(--separator);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--glass-track);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 2px light-dark(rgb(19 18 16 / 0.05), rgb(0 0 0 / 0.28));
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -632,49 +702,44 @@
   }
 
   .compact-tabs {
-    gap: 20px;
+    gap: 4px;
   }
 
   .tab-btn {
     position: relative;
     flex-shrink: 0;
     min-width: 44px;
-    min-height: 44px;
-    padding: 0 4px;
-    border: 0;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
     background: transparent;
     color: var(--label-secondary);
-    font-size: 0.92rem;
+    font-size: 0.86rem;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
     text-align: center;
-    transition: color 0.14s ease;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 2px;
-      background: transparent;
-      transition: background-color 0.15s ease;
-    }
+    transition: color 0.15s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
 
     &:hover {
       color: var(--label);
     }
 
-    &.is-active {
-      color: var(--label);
-      font-weight: 700;
-
-      &::after {
-        background: var(--accent-1);
-      }
+    &:active {
+      transform: scale(0.97);
     }
 
-    &.tab-p2.is-active::after {
-      background: var(--accent-2);
+    &.is-active {
+      color: var(--accent-1-text);
+      font-weight: 600;
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border);
+      box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+    }
+
+    &.tab-p2.is-active {
+      color: var(--accent-2-text);
     }
   }
 
@@ -1193,18 +1258,295 @@
     color: var(--label-secondary);
   }
 
-  // Section 03: Homelab (Open-ground panoramic photo + hairline spec strip + unboxed Inspector)
+  // Section 03: Homelab (Decluttered, importance-sized & color-coded 4-node map + Inspector)
   .homelab-stage {
-    border-radius: var(--radius-panel);
-    overflow: hidden;
-    border: 1px solid var(--separator);
-    aspect-ratio: 21 / 9;
-    background: var(--surface-alt);
+    margin-bottom: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+    padding: 24px 28px;
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+  .topo-board {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .topo-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--separator);
+  }
+
+  .topo-subtitle {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--label-secondary);
+  }
+
+  .topo-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-size: 0.76rem;
+    color: var(--label-secondary);
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+  }
+
+  .topo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .topo-dot-primary { background: var(--accent-1); }
+  .topo-dot-storage { background: var(--accent-pop); }
+  .topo-dot-dns { background: var(--accent-2); }
+
+  // Importance-weighted 2-tier layout:
+  // Tier 1: techybechy (XL) + server0 (LG)
+  // Tier 2: acloud (MD) + serveit (SM)
+  .topo-tier-primary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .topo-tier-secondary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 14px;
+  }
+
+  .topo-node {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--glass-border);
+    border-left-width: 4px;
+    border-radius: 14px;
+    background: var(--bg-body);
+    color: var(--label);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+
+    &:hover {
+      box-shadow: var(--glass-shadow-sm);
+    }
+  }
+
+  // Size scale by node importance
+  .topo-node-xl {
+    padding: 22px 24px;
+    min-height: 184px;
+
+    .topo-host {
+      font-size: 1.25rem;
+    }
+
+    .topo-role {
+      font-size: 0.98rem;
+    }
+  }
+
+  .topo-node-lg {
+    padding: 20px 22px;
+    min-height: 184px;
+
+    .topo-host {
+      font-size: 1.12rem;
+    }
+
+    .topo-role {
+      font-size: 0.94rem;
+    }
+  }
+
+  .topo-node-md {
+    padding: 16px 20px;
+
+    .topo-host {
+      font-size: 1rem;
+    }
+
+    .topo-role {
+      font-size: 0.88rem;
+    }
+  }
+
+  .topo-node-sm {
+    padding: 14px 18px;
+
+    .topo-host {
+      font-size: 0.94rem;
+    }
+
+    .topo-role {
+      font-size: 0.84rem;
+    }
+
+    .topo-summary {
+      font-size: 0.84rem;
+    }
+  }
+
+  // Semantic color-coding by role
+  .topo-color-primary {
+    border-left-color: var(--accent-1);
+    background: color-mix(in oklch, var(--accent-1) 4%, var(--bg-body));
+
+    &:hover,
+    &.is-active {
+      border-color: var(--accent-1);
+      background: color-mix(in oklch, var(--accent-1) 9%, var(--bg-body));
+    }
+
+    .topo-host { color: var(--accent-1-text); }
+  }
+
+  .topo-color-storage {
+    border-left-color: var(--accent-pop);
+    background: color-mix(in oklch, var(--accent-pop) 4%, var(--bg-body));
+
+    &:hover,
+    &.is-active {
+      border-color: var(--accent-pop);
+      background: color-mix(in oklch, var(--accent-pop) 9%, var(--bg-body));
+    }
+
+    .topo-host { color: var(--accent-pop-text); }
+  }
+
+  .topo-color-dns {
+    border-left-color: var(--accent-2);
+    background: color-mix(in oklch, var(--accent-2) 4%, var(--bg-body));
+
+    &:hover,
+    &.is-active {
+      border-color: var(--accent-2);
+      background: color-mix(in oklch, var(--accent-2) 9%, var(--bg-body));
+    }
+
+    .topo-host { color: var(--accent-2-text); }
+  }
+
+  .topo-node-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+
+  .topo-host {
+    font-weight: 600;
+    color: var(--label);
+  }
+
+  .topo-hw {
+    font-size: 0.76rem;
+    color: var(--label-secondary);
+  }
+
+  .topo-role {
+    font-weight: 600;
+    color: var(--label);
+  }
+
+  .topo-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.52;
+    color: var(--label-secondary);
+  }
+
+  .topo-flow {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--separator);
+    font-size: 0.74rem;
+    color: var(--label-secondary);
+  }
+
+  .topo-mesh-bar {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px dashed color-mix(in oklch, var(--accent-pop) 55%, var(--glass-border));
+    border-radius: 12px;
+    background: var(--bg-body);
+    color: var(--label);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+
+    &:hover,
+    &.is-active {
+      border-color: var(--accent-pop);
+      background: color-mix(in oklch, var(--accent-pop) 8%, var(--bg-body));
+    }
+  }
+
+  .topo-mesh-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent-pop-text);
+    white-space: nowrap;
+  }
+
+  .topo-mesh-desc {
+    font-size: 0.85rem;
+    color: var(--label-secondary);
+  }
+
+  @media (max-width: 900px) {
+    .topo-tier-primary,
+    .topo-tier-secondary {
+      grid-template-columns: 1fr;
+    }
+
+    .topo-node-xl,
+    .topo-node-lg {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .homelab-stage {
+      padding: 18px 16px;
+    }
+
+    .topo-node-xl,
+    .topo-node-lg,
+    .topo-node-md,
+    .topo-node-sm {
+      padding: 16px;
     }
   }
 
@@ -1438,9 +1780,12 @@
   }
 
   .form-panel {
-    background: var(--surface);
-    border: 1px solid var(--separator);
-    border-radius: var(--radius-panel);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+    border-radius: 20px;
     padding: 32px;
   }
 
@@ -1902,16 +2247,18 @@
     }
   }
 
-  // Native <dialog> Lightbox (solid high-contrast backdrop, zero blur)
+  // Native <dialog> Lightbox (Apple Liquid Glass shell + floating dark-glass controls)
   dialog.lightbox {
     padding: 0;
-    border: 1px solid rgba(244, 241, 234, 0.2);
-    border-radius: var(--radius-panel);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 22px;
     width: min(1020px, calc(100vw - 24px));
     max-height: calc(100dvh - 24px);
-    background: #131210;
+    background: rgb(22 20 18 / 0.84);
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
     color: #f4f1ea;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 32px 88px rgba(0, 0, 0, 0.68);
     overflow: auto;
 
     &[open] {
@@ -1926,7 +2273,9 @@
     &::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
-      background: rgba(12, 11, 9, 0.88);
+      background: rgba(12, 11, 9, 0.68);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
     }
   }
 
@@ -1934,13 +2283,15 @@
     position: sticky;
     top: 0;
     z-index: 2;
-    padding: 14px 16px;
+    padding: 14px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: #131210;
-    border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+    background: rgb(22 20 18 / 0.62);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .lightbox-meta-top {
@@ -1948,8 +2299,8 @@
     align-items: center;
     gap: 10px;
     min-height: 36px;
-    padding: 0 12px;
-    border-radius: var(--radius-control);
+    padding: 0 14px;
+    border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -2201,11 +2552,14 @@
   // Inline editorial callout banner linking to Guides
   .guide-callout {
     margin-top: clamp(32px, 4vw, 48px);
-    padding: 20px 24px;
-    border: 1px solid var(--separator);
+    padding: 22px 26px;
+    border: 1px solid var(--glass-border);
     border-left: 3px solid var(--accent-1);
-    border-radius: var(--radius-panel);
-    background: var(--surface);
+    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: var(--glass-rim), var(--glass-shadow-sm);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -2472,25 +2826,26 @@
 
   .code-tab-btn {
     min-height: 32px;
-    padding: 0 11px;
+    padding: 0 12px;
     border: 1px solid transparent;
-    border-radius: var(--radius-control);
+    border-radius: 999px;
     background: transparent;
     color: var(--label-secondary);
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 
     &:hover {
       color: var(--label);
-      background: var(--surface);
+      background: var(--glass-track);
     }
 
     &.is-active {
       color: var(--accent-1-text);
-      background: var(--surface);
-      border-color: var(--separator);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border);
+      box-shadow: var(--glass-rim), var(--glass-shadow-sm);
     }
   }
 
@@ -2518,19 +2873,25 @@
     gap: 6px;
     min-inline-size: 32px;
     min-block-size: 32px;
-    padding: 0 11px;
-    border: 1px solid var(--border-emphasized);
-    border-radius: var(--radius-control);
-    background: var(--surface);
+    padding: 0 13px;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    box-shadow: var(--glass-rim), var(--glass-shadow-sm);
     color: var(--label);
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
 
     &:hover {
       border-color: var(--accent-1);
       color: var(--accent-1-text);
+      background: var(--glass-bg-hover);
+    }
+
+    &:active {
+      transform: scale(0.96);
     }
 
     .copy-icon-done {
@@ -2650,17 +3011,18 @@
   @media (max-width: 960px) {
     .nav-inner {
       flex-wrap: wrap;
-      padding-block: 6px;
-      gap: 4px 12px;
+      padding-block: 10px;
+      gap: 8px 12px;
     }
 
     .site-nav {
       order: 3;
       flex: 1 0 100%;
-      gap: 18px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
       border-top: 1px solid var(--separator);
+      padding-top: 10px;
       margin-top: 2px;
 
       &::-webkit-scrollbar {
@@ -2668,7 +3030,8 @@
       }
 
       a {
-        min-height: 40px;
+        min-height: 36px;
+        padding: 0 14px;
         font-size: 0.88rem;
       }
     }
@@ -2785,7 +3148,6 @@
 
     .hero-frame,
     .compare-stage,
-    .homelab-stage,
     .filmstrip-stage {
       aspect-ratio: 16 / 9;
     }
@@ -2879,8 +3241,28 @@
 
 @media (prefers-reduced-transparency: reduce) {
   :root {
+    --glass-bg: var(--surface);
+    --glass-bg-hover: var(--surface-alt);
+    --glass-dark-bg: #181613;
+    --glass-dark-bg-hover: #2b2722;
     --lg-tint: rgb(19 18 16 / 0.92);
     --lg-tint-strong: light-dark(#fffdf9, #1c1a17);
+  }
+  .site-header {
+    background: var(--bar-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  dialog.lightbox,
+  .lightbox-toolbar,
+  .photo-tag-solid,
+  .icon-btn,
+  .control-btn-sm,
+  .form-panel,
+  .guide-callout,
+  .homelab-stage {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .lg-surface__tint {
     background: var(--lg-tint);

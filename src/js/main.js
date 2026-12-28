@@ -433,7 +433,6 @@ function renderGallery() {
 function hydrateStaticMedia() {
   const heroImg = document.getElementById("hero-main-img");
   const makerImg = document.getElementById("maker-bench-img");
-  const rackImg = document.getElementById("homelab-rack-img");
   const lead = CONTENT.photos.find((p) => p.featured) || CONTENT.photos[0];
   if (heroImg && lead) {
     if (heroImg.src !== lead.src) heroImg.src = lead.src;
@@ -449,9 +448,6 @@ function hydrateStaticMedia() {
   }
   if (makerImg && CONTENT.siteMedia?.bench && makerImg.src !== CONTENT.siteMedia.bench) {
     makerImg.src = CONTENT.siteMedia.bench;
-  }
-  if (rackImg && CONTENT.siteMedia?.rack && rackImg.src !== CONTENT.siteMedia.rack) {
-    rackImg.src = CONTENT.siteMedia.rack;
   }
   const demoAfter = document.getElementById("demo-compare-after");
   const demoBefore = document.getElementById("demo-compare-before");
@@ -625,8 +621,28 @@ wireTabGroup("[data-bench-tab]", "data-bench-tab", renderBenchDetail);
    ------------------------------------------------------------------------ */
 const rackTabsEl = document.getElementById("rack-tabs");
 const rackPanelEl = document.getElementById("rack-panel");
+const topoNodeBtns = document.querySelectorAll("[data-topo-node]");
 let activeRackId = CONTENT.homelab[0]?.id;
 let rackButtons = [];
+
+function syncTopoHighlight(activeNodeObj) {
+  if (!topoNodeBtns.length) return;
+  const activeKey = activeNodeObj?.node || activeNodeObj?.id;
+  topoNodeBtns.forEach((btn) => {
+    const active = btn.dataset.topoNode === activeKey;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function selectRackById(id) {
+  const target = CONTENT.homelab.find((n) => n.id === id);
+  if (!target) return;
+  activeRackId = target.id;
+  syncRackSelection();
+  renderRackPanel(target);
+  syncTopoHighlight(target);
+}
 
 function renderRackPanel(node) {
   if (!rackPanelEl || !node) return;
@@ -705,9 +721,7 @@ function initRackTabs() {
     btn.append(textWrap, status);
     btn.addEventListener("click", () => {
       if (activeRackId === node.id) return;
-      activeRackId = node.id;
-      syncRackSelection();
-      renderRackPanel(node);
+      selectRackById(node.id);
     });
     btn.addEventListener("keydown", (e) => {
       let nextIdx = idx;
@@ -719,17 +733,24 @@ function initRackTabs() {
 
       e.preventDefault();
       const targetNode = CONTENT.homelab[nextIdx];
-      activeRackId = targetNode.id;
-      syncRackSelection();
-      renderRackPanel(targetNode);
+      selectRackById(targetNode.id);
       rackButtons[nextIdx]?.btn.focus();
     });
 
     rackButtons.push({ id: node.id, btn });
     rackTabsEl.append(btn);
   });
+  const initialNode = CONTENT.homelab.find((n) => n.id === activeRackId) || CONTENT.homelab[0];
   syncRackSelection();
-  renderRackPanel(CONTENT.homelab.find((n) => n.id === activeRackId) || CONTENT.homelab[0]);
+  renderRackPanel(initialNode);
+  syncTopoHighlight(initialNode);
+
+  topoNodeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.rackTarget;
+      if (targetId) selectRackById(targetId);
+    });
+  });
 }
 
 /* ------------------------------------------------------------------------

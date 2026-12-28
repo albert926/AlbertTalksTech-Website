@@ -15,8 +15,8 @@
         }
       } catch (e) {}
     </script>
-    <meta name="description" content="Learn how to build RAW vs. Edited compare sliders, fanned arch carousels, scroll-snap galleries, copy buttons, and self-hosted Caddy/Docker/Nginx configs with copy-and-paste code boxes.">
-    <title>Code &amp; Server Guides | AlbertTalksTech</title>
+    <meta name="description" content="Learn how to build RAW vs. Edited compare sliders, fanned arch carousels, scroll-snap galleries, and copy buttons with copy-and-paste code boxes.">
+    <title>Code Guides | AlbertTalksTech</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6fa8'/%3E%3Cpath d='M16 36l14-6 8-14h4l-3 14 11 4v4l-11 1-4 11h-4l-1-11-14-3z' fill='%23f7f5f0'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./scss/styles.scss">
     <script type="module" src="./js/main.js"></script>
@@ -69,21 +69,20 @@
           <span aria-hidden="true">/</span>
           <span>Guides</span>
         </div>
-        <h1 class="page-title">Code and server guides.</h1>
-        <p class="page-lead">How I build the interactive photo sliders, carousels, copy buttons, and self-hosted server configs behind this site. Try each live demo and grab the code with one click.</p>
+        <h1 class="page-title">Code guides.</h1>
+        <p class="page-lead">How I build the interactive photo sliders, carousels, and copy buttons behind this site. Try each live demo and grab the code with one click.</p>
       </div>
 
       <section id="guides-list" class="section container" aria-labelledby="guides-heading">
         <div class="section-head">
           <div class="section-head-copy">
             <h2 id="guides-heading" class="section-title">Tutorials and snippets</h2>
-            <p class="section-lead">Zero heavy frameworks. Plain HTML, CSS, JavaScript, and ready-to-paste server configs.</p>
+            <p class="section-lead">Zero heavy frameworks. Plain HTML, CSS, and JavaScript you can drop straight into your own site.</p>
           </div>
           <div class="underline-tabs" role="group" aria-label="Filter guides by topic">
             <button type="button" class="tab-btn is-active" data-guide-filter="all" aria-pressed="true">All</button>
             <button type="button" class="tab-btn" data-guide-filter="sliders" aria-pressed="false">Sliders &amp; UI</button>
             <button type="button" class="tab-btn" data-guide-filter="carousels" aria-pressed="false">Carousels</button>
-            <button type="button" class="tab-btn" data-guide-filter="servers" aria-pressed="false">Self-Hosting</button>
           </div>
         </div>
 
@@ -194,21 +193,6 @@
 
             <div data-code-guide="copyButton"></div>
           </article>
-
-          <!-- GUIDE 05: SELF-HOSTING & HOMELAB SERVER CONFIGS -->
-          <article class="guide-article" id="guide-servers" data-guide-cat="servers">
-            <div class="guide-head">
-              <h3 class="guide-title">Self-Hosting Static Sites &amp; Homelab Configs</h3>
-              <span class="guide-badge mono">Self-Hosting</span>
-            </div>
-            <p class="guide-summary">Since this site compiles to a plain static <code>dist/</code> folder with zero backend dependencies, you can drop it straight onto a homelab mini PC behind Caddy or Nginx in Docker. Copy any config below and swap in your own domain or LAN paths.</p>
-            <ul class="guide-points">
-              <li><strong>Automatic HTTPS with Caddy:</strong> Point Caddy at <code>./dist</code> and add immutable caching for content-hashed bundles while keeping <code>*.html</code> fresh.</li>
-              <li><strong>Keep admin panels private:</strong> Bind local dashboards to internal TLS or a private VPN tunnel instead of opening random ports on your router.</li>
-            </ul>
-
-            <div data-code-guide="serverHosting"></div>
-          </article>
         </div>
       </section>
     </main>
@@ -227,7 +211,7 @@
         <a class="footer-top" href="#top">Top &uarr;</a>
       </nav>
       <div class="footer-legal">
-        <p>&copy; 2026 AlbertTalksTech. Photos are licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> (credit required, non-commercial sharing only, no edits or cropping; ask before any commercial use). Code snippets and server configs are <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licensed</a>.</p>
+        <p>&copy; 2026 AlbertTalksTech. Photos are licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> (credit required, non-commercial sharing only, no edits or cropping; ask before any commercial use). Code snippets are <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licensed</a>.</p>
       </div>
     </footer>
   </body>

@@ -21,12 +21,10 @@ const goldenTempleImg = new URL("../assets/photos/web/xiamenair-golden-temple.jp
 const babblerImg = new URL("../assets/photos/web/scimitar-babbler.jpg", import.meta.url).href;
 const gaoqiApproachImg = new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg", import.meta.url).href;
 
-const rackImg = new URL("../assets/photos/homelab-rack.jpg", import.meta.url).href;
 const benchImg = new URL("../assets/photos/maker-bench.jpg", import.meta.url).href;
 
 export const SITE_CONTENT = {
   siteMedia: {
-    rack: rackImg,
     bench: benchImg
   },
 
@@ -312,8 +310,8 @@ export const SITE_CONTENT = {
         tags: ["Lightweight", "Field-tested", "Quick fit"]
       },
       rack: {
-        title: "Mini-rack brackets",
-        copy: "Custom trays and vents so mini PCs, switches, and SSDs stack neatly instead of turning into a cable tangle.",
+        title: "Pi & Mini-PC mounts",
+        copy: "Custom trays, stands, and airflow vents so my Raspberry Pis, mini PC, and SSDs sit neatly on the desk without turning into a cable tangle.",
         tags: ["Airflow vents", "Cable slots", "Modular"]
       }
     },
@@ -338,64 +336,70 @@ export const SITE_CONTENT = {
 
   homelab: [
     {
-      id: "proxy",
-      name: "Web & Reverse Proxy",
-      role: "Traffic router and TLS",
-      badge: "Gateway",
-      statusText: "Local",
-      summary: "One entry point that sends local subdomains to the right app over HTTPS without memorizing port numbers.",
-      why: "Keeps every dashboard easy to open when I add or rename an experiment.",
-      specs: ["Reverse Proxy", "HTTPS", "Local DNS", "Linux"]
+      id: "server0",
+      node: "server0",
+      name: "server0 · Edge Gateway & Web",
+      role: "Apache2 reverse proxy, TLS, website & SDR",
+      badge: "server0 · RPi 5 (8 GB)",
+      statusText: "Edge",
+      summary: "Runs Apache2 with Let's Encrypt HTTPS for all my subdomains, hosts this website on Node, blocks abusive traffic with CrowdSec, and relays my Hong Kong aviation SDR feed.",
+      why: "One low-power Raspberry Pi 5 handles all inbound HTTPS and proxies traffic internally over LAN, so my other machines don't need extra public ports.",
+      specs: ["Raspberry Pi 5", "Apache2 + TLS", "CrowdSec", "Aviation SDR", "Node.js"]
     },
     {
       id: "games",
-      name: "Game Servers",
-      role: "Private multiplayer worlds",
-      badge: "Games",
-      statusText: "On Demand",
-      summary: "Private worlds hosted for friends so we can back up saves before updates and pick our own settings.",
-      why: "Running a game server teaches you quickly how CPU, RAM, and backups behave under real load.",
-      specs: ["Docker", "Backups", "Whitelist", "LAN / VPN"]
+      node: "techybechy",
+      name: "techybechy · Game Servers & Stats",
+      role: "Minecraft SMPs, live stats & WebSockets",
+      badge: "techybechy · Ryzen 7",
+      statusText: "Compute",
+      summary: "Hosts private Minecraft worlds (DragonSMP, Lifesteal, and JavaLava) alongside live web stat dashboards and a WebSocket log stream reverse-proxied through server0.",
+      why: "The Ryzen 7 5825U and 28 GB of RAM handle multiple worlds smoothly while keeping automated save backups before updates.",
+      specs: ["Ryzen 7 5825U", "28 GB RAM", "Minecraft SMPs", "Live Stats", "Playit Tunnel"]
     },
     {
-      id: "media",
-      name: "Photo & Media Vault",
-      role: "RAW shots and backups",
-      badge: "Storage",
-      statusText: "Local",
-      summary: "A local home for aviation RAW files, project clips, and STL archives so nothing lives on a single SD card.",
-      why: "Plane spotting fills cards fast. Keeping albums local makes sorting and editing smoother.",
-      specs: ["RAW Archive", "3-2-1 Backups", "Fast LAN", "Albums"]
+      id: "containers",
+      node: "techybechy",
+      name: "techybechy · Chat, Git & Media",
+      role: "Matrix/Element, Gitea, Plex & Docker",
+      badge: "techybechy · Docker",
+      statusText: "Containers",
+      summary: "Runs a self-hosted Matrix and Element chat stack with LiveKit voice, private Gitea repos, Plex media streaming, and browser-based code-server in Docker containers.",
+      why: "Keeping each app in its own container makes upgrades predictable and lets me roll back fast if a config breaks.",
+      specs: ["Docker Compose", "Matrix + LiveKit", "Gitea", "Plex", "PostgreSQL"]
     },
     {
-      id: "docker",
-      name: "Docker & Containers",
-      role: "Service sandbox",
-      badge: "Containers",
-      statusText: "Local",
-      summary: "Each app runs inside its own container defined in Compose files tracked in Git.",
-      why: "When a config breaks during testing, I can roll it back instead of wiping the machine.",
-      specs: ["Docker Compose", "Linux", "Git Configs", "Snapshots"]
+      id: "acloud",
+      node: "acloud",
+      name: "acloud · NAS, Mail & RAW Vault",
+      role: "Canon RAW archive, Mailcow & local CDN",
+      badge: "acloud · Synology DS925+",
+      statusText: "Storage",
+      summary: "My Synology DS925+ NAS stores Canon EOS R aviation RAW files and backups, runs Mailcow + SOGo email, serves my local CDN, and hosts plane spotting and school tracker apps behind server0.",
+      why: "Plane spotting fills SD cards fast. Dedicated NAS storage keeps RAW files safe and offloads heavy disk writes from the Mini PC and Pis.",
+      specs: ["Synology DS925+", "RAW Archive", "Mailcow + SOGo", "Local CDN", "Reverse Proxied"]
     },
     {
-      id: "dns",
-      name: "Network & Local DNS",
-      role: "Cleaner home network",
-      badge: "Network",
-      statusText: "Local",
-      summary: "Local DNS filtering, clean subnets, and a private VPN tunnel for checking the lab safely away from home.",
-      why: "Safer than opening random ports on the home router.",
-      specs: ["DNS Filtering", "Private VPN", "Managed Switch", "No Open Ports"]
+      id: "serveit",
+      node: "serveit",
+      name: "serveit · Pi-hole & Encrypted DNS",
+      role: "LAN ad blocking & DNS-over-HTTPS",
+      badge: "serveit · RPi 4 (8 GB)",
+      statusText: "DNS",
+      summary: "Runs Pi-hole FTL for network-wide ad and tracker blocking plus local hostnames, forwarding upstream lookups through DNSCrypt-Proxy over encrypted DNS-over-HTTPS.",
+      why: "Giving DNS its own Raspberry Pi 4 keeps the whole home network fast and ad-free even when I'm restarting containers on the Mini PC.",
+      specs: ["Raspberry Pi 4", "Pi-hole FTL", "DNSCrypt-Proxy", "DoH", "Local DNS"]
     },
     {
-      id: "monitor",
-      name: "Lab Monitoring",
-      role: "Temps and alerts",
-      badge: "Checks",
-      statusText: "Local",
-      summary: "Lightweight pages checking CPU load, drive health, temperatures, and whether services respond.",
-      why: "Catches a loud fan or stuck container before it causes trouble later in the week.",
-      specs: ["Uptime Checks", "Drive SMART", "Temp Graphs", "Alerts"]
+      id: "mesh",
+      node: "mesh",
+      name: "Headscale VPN & SSH Logs",
+      role: "Private Tailscale mesh & live dashboard",
+      badge: "All 4 Nodes",
+      statusText: "Mesh",
+      summary: "A self-hosted Headscale control plane on techybechy links all four nodes into a private Tailscale mesh, while a custom terminal dashboard checks service health across server0 and serveit over SSH.",
+      why: "Gives me secure remote access and one-screen log checks across every machine without exposing SSH or admin panels to the internet.",
+      specs: ["Headscale + Tailscale", "SSH Monitoring", "Zero Exposed Admin Ports", "Linux"]
     }
   ],
 
@@ -440,7 +444,7 @@ export const SITE_CONTENT = {
       id: "q-3d-cad",
       category: "hardware",
       question: "What do you 3D print most often?",
-      answer: "Small useful parts like rack brackets, cable clips, sensor boxes, and camera desk mounts. Measuring twice with calipers saves filament."
+      answer: "Small useful parts like Pi and mini-PC mounts, cable clips, sensor boxes, and camera desk mounts. Measuring twice with calipers saves filament."
     },
     {
       id: "q-collab",
