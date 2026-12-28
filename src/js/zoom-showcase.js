@@ -258,24 +258,66 @@ export function initZoomShowcase(photos = [], { openLightbox, reducedMotionQuery
     if (!rafId) rafId = requestAnimationFrame(tick);
   }
 
-  // Direct grab-and-drag on the camera zoom barrel (just like twisting a real Canon lens ring!)
-  let draggingBarrel = false;
+  // Direct grab-and-drag on the camera zoom barrel (1:1 tracking, pointer capture, Apple momentum projection)
+  let activePointerId = null;
   let barrelDragged = false;
   let dragStartX = 0;
   let dragStartScrollY = 0;
+  let velocitySamples = [];
+  let glideRafId = 0;
+
+  function cancelGlide() {
+    if (glideRafId) {
+      cancelAnimationFrame(glideRafId);
+      glideRafId = 0;
+    }
+  }
+
+  function startMomentumGlide(initialVelocityPxPerMs, scrollPerPx) {
+    if (reducedMotionQuery?.matches || Math.abs(initialVelocityPxPerMs) < 0.08) return;
+    const maxScroll = Math.max(1, root.offsetHeight - stage.clientHeight);
+    let velocityScroll = -initialVelocityPxPerMs * scrollPerPx; // px/ms in scrollY
+    let lastTs = performance.now();
+
+    const step = (now) => {
+      const dt = Math.min(32, Math.max(1, now - lastTs));
+      lastTs = now;
+      // Exponential decay matching Apple's 0.992/ms deceleration feel
+      velocityScroll *= Math.pow(0.992, dt);
+      const nextY = clamp(window.scrollY + velocityScroll * dt, root.offsetTop, root.offsetTop + maxScroll);
+      window.scrollTo({ top: nextY, behavior: "auto" });
+
+      if (Math.abs(velocityScroll) < 0.02 || nextY <= root.offsetTop || nextY >= root.offsetTop + maxScroll) {
+        glideRafId = 0;
+        return;
+      }
+      glideRafId = requestAnimationFrame(step);
+    };
+    glideRafId = requestAnimationFrame(step);
+  }
 
   if (barrelShell) {
     barrelShell.addEventListener("pointerdown", (e) => {
-      draggingBarrel = true;
+      if (activePointerId !== null) return; // ignore extra touch points
+      cancelGlide(); // interruptible: catch mid-glide
+      activePointerId = e.pointerId;
       barrelDragged = false;
       dragStartX = e.clientX;
       dragStartScrollY = window.scrollY;
+      velocitySamples = [{ x: e.clientX, t: performance.now() }];
+      try { barrelShell.setPointerCapture(e.pointerId); } catch {}
       barrelShell.classList.add("is-grabbing");
     });
-    window.addEventListener("pointermove", (e) => {
-      if (!draggingBarrel) return;
+
+    barrelShell.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== activePointerId) return;
+      const now = performance.now();
       const dx = e.clientX - dragStartX;
       if (Math.abs(dx) > 5) barrelDragged = true;
+      velocitySamples.push({ x: e.clientX, t: now });
+      while (velocitySamples.length > 2 && now - velocitySamples[0].t > 90) {
+        velocitySamples.shift();
+      }
       if (!barrelDragged) return;
       const tickWidth = ticks[0]?.offsetWidth || 136;
       const maxScroll = Math.max(1, root.offsetHeight - stage.clientHeight);
@@ -285,14 +327,31 @@ export function initZoomShowcase(photos = [], { openLightbox, reducedMotionQuery
         behavior: "auto"
       });
     });
-    const endDrag = () => {
-      if (!draggingBarrel) return;
-      draggingBarrel = false;
+
+    const endDrag = (e) => {
+      if (e.pointerId !== activePointerId) return;
+      activePointerId = null;
       barrelShell.classList.remove("is-grabbing");
+      try { barrelShell.releasePointerCapture(e.pointerId); } catch {}
+
+      if (barrelDragged && velocitySamples.length >= 2) {
+        const first = velocitySamples[0];
+        const last = velocitySamples[velocitySamples.length - 1];
+        const dt = Math.max(1, last.t - first.t);
+        if (performance.now() - last.t < 80) {
+          const velocityPxPerMs = (last.x - first.x) / dt;
+          const tickWidth = ticks[0]?.offsetWidth || 136;
+          const maxScroll = Math.max(1, root.offsetHeight - stage.clientHeight);
+          const scrollPerPx = maxScroll / ((N - 1) * tickWidth);
+          startMomentumGlide(velocityPxPerMs, scrollPerPx);
+        }
+      }
+      velocitySamples = [];
       setTimeout(() => { barrelDragged = false; }, 60);
     };
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
+
+    barrelShell.addEventListener("pointerup", endDrag);
+    barrelShell.addEventListener("pointercancel", endDrag);
   }
 
   if (inspectBtn) {

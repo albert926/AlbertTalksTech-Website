@@ -51,8 +51,14 @@ function applyScheme(stored) {
   if (metaScheme) metaScheme.content = stored || "light dark";
   if (stored === "light" || stored === "dark") {
     document.documentElement.dataset.bsTheme = stored;
+    const tc = stored === "dark" ? "#131210" : "#f7f5f0";
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = tc; });
   } else {
     delete document.documentElement.dataset.bsTheme;
+    const lightMeta = document.querySelector('meta[name="theme-color"][media*="light"]');
+    const darkMeta = document.querySelector('meta[name="theme-color"][media*="dark"]');
+    if (lightMeta) lightMeta.content = "#f7f5f0";
+    if (darkMeta) darkMeta.content = "#131210";
   }
 }
 
@@ -1280,7 +1286,8 @@ function initScrollMotion() {
     });
   });
 
-  // Group siblings inside the same parent for clean Canva/HKIS cascade stagger
+  // Non-uniform shrinking-gap stagger (choreograph rule: wave, not metronome; capped < 200ms)
+  const STAGGER_MS = [0, 50, 90, 120, 145, 165];
   const parentCounts = new Map();
   candidates.forEach(({ el, variant }) => {
     const parent = el.parentElement;
@@ -1288,8 +1295,9 @@ function initScrollMotion() {
     parentCounts.set(parent, idx + 1);
     el.classList.add("reveal-ready");
     if (variant) el.classList.add(variant);
-    if (idx > 0 && idx < 8) {
-      el.style.setProperty("--reveal-delay", `${idx * 85}ms`);
+    if (idx > 0) {
+      const delay = STAGGER_MS[Math.min(idx, STAGGER_MS.length - 1)];
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
     }
     io.observe(el);
   });

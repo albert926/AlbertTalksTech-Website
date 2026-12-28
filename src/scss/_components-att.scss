@@ -24,11 +24,36 @@
     overflow-x: clip;
     background: var(--bg-body);
     color: var(--label);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+  }
+
+  button,
+  a,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
     }
   }
 
@@ -126,8 +151,14 @@
 }
 
 @layer components {
-  // Cohesive Apple Liquid Glass design tokens (crisp outer borders + inner specular rim in Light & Dark)
+  // Cohesive motion & Apple Liquid Glass design tokens
   :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --dur-press: 140ms;
+    --dur-ui: 200ms;
+    --dur-modal: 240ms;
     --glass-bg: light-dark(rgb(255 253 249 / 0.78), rgb(26 24 21 / 0.74));
     --glass-bg-hover: light-dark(rgb(255 253 249 / 0.95), rgb(44 40 35 / 0.88));
     --glass-track: light-dark(rgb(23 22 19 / 0.06), rgb(255 255 255 / 0.075));
@@ -147,6 +178,7 @@
     top: 0;
     z-index: 50;
     width: 100%;
+    padding-top: env(safe-area-inset-top, 0px);
     background: light-dark(rgb(247 245 240 / 0.94), rgb(19 18 16 / 0.94));
     border-bottom: 1px solid var(--separator);
     backdrop-filter: blur(12px);
@@ -303,54 +335,56 @@
     }
   }
 
-  // Hero entrance & smooth HKIS/Canva-style below-the-fold scroll reveals (GPU-only transform + opacity)
+  // Hero entrance & crisp below-the-fold scroll reveals (GPU-only transform + opacity)
   @media (prefers-reduced-motion: no-preference) {
     .hero-title,
+    .page-title {
+      animation: att-fade-up 0.58s var(--ease-out) both;
+    }
     .hero-subtitle,
     .hero-actions,
     .hero-socials,
     .globe-stage,
     .page-crumb,
-    .page-title,
     .page-lead {
-      animation: att-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: att-fade-up-soft 0.52s var(--ease-out) both;
     }
     .hero-subtitle,
-    .page-title { animation-delay: 80ms; }
+    .page-title { animation-delay: 60ms; }
+    .globe-stage { animation-delay: 100ms; }
     .hero-actions,
-    .page-lead { animation-delay: 150ms; }
-    .hero-socials { animation-delay: 220ms; }
-    .globe-stage { animation-delay: 140ms; }
+    .page-lead { animation-delay: 110ms; }
+    .hero-socials { animation-delay: 150ms; }
 
     .reveal-ready {
       opacity: 0;
-      transform: translate3d(0, 44px, 0);
+      transform: translate3d(0, 22px, 0);
       transition:
-        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+        opacity 0.56s var(--ease-out) var(--reveal-delay, 0ms),
+        transform 0.56s var(--ease-out) var(--reveal-delay, 0ms);
       will-change: opacity, transform;
     }
 
     .reveal-ready.reveal-scale {
-      transform: translate3d(0, 52px, 0) scale(0.972);
+      transform: translate3d(0, 26px, 0) scale(0.97);
       transition:
-        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+        opacity 0.6s var(--ease-out) var(--reveal-delay, 0ms),
+        transform 0.6s var(--ease-out) var(--reveal-delay, 0ms);
     }
 
     .reveal-ready.reveal-left {
-      transform: translate3d(-28px, 24px, 0);
+      transform: translate3d(-18px, 14px, 0);
     }
 
     .reveal-ready.reveal-right {
-      transform: translate3d(28px, 24px, 0);
+      transform: translate3d(18px, 14px, 0);
     }
 
     .reveal-ready.reveal-row {
-      transform: translate3d(0, 32px, 0);
+      transform: translate3d(0, 18px, 0);
       transition:
-        opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-        transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+        opacity 0.5s var(--ease-out) var(--reveal-delay, 0ms),
+        transform 0.5s var(--ease-out) var(--reveal-delay, 0ms);
     }
 
     .reveal-ready.is-revealed {
@@ -366,7 +400,18 @@
   @keyframes att-fade-up {
     from {
       opacity: 0;
-      transform: translate3d(0, 28px, 0);
+      transform: translate3d(0, 18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes att-fade-up-soft {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 11px, 0);
     }
     to {
       opacity: 1;
@@ -589,7 +634,12 @@
     .att-btn,
     .icon-btn,
     .control-btn-sm,
-    .copy-btn {
+    .copy-btn,
+    .code-tab-btn,
+    .site-nav a,
+    .lang-trigger,
+    .lang-option,
+    .zoom-skip-btn {
       &:hover,
       &:active {
         transform: none;
@@ -599,7 +649,6 @@
 
   // Interactive Canon EOS R Viewfinder Lab (60fps GPU-only motion, Emil --ease-out)
   .play-card {
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -992,7 +1041,7 @@
     color: #f7f5f0;
     font-size: 0.78rem;
     font-weight: 600;
-    transition: background-color 0.35s cubic-bezier(0.23, 1, 0.32, 1), color 0.35s ease, border-color 0.35s ease;
+    transition: background-color 0.35s var(--ease-out), color 0.35s ease, border-color 0.35s ease;
   }
 
   .zoom-showcase[data-lens="rf"] .zoom-lens-pill {
@@ -1029,9 +1078,9 @@
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform var(--dur-press) var(--ease-out);
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       &:hover {
         background: #2c2924;
         border-color: rgb(255 255 255 / 0.42);
@@ -1064,7 +1113,7 @@
     font-weight: 600;
     white-space: nowrap;
     pointer-events: none;
-    transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), transform 220ms cubic-bezier(0.23, 1, 0.32, 1), background-color 280ms ease, color 280ms ease;
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), background-color 280ms ease, color 280ms ease;
 
     &.is-show {
       opacity: 1;
@@ -1161,7 +1210,7 @@
     touch-action: pan-y;
     background: #0d0c0b;
     border-top: 3px solid #d92b2b; // Iconic Canon Red L-series ring!
-    transition: background-color 380ms cubic-bezier(0.23, 1, 0.32, 1), color 380ms ease;
+    transition: background-color 380ms var(--ease-out), color 380ms ease;
 
     &.is-grabbing {
       cursor: grabbing;
@@ -1347,11 +1396,17 @@
       font-weight: 500;
       color: var(--label-secondary);
       white-space: nowrap;
-      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, transform var(--dur-press) var(--ease-out);
 
-      &:hover {
-        color: var(--label);
-        background: var(--surface-alt);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: var(--label);
+          background: var(--surface-alt);
+        }
+      }
+
+      &:active {
+        transform: scale(0.97);
       }
 
       &[aria-current="page"] {
@@ -1388,12 +1443,18 @@
     font-size: 0.78rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform var(--dur-press) var(--ease-out);
 
-    &:hover {
-      color: var(--label);
-      background: var(--surface-alt);
-      border-color: var(--border-emphasized);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--label);
+        background: var(--surface-alt);
+        border-color: var(--border-emphasized);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
     }
   }
 
@@ -1404,7 +1465,7 @@
 
   .lang-caret {
     opacity: 0.65;
-    transition: transform 0.16s ease;
+    transition: transform 0.16s var(--ease-out);
   }
 
   .lang-switcher.is-open .lang-caret {
@@ -1425,9 +1486,39 @@
     display: flex;
     flex-direction: column;
     gap: 1px;
+    transform-origin: top right;
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out),
+      display 160ms allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+    }
 
     &[hidden] {
       display: none;
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lang-menu {
+      transform: none;
+      transition: opacity 120ms ease, display 120ms allow-discrete;
+
+      @starting-style {
+        opacity: 0;
+        transform: none;
+      }
+
+      &[hidden] {
+        transform: none;
+      }
     }
   }
 
@@ -1445,11 +1536,17 @@
     font-size: 0.85rem;
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    transition: background-color 0.12s ease, color 0.12s ease, transform var(--dur-press) var(--ease-out);
 
-    &:hover {
-      background: var(--surface-alt);
-      color: var(--label);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--surface-alt);
+        color: var(--label);
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
     }
 
     &.is-active {
@@ -1486,10 +1583,13 @@
     background: var(--surface);
     color: var(--label-secondary);
     cursor: pointer;
-    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform var(--dur-press) var(--ease-out);
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       &:hover {
+        color: var(--label);
+        background: var(--surface-alt);
+        border-color: var(--border-emphasized);
         transform: scale(1.02);
       }
     }
@@ -1511,21 +1611,17 @@
     }
   }
 
-  .icon-btn:hover {
-    color: var(--label);
-    background: var(--surface-alt);
-    border-color: var(--border-emphasized);
-  }
-
   .icon-btn.photo-tag-solid {
     background: #1c1a17;
     color: #f7f5f0;
     border-color: rgb(255 255 255 / 0.2);
 
-    &:hover {
-      background: #2c2924;
-      color: #ffffff;
-      border-color: rgb(255 255 255 / 0.36);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: #2c2924;
+        color: #ffffff;
+        border-color: rgb(255 255 255 / 0.36);
+      }
     }
   }
 
@@ -1607,9 +1703,9 @@
     text-decoration: none;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: background-color 0.12s ease, filter 0.12s ease, border-color 0.12s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 0.12s ease, filter 0.12s ease, border-color 0.12s ease, transform var(--dur-press) var(--ease-out);
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       &:hover:not(:disabled) {
         transform: scale(1.02);
       }
@@ -1644,8 +1740,10 @@
     color: var(--on-accent-1);
     border-color: var(--accent-1);
 
-    &:hover:not(:disabled) {
-      filter: brightness(0.92);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        filter: brightness(0.92);
+      }
     }
   }
 
@@ -1783,21 +1881,18 @@
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform var(--dur-press) var(--ease-out);
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       &:hover {
+        background: var(--surface-alt);
+        border-color: var(--border-emphasized);
         transform: scale(1.02);
       }
     }
 
     &:active {
       transform: scale(0.97);
-    }
-
-    &:hover {
-      background: var(--surface-alt);
-      border-color: var(--border-emphasized);
     }
 
     &.is-active {
@@ -2296,6 +2391,7 @@
     aspect-ratio: 16 / 9;
     background: var(--surface-alt);
     user-select: none;
+    touch-action: pan-y;
 
     > img {
       width: 100%;
@@ -2355,6 +2451,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+
+  .compare-stage:has(.compare-range:active) .compare-knob {
+    transform: translate(-50%, -50%) scale(0.93);
   }
 
   .compare-range {
@@ -3490,23 +3591,42 @@
     }
   }
 
-  // Native <dialog> Lightbox (Apple Liquid Glass shell + floating dark-glass controls)
+  // Native <dialog> Lightbox (Apple Liquid Glass shell + smooth @starting-style enter/exit)
   dialog.lightbox {
     padding: 0;
     border: 1px solid rgb(255 255 255 / 0.18);
     border-radius: 22px;
     width: min(1020px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     background: rgb(22 20 18 / 0.84);
     backdrop-filter: blur(28px) saturate(1.8);
     -webkit-backdrop-filter: blur(28px) saturate(1.8);
     color: #f4f1ea;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 32px 88px rgba(0, 0, 0, 0.68);
     overflow: auto;
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
 
     &[open] {
       display: flex;
       flex-direction: column;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition:
+        opacity var(--dur-modal) var(--ease-out),
+        transform var(--dur-modal) var(--ease-out),
+        overlay var(--dur-modal) allow-discrete,
+        display var(--dur-modal) allow-discrete;
+
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+      }
     }
 
     &:modal {
@@ -3516,9 +3636,43 @@
     &::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
+      background: rgba(12, 11, 9, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      transition:
+        background-color 180ms var(--ease-out),
+        backdrop-filter 180ms var(--ease-out),
+        -webkit-backdrop-filter 180ms var(--ease-out),
+        overlay 180ms allow-discrete,
+        display 180ms allow-discrete;
+    }
+
+    &[open]::backdrop {
       background: rgba(12, 11, 9, 0.68);
       backdrop-filter: blur(18px) saturate(1.4);
       -webkit-backdrop-filter: blur(18px) saturate(1.4);
+
+      @starting-style {
+        background: rgba(12, 11, 9, 0);
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog.lightbox {
+      transform: none;
+      transition: opacity 150ms ease, overlay 150ms allow-discrete, display 150ms allow-discrete;
+
+      &[open] {
+        transform: none;
+
+        @starting-style {
+          opacity: 0;
+          transform: none;
+        }
+      }
     }
   }
 
@@ -3579,7 +3733,7 @@
   }
 
   .lightbox-info {
-    padding: 22px 24px 26px;
+    padding: 22px 24px calc(26px + env(safe-area-inset-bottom, 0px));
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 20px 28px;
@@ -4025,15 +4179,16 @@
 
     &::after {
       content: "";
-      width: 8px;
+      width: 22px;
       height: 8px;
       border-radius: 999px;
       background: var(--border-emphasized);
-      transition: width 0.18s ease, background-color 0.18s ease;
+      transform: scaleX(0.36);
+      transition: transform 180ms var(--ease-out), background-color 180ms ease;
     }
 
     &[aria-current="true"]::after {
-      width: 22px;
+      transform: scaleX(1);
       background: var(--accent-1);
     }
   }
@@ -4074,11 +4229,17 @@
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform var(--dur-press) var(--ease-out);
 
-    &:hover {
-      color: var(--label);
-      background: var(--glass-track);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--label);
+        background: var(--glass-track);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
     }
 
     &.is-active {
@@ -4121,11 +4282,17 @@
     font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform var(--dur-press) var(--ease-out);
 
-    &:hover {
-      border-color: var(--border-emphasized);
-      background: var(--surface-alt);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: var(--border-emphasized);
+        background: var(--surface-alt);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
     }
 
     .copy-icon-done {
@@ -4161,7 +4328,7 @@
     pointer-events: none;
     opacity: 0;
     transform: translateY(3px);
-    transition: opacity 0.16s ease, transform 0.16s ease;
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
     z-index: 5;
   }
 
@@ -4478,12 +4645,12 @@
   --lg-tint: rgb(19 18 16 / 0.46);
   --lg-tint-strong: light-dark(rgb(255 253 249 / 0.78), rgb(28 26 23 / 0.78));
   --lg-focus: var(--accent-1);
-  --lg-toast-top: 66px;
+  --lg-toast-top: calc(66px + env(safe-area-inset-top, 0px));
   --lg-shadow-1: 0 1px 4px rgba(0, 0, 0, 0.14);
   --lg-shadow-2: 0 6px 18px rgba(0, 0, 0, 0.24);
 }
 
-@media (prefers-reduced-transparency: reduce) {
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root {
     --glass-bg: var(--surface);
     --glass-bg-hover: var(--surface-alt);
@@ -4496,6 +4663,10 @@
     background: var(--bar-bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+  dialog.lightbox,
+  .lightbox-toolbar {
+    background: #181613;
   }
   dialog.lightbox,
   .lightbox-toolbar,
