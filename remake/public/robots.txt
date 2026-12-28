@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alberttalkstech.com/sitemap-index.xml

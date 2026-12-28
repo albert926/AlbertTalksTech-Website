@@ -1,0 +1,192 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { localeStaticPaths, localePath, type Locale } from "../../i18n/locales";
+import { pickDict } from "../../i18n/t";
+import commonDict from "../../i18n/dict/common";
+import guidesDict from "../../i18n/dict/guides";
+import { PHOTOS, COMPARE_PHOTOS } from "../../data/photos";
+import "../../styles/photos.css";
+import "../../styles/subpages.css";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pickDict(guidesDict, locale);
+const c = pickDict(commonDict, locale);
+
+const demoAfter = await getImage({ src: COMPARE_PHOTOS[0].image, width: 1200, format: "webp", quality: 80 });
+const demoBefore = await getImage({ src: COMPARE_PHOTOS[0].rawImage!, width: 1200, format: "webp", quality: 78 });
+const archThumbs = await Promise.all(
+  PHOTOS.slice(0, 5).map((p) => getImage({ src: p.image, width: 800, format: "webp", quality: 78 }))
+);
+
+const compareCode = `<div class="compare-stage" style="--pos: 50%;">
+  <img src="./edited.jpg" alt="Edited photo">
+  <div class="compare-before" aria-hidden="true">
+    <img src="./raw.jpg" alt="">
+  </div>
+  <input type="range" min="5" max="95" value="50"
+    oninput="this.parentElement.style.setProperty('--pos', this.value + '%')">
+</div>`;
+
+const archCode = `function circularDiff(idx, current, total) {
+  let diff = idx - current;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  return diff;
+}
+
+cards.forEach((card, idx) => {
+  const diff = circularDiff(idx, active, cards.length);
+  card.style.setProperty("--offset", Math.max(-2, Math.min(2, diff)));
+  card.style.setProperty("--abs", Math.min(2, Math.abs(diff)));
+});`;
+
+const copyCode = `async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  return false;
+}`;
+
+const snapCode = `.snap-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.snap-track figure {
+  flex: 0 0 min(82%, 440px);
+  scroll-snap-align: start;
+}`;
+
+const sampleCmd = "npx astro build && node server.mjs";
+---
+
+<Base title={t.metaTitle} description={t.metaDescription} locale={locale} route="guides">
+  <header class="page-header container">
+    <nav class="page-crumbs" aria-label="Breadcrumb">
+      <a href={localePath(locale, "")}>{c.navHome}</a>
+      <span aria-hidden="true">/</span>
+      <span>{c.navGuides}</span>
+    </nav>
+    <h1 class="page-title">{t.pageTitle}</h1>
+    <p class="page-lead">{t.pageLead}</p>
+  </header>
+
+  <section class="section container">
+    <div class="guides-layout">
+      <nav class="guides-toc" aria-label={t.tocLabel}>
+        <span class="guides-toc-title">{t.tocLabel}</span>
+        <a href="#guide-compare">{t.compareTitle}</a>
+        <a href="#guide-arch">{t.archTitle}</a>
+        <a href="#guide-copy">{t.copyTitle}</a>
+        <a href="#guide-snap">{t.snapTitle}</a>
+      </nav>
+
+      <div>
+        <!-- Compare Slider Guide -->
+        <article id="guide-compare" class="guide-article">
+          <h2 class="section-title">{t.compareTitle}</h2>
+          <p class="section-lead">{t.compareDesc}</p>
+          <div class="guide-demo-box">
+            <div id="g-compare-stage" class="compare-stage" style="--pos: 50%;">
+              <img src={demoAfter.src} alt={COMPARE_PHOTOS[0].alt} width="1200" height="675" loading="lazy" />
+              <div class="compare-before" aria-hidden="true">
+                <img src={demoBefore.src} alt="" width="1200" height="675" loading="lazy" />
+              </div>
+              <span class="compare-tag compare-tag-left glass-surface mono" aria-hidden="true">{t.demoRaw}</span>
+              <span class="compare-tag compare-tag-right glass-surface mono" aria-hidden="true">{t.demoEdited}</span>
+              <div class="compare-divider" aria-hidden="true">
+                <span class="compare-knob">&harr;</span>
+              </div>
+              <input type="range" id="g-compare-range" class="compare-range" min="5" max="95" value="50" aria-label={t.compareTitle} />
+            </div>
+          </div>
+          <CodeBlock code={compareCode} lang="html" filename="compare-slider.html" locale={locale} id="gcode-compare" />
+        </article>
+
+        <!-- Arch Carousel Guide -->
+        <article id="guide-arch" class="guide-article">
+          <h2 class="section-title">{t.archTitle}</h2>
+          <p class="section-lead">{t.archDesc}</p>
+          <div class="guide-demo-box">
+            <div id="g-arch-stage" class="mini-arch-stage">
+              {archThumbs.map((img, i) => (
+                <button type="button" class="mini-arch-card" data-g-arch-card={i} aria-label={PHOTOS[i].title}>
+                  <img src={img.src} alt={PHOTOS[i].alt} width="800" height="450" loading="lazy" />
+                </button>
+              ))}
+            </div>
+            <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:0.75rem;">
+              <button type="button" id="g-arch-prev" class="btn btn-ghost btn-sm">{t.demoPrev}</button>
+              <button type="button" id="g-arch-next" class="btn btn-ghost btn-sm">{t.demoNext}</button>
+            </div>
+          </div>
+          <CodeBlock code={archCode} lang="js" filename="arch-carousel.js" locale={locale} id="gcode-arch" />
+        </article>
+
+        <!-- Copy Button Guide -->
+        <article id="guide-copy" class="guide-article">
+          <h2 class="section-title">{t.copyTitle}</h2>
+          <p class="section-lead">{t.copyDesc}</p>
+          <div class="guide-demo-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <code class="mono" style="font-size:0.9rem;">{sampleCmd}</code>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-btn data-copy-text={sampleCmd} data-copied-label={c.copied}>
+              <span data-copy-label>{t.demoCopySample}</span>
+            </button>
+          </div>
+          <CodeBlock code={copyCode} lang="js" filename="copy.js" locale={locale} id="gcode-copy" />
+        </article>
+
+        <!-- Scroll Snap Guide -->
+        <article id="guide-snap" class="guide-article">
+          <h2 class="section-title">{t.snapTitle}</h2>
+          <p class="section-lead">{t.snapDesc}</p>
+          <div class="guide-demo-box">
+            <div class="snap-track" tabindex="0" role="group" aria-label={t.snapTitle}>
+              {archThumbs.map((img, i) => (
+                <figure>
+                  <img src={img.src} alt={PHOTOS[i].alt} width="800" height="450" loading="lazy" />
+                </figure>
+              ))}
+            </div>
+          </div>
+          <CodeBlock code={snapCode} lang="css" filename="scroll-snap.css" locale={locale} id="gcode-snap" />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const stage = document.getElementById("g-compare-stage");
+    const range = document.getElementById("g-compare-range") as HTMLInputElement | null;
+    if (stage && range) {
+      range.addEventListener("input", () => stage.style.setProperty("--pos", `${range.value}%`));
+    }
+
+    const cards = [...document.querySelectorAll<HTMLButtonElement>("[data-g-arch-card]")];
+    let active = 0;
+    function renderMiniArch() {
+      const n = cards.length;
+      if (!n) return;
+      cards.forEach((card, idx) => {
+        let diff = idx - active;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+        card.style.setProperty("--offset", String(Math.max(-2, Math.min(2, diff))));
+        card.style.setProperty("--abs", String(Math.min(2, Math.abs(diff))));
+      });
+    }
+    cards.forEach((card, idx) => card.addEventListener("click", () => { active = idx; renderMiniArch(); }));
+    document.getElementById("g-arch-prev")?.addEventListener("click", () => { active = (active - 1 + cards.length) % cards.length; renderMiniArch(); });
+    document.getElementById("g-arch-next")?.addEventListener("click", () => { active = (active + 1) % cards.length; renderMiniArch(); });
+    renderMiniArch();
+  </script>
+</Base>

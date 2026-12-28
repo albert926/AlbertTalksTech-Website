@@ -2,6 +2,8 @@
 
 Multi-page personal showcase in **Sky & Beacon — Editorial Lab**, built with **Bootstrap 6 (`oklch()` color system)** and **Parcel**. Outputs a plain static `dist/` folder for your homelab (Caddy, Nginx, or Docker) or GitHub Pages.
 
+> **Astro remake preview:** The redesigned Astro version with 3 switchable designs lives in [`remake/`](./remake/HOW-TO-EDIT.md).
+
 ## 1. Run Locally & Build
 - Live dev server (all 6 pages):
   ```bash

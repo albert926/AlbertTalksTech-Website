@@ -1,0 +1,23 @@
+---
+// TEMP: remove after the user picks a design
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = pickDict(commonDict, locale);
+---
+
+<fieldset class="design-switcher" aria-label={t.designLabel}>
+  <legend class="visually-hidden">{t.designLabel}</legend>
+  <input type="radio" id="ds-fd" name="att-design-pick" value="flightdeck" checked />
+  <label for="ds-fd">{t.designFlightDeck}</label>
+  <input type="radio" id="ds-ed" name="att-design-pick" value="editorial" />
+  <label for="ds-ed">{t.designEditorial}</label>
+  <input type="radio" id="ds-neo" name="att-design-pick" value="neo" />
+  <label for="ds-neo">{t.designNeo}</label>
+</fieldset>

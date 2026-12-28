@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+
+const locale = "en";
+const t = pickDict(commonDict, locale);
+---
+
+<Base title={`${t.notFoundTitle} | AlbertTalksTech`} description={t.notFoundLead} locale={locale} route="404">
+  <section class="section container" style="min-height: 55vh; display: grid; align-content: center; gap: 1.25rem; max-width: 60ch;">
+    <span class="mono" style="color: var(--accent); font-size: 0.9rem;">404</span>
+    <h1 class="page-title">{t.notFoundTitle}</h1>
+    <p class="page-lead">{t.notFoundLead}</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
+      <a class="btn btn-primary" href="/">{t.notFoundHome}</a>
+      <a class="btn btn-ghost" href="/photos/">{t.notFoundPhotos}</a>
+    </div>
+  </section>
+</Base>

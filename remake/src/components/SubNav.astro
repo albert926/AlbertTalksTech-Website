@@ -1,0 +1,21 @@
+---
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  items: readonly NavLink[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<nav class="subnav" aria-label={label}>
+  <div class="container subnav-inner">
+    {items.map((item) => (
+      <a href={item.href}>{item.label}</a>
+    ))}
+  </div>
+</nav>

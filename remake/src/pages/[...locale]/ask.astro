@@ -1,0 +1,140 @@
+---
+import Base from "../../layouts/Base.astro";
+import { localeStaticPaths, localePath, type Locale } from "../../i18n/locales";
+import { pickDict } from "../../i18n/t";
+import commonDict from "../../i18n/dict/common";
+import askDict from "../../i18n/dict/ask";
+import { QA_I18N } from "../../i18n/content/qa";
+import { QA_ITEMS } from "../../data/qa";
+import "../../styles/subpages.css";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pickDict(askDict, locale);
+const c = pickDict(commonDict, locale);
+const patch = QA_I18N[locale];
+
+const qa = QA_ITEMS.map((item) => ({
+  ...item,
+  question: patch?.[item.id]?.question ?? item.question,
+  answer: patch?.[item.id]?.answer ?? item.answer
+}));
+---
+
+<Base title={t.metaTitle} description={t.metaDescription} locale={locale} route="ask">
+  <header class="page-header container">
+    <nav class="page-crumbs" aria-label="Breadcrumb">
+      <a href={localePath(locale, "")}>{c.navHome}</a>
+      <span aria-hidden="true">/</span>
+      <span>{c.navAsk}</span>
+    </nav>
+    <h1 class="page-title">{t.pageTitle}</h1>
+    <p class="page-lead">{t.pageLead}</p>
+  </header>
+
+  <section class="section container">
+    <div class="ask-layout">
+      <div>
+        <span class="section-chapter">{t.qaChapter}</span>
+        <h2 class="section-title">{t.qaTitle}</h2>
+
+        <label class="visually-hidden" for="qa-search">{t.searchLabel}</label>
+        <input id="qa-search" class="search-input" type="search" placeholder={t.searchPlaceholder} />
+
+        <div class="chip-row" style="margin-bottom:1.15rem;" role="group" aria-label="Filter FAQ">
+          <button type="button" class="chip" data-qa-filter="all" aria-pressed="true">{c.catAll}</button>
+          <button type="button" class="chip" data-qa-filter="aviation" aria-pressed="false">{c.catAviation}</button>
+          <button type="button" class="chip" data-qa-filter="homelab" aria-pressed="false">{c.catHomelab}</button>
+          <button type="button" class="chip" data-qa-filter="hardware" aria-pressed="false">{c.catHardware}</button>
+          <button type="button" class="chip" data-qa-filter="general" aria-pressed="false">{c.catGeneral}</button>
+        </div>
+
+        <div class="qa-accordion">
+          {qa.map((item) => (
+            <details name="qa" data-qa-item data-qa-category={item.category}>
+              <summary>{item.question}</summary>
+              <p class="qa-answer">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+        <p id="qa-empty" style="margin-top:1rem;color:var(--fg-3);" hidden>{t.noResults}</p>
+      </div>
+
+      <div class="form-panel">
+        <span class="section-chapter">{t.formChapter}</span>
+        <h2 class="section-title" style="font-size:1.75rem;">{t.formTitle}</h2>
+        <p style="margin-top:0.4rem;color:var(--fg-2);font-size:0.92rem;">{t.formSub}</p>
+
+        <form
+          id="ask-form"
+          class="ask-form"
+          novalidate
+          data-send-label={t.btnSend}
+          data-sending-label={t.btnSending}
+          data-retry-label={t.btnRetry}
+          data-confirm-title={t.confirmTitle}
+          data-confirm-email-tpl={t.confirmEmail("{c}")}
+          data-confirm-handle-tpl={t.confirmHandle("{c}")}
+          data-err-send={t.errSend}
+          data-cooldown-tpl={t.cooldownMsg(0).replace("0", "{s}")}
+        >
+          <div id="ask-fields" style="display:flex;flex-direction:column;gap:1.05rem;">
+            <div hidden aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="asker-name">{t.labelName}</label>
+              <input id="asker-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder={t.placeholderName} />
+            </div>
+
+            <div class="field">
+              <label for="asker-contact">{t.labelContact} <span aria-hidden="true">*</span></label>
+              <span class="field-hint">{t.hintContact}</span>
+              <input id="asker-contact" name="contact" type="text" required minlength="3" maxlength="120" autocomplete="email" placeholder={t.placeholderContact} />
+              <span id="err-contact" class="field-err" hidden>{t.errContact}</span>
+            </div>
+
+            <fieldset class="field" style="border:0;padding:0;margin:0;">
+              <legend>{t.labelTopic}</legend>
+              <div class="topic-grid">
+                <label class="topic-tile"><input type="radio" name="topic" value="Aviation" checked /><span>{c.catAviation}</span></label>
+                <label class="topic-tile"><input type="radio" name="topic" value="Homelab" /><span>{c.catHomelab}</span></label>
+                <label class="topic-tile"><input type="radio" name="topic" value="3D & Hardware" /><span>{c.catHardware}</span></label>
+                <label class="topic-tile"><input type="radio" name="topic" value="General" /><span>{c.catGeneral}</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;">
+                <label for="asker-question">{t.labelQuestion} <span aria-hidden="true">*</span></label>
+                <span id="question-counter" class="mono" style="font-size:0.75rem;color:var(--fg-3);">0 / 500</span>
+              </div>
+              <span class="field-hint">{t.hintQuestion}</span>
+              <textarea id="asker-question" name="question" required minlength="8" maxlength="500" placeholder={t.placeholderQuestion}></textarea>
+              <span id="err-question" class="field-err" hidden>{t.errQuestion}</span>
+            </div>
+
+            <div id="ask-error" class="ask-error-banner" role="alert" hidden></div>
+            <button id="ask-submit" type="submit" class="btn btn-primary">{t.btnSend}</button>
+          </div>
+
+          <div id="ask-confirm" class="ask-confirm" role="status" aria-live="polite" hidden>
+            <h3 style="font-family:var(--font-display);font-size:1.35rem;">{t.confirmTitle}</h3>
+            <p id="ask-confirm-detail" style="color:var(--fg-1);"></p>
+            <button id="ask-another" type="button" class="btn btn-ghost btn-sm" style="width:fit-content;">{t.btnAnother}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initAskPage } from "../../scripts/ask-form";
+    initAskPage();
+  </script>
+</Base>

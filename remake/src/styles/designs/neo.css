@@ -1,0 +1,264 @@
+/* ==========================================================================
+   DESIGN 3: NEO (Brand-new Identity)
+   Light-first bold bento aesthetic. Electric blue + acid lime, 2px ink borders,
+   Bricolage Grotesque display, 24px+ radii, sticker tags, springy press.
+   ========================================================================== */
+
+:root[data-design="neo"] {
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --radius-s: 14px;
+  --radius-m: 22px;
+  --radius-l: 28px;
+  --card-border-w: 2px;
+  --measure: 1400px;
+
+  /* Light-first bold palette */
+  --bg: oklch(98% 0.01 100);
+  --surface-1: #ffffff;
+  --surface-2: oklch(94% 0.015 100);
+  --surface-3: oklch(90% 0.2 125); /* Lime accent surface */
+  --fg-1: oklch(18% 0.02 270);
+  --fg-2: oklch(28% 0.02 270);
+  --fg-3: oklch(42% 0.02 270);
+  --fg-4: oklch(54% 0.02 270);
+  --accent: oklch(50% 0.24 264); /* Electric blue, AA with white */
+  --accent-2: oklch(90% 0.2 125); /* Lime sticker */
+  --accent-soft: color-mix(in oklch, var(--accent) 12%, transparent);
+  --accent-2-soft: oklch(90% 0.2 125);
+  --on-accent: #ffffff;
+  --border: oklch(18% 0.02 270);
+  --border-strong: oklch(18% 0.02 270);
+  --border-subtle: color-mix(in oklch, oklch(18% 0.02 270) 18%, transparent);
+  --glass-bg: rgba(252, 252, 248, 0.88);
+  --glass-border: oklch(18% 0.02 270);
+  --glass-fg: oklch(18% 0.02 270);
+  --shadow: 5px 5px 0 oklch(18% 0.02 270);
+  --shadow-sm: 3px 3px 0 oklch(18% 0.02 270);
+  --danger: oklch(52% 0.22 25);
+  --success: oklch(44% 0.16 150);
+}
+
+:root[data-design="neo"][data-theme="dark"] {
+  --bg: oklch(15% 0.02 270);
+  --surface-1: oklch(20% 0.022 270);
+  --surface-2: oklch(25% 0.025 270);
+  --surface-3: oklch(86% 0.2 125);
+  --fg-1: oklch(97% 0.008 100);
+  --fg-2: oklch(85% 0.014 100);
+  --fg-3: oklch(72% 0.016 100);
+  --fg-4: oklch(58% 0.016 100);
+  --accent: oklch(70% 0.2 264);
+  --accent-2: oklch(88% 0.2 125);
+  --accent-soft: color-mix(in oklch, var(--accent) 20%, transparent);
+  --accent-2-soft: oklch(88% 0.2 125);
+  --on-accent: oklch(14% 0.02 270);
+  --border: oklch(90% 0.015 100 / 0.85);
+  --border-strong: oklch(97% 0.008 100);
+  --border-subtle: oklch(97% 0.008 100 / 0.2);
+  --glass-bg: color-mix(in oklch, oklch(18% 0.02 270) 88%, transparent);
+  --glass-border: oklch(90% 0.015 100 / 0.85);
+  --glass-fg: oklch(97% 0.008 100);
+  --shadow: 5px 5px 0 oklch(88% 0.2 125);
+  --shadow-sm: 3px 3px 0 oklch(88% 0.2 125);
+  --danger: oklch(74% 0.19 25);
+  --success: oklch(78% 0.18 150);
+}
+
+/* Neo hero: energetic Bento grid */
+[data-design="neo"] .home-hero {
+  width: min(var(--measure), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+[data-design="neo"] .home-hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--surface-1);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow);
+}
+
+[data-design="neo"] .home-hero-title {
+  font-size: clamp(2.15rem, 5.8vw, 4.9rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+[data-design="neo"] .home-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.35rem 0.8rem;
+  background: var(--accent-2);
+  color: oklch(16% 0.02 270);
+  border: 2px solid oklch(16% 0.02 270);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transform: rotate(-1.5deg);
+}
+
+[data-design="neo"] .home-hero-media {
+  position: relative;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  min-height: 360px;
+  box-shadow: var(--shadow);
+}
+
+[data-design="neo"] .home-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-design="neo"] .hero-exif {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--accent-2);
+  color: oklch(16% 0.02 270);
+  border: 2px solid oklch(16% 0.02 270);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  width: fit-content;
+}
+
+[data-design="neo"] .hero-fact-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+[data-design="neo"] .fact-tile {
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-m);
+  border: 2px solid var(--border);
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  min-width: 0;
+}
+
+[data-design="neo"] .fact-tile:nth-child(1) {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-design="neo"] .fact-tile:nth-child(2) {
+  background: var(--accent-2);
+  color: oklch(16% 0.02 270);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-design="neo"] .fact-tile:nth-child(3) {
+  background: var(--surface-1);
+  color: var(--fg-1);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-design="neo"] .site-header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid var(--border);
+}
+
+[data-design="neo"] .section-chapter {
+  display: inline-flex;
+  padding: 0.25rem 0.7rem;
+  background: var(--accent-2);
+  color: oklch(16% 0.02 270);
+  border: 2px solid oklch(16% 0.02 270);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  margin-bottom: 0.7rem;
+}
+
+[data-design="neo"] .btn {
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+[data-design="neo"] .btn:active {
+  transform: translate(2px, 2px) scale(0.98);
+  box-shadow: 1px 1px 0 var(--border);
+}
+
+[data-design="neo"] .selected-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+[data-design="neo"] .selected-card,
+[data-design="neo"] .world-card {
+  background: var(--surface-1);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+  transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-design="neo"] .selected-card:hover,
+  [data-design="neo"] .world-card:hover {
+    transform: translate(-2px, -3px);
+  }
+}
+
+[data-design="neo"] .selected-card-media {
+  border-radius: calc(var(--radius-l) - 8px);
+}
+
+[data-design="neo"] .ask-strip {
+  background: var(--accent-2);
+  color: oklch(16% 0.02 270);
+  border: 2px solid oklch(16% 0.02 270);
+  box-shadow: var(--shadow);
+}
+
+[data-design="neo"] .ask-strip p {
+  color: oklch(26% 0.02 270);
+}
+
+@media (max-width: 900px) {
+  [data-design="neo"] .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  [data-design="neo"] .hero-fact-strip {
+    grid-template-columns: 1fr;
+  }
+
+  [data-design="neo"] .selected-grid {
+    grid-template-columns: 1fr;
+  }
+}

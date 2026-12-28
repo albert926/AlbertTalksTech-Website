@@ -1,0 +1,73 @@
+---
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = pickDict(commonDict, locale);
+---
+
+<dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+  <div class="lightbox-toolbar">
+    <div class="lightbox-meta-top">
+      <span id="lightbox-category" class="lightbox-cat"></span>
+      <span id="lightbox-counter" class="mono lightbox-count"></span>
+    </div>
+    <div class="lightbox-actions">
+      <button type="button" id="lightbox-prev" class="icon-btn" aria-label={t.prevPhoto}>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button type="button" id="lightbox-next" class="icon-btn" aria-label={t.nextPhoto}>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+      <form method="dialog">
+        <button type="submit" id="lightbox-close" class="icon-btn" aria-label={t.closeViewer} autofocus>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="lightbox-stage">
+    <img id="lightbox-img" alt="" width="1920" height="1080" />
+  </div>
+
+  <div class="lightbox-info">
+    <div>
+      <h2 id="lightbox-title" class="lightbox-title"></h2>
+      <p id="lightbox-story" class="lightbox-story"></p>
+      <div class="lightbox-links">
+        <a id="lightbox-original" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+          {t.viewOriginal}
+        </a>
+        <button
+          type="button"
+          id="lightbox-copy-link"
+          class="btn btn-ghost btn-sm"
+          data-copied-label={t.linkCopied}
+        >
+          {t.copyLink}
+        </button>
+      </div>
+    </div>
+    <dl id="lightbox-exif" class="exif-grid"
+      data-l-camera={t.exifCamera}
+      data-l-focal={t.exifFocal}
+      data-l-aperture={t.exifAperture}
+      data-l-shutter={t.exifShutter}
+      data-l-iso={t.exifIso}
+      data-l-location={t.exifLocation}
+      data-l-gear={t.exifGear}
+    ></dl>
+  </div>
+</dialog>

@@ -1,0 +1,360 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import SubNav from "../../components/SubNav.astro";
+import Lightbox from "../../components/Lightbox.astro";
+import { localeStaticPaths, localePath, type Locale } from "../../i18n/locales";
+import { pickDict } from "../../i18n/t";
+import commonDict from "../../i18n/dict/common";
+import photosDict from "../../i18n/dict/photos";
+import { PHOTO_I18N } from "../../i18n/content/photos";
+import { PHOTOS, COMPARE_PHOTOS } from "../../data/photos";
+import "../../styles/photos.css";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pickDict(photosDict, locale);
+const c = pickDict(commonDict, locale);
+const patch = PHOTO_I18N[locale];
+
+const catLabel = (cat: string) =>
+  cat === "planes" ? c.catPlanes : cat === "birds" ? c.catBirds : c.catFireworks;
+
+  const lightboxData = await Promise.all(
+    PHOTOS.map(async (p) => {
+      const opt = await getImage({ src: p.image, width: 1920, format: "webp", quality: 82 });
+      const mid = await getImage({ src: p.image, width: 1000, format: "webp", quality: 78 });
+      return {
+        id: p.id,
+        src: opt.src,
+        midSrc: mid.src,
+        originalUrl: p.originalUrl,
+        alt: p.alt,
+        title: patch?.[p.id]?.title ?? p.title,
+        category: p.category,
+        categoryLabel: catLabel(p.category),
+        city: p.city,
+        location: patch?.[p.id]?.location ?? p.location,
+        story: patch?.[p.id]?.story ?? p.story,
+        exif: p.exif
+      };
+    })
+  );
+
+const compareData = await Promise.all(
+  COMPARE_PHOTOS.map(async (p) => {
+    const afterOpt = await getImage({ src: p.image, width: 1600, format: "webp", quality: 84 });
+    const beforeOpt = await getImage({ src: p.rawImage!, width: 1600, format: "webp", quality: 82 });
+    return {
+      id: p.id,
+      title: patch?.[p.id]?.title ?? p.title,
+      afterSrc: afterOpt.src,
+      beforeSrc: beforeOpt.src,
+      alt: p.alt
+    };
+  })
+);
+
+const subnavItems = [
+  { href: "#gallery", label: t.subGallery },
+  { href: "#edits", label: t.subEdits },
+  { href: "#lens", label: t.subLens },
+  { href: "#map", label: t.subMap },
+  { href: "#play", label: t.subPlay }
+];
+
+const spanClass = (idx: number) =>
+  idx === 0 || idx === 7 ? "span-hero" : idx === 3 || idx === 4 || idx === 10 || idx === 11 ? "span-wide" : "";
+---
+
+<Base title={t.metaTitle} description={t.metaDescription} locale={locale} route="photos">
+  <header class="page-header container">
+    <nav class="page-crumbs" aria-label="Breadcrumb">
+      <a href={localePath(locale, "")}>{c.navHome}</a>
+      <span aria-hidden="true">/</span>
+      <span>{c.navPhotos}</span>
+    </nav>
+    <h1 class="page-title">{t.pageTitle}</h1>
+    <p class="page-lead">{t.pageLead}</p>
+  </header>
+
+  <SubNav items={subnavItems} label={t.subnavLabel} />
+
+  <!-- 1. GALLERY -->
+  <section id="gallery" class="section container" aria-labelledby="gallery-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.galleryChapter}</span>
+        <h2 id="gallery-title" class="section-title">{t.galleryTitle}</h2>
+        <p class="section-lead">{t.galleryLead}</p>
+      </div>
+    </div>
+
+    <div class="gallery-toolbar">
+      <div class="chip-row" role="group" aria-label="Category filter">
+        <button type="button" class="chip" data-cat-filter="all" aria-pressed="true">{c.catAll}</button>
+        <button type="button" class="chip" data-cat-filter="planes" aria-pressed="false">{c.catPlanes}</button>
+        <button type="button" class="chip" data-cat-filter="birds" aria-pressed="false">{c.catBirds}</button>
+        <button type="button" class="chip" data-cat-filter="fireworks" aria-pressed="false">{c.catFireworks}</button>
+        <button
+          type="button"
+          id="gallery-city-active"
+          class="chip"
+          aria-pressed="true"
+          data-hk-label={`${t.cityHongKong} ×`}
+          data-xm-label={`${t.cityXiamen} ×`}
+          hidden
+        >
+          <span></span>
+        </button>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Gallery view">
+        <button type="button" class="chip" data-gallery-view="grid" aria-pressed="true">{t.viewGrid}</button>
+        <button type="button" class="chip" data-gallery-view="arch" aria-pressed="false">{t.viewArch}</button>
+      </div>
+    </div>
+
+    <div id="gallery-grid" class="gallery-grid">
+      {PHOTOS.map((p, idx) => (
+        <button
+          type="button"
+          class={`gallery-tile ${spanClass(idx)}`}
+          data-photo-id={p.id}
+          data-open-photo={p.id}
+        >
+          <div class="gallery-tile-media">
+            <Photo
+              src={p.image}
+              alt={p.alt}
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 45vw"
+              loading={idx < 2 ? "eager" : "lazy"}
+              fetchpriority={idx === 0 ? "high" : "auto"}
+            />
+          </div>
+          <div class="gallery-tile-info">
+            <span class="gallery-tile-title">{patch?.[p.id]?.title ?? p.title}</span>
+            <span class="gallery-tile-exif mono">{p.exif.focal}, {p.exif.aperture}</span>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    <div id="gallery-arch" class="arch-gallery" tabindex="-1" hidden>
+      <div id="arch-stage" class="arch-stage" aria-label="Fanned photo arch"></div>
+      <div class="arch-footer">
+        <div>
+          <h3 id="arch-title" class="arch-title"></h3>
+          <span id="arch-exif" class="mono" style="font-size:0.82rem;color:var(--fg-3);"></span>
+        </div>
+        <div class="arch-actions">
+          <button type="button" id="arch-inspect" class="btn btn-ghost btn-sm" data-open-photo="">{t.inspectExif}</button>
+          <button type="button" id="arch-prev" class="icon-btn" aria-label={t.archPrev}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <button type="button" id="arch-next" class="icon-btn" aria-label={t.archNext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EDITS (RAW vs Edited Compare) -->
+  <section id="edits" class="section container" aria-labelledby="edits-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.editsChapter}</span>
+        <h2 id="edits-title" class="section-title">{t.editsTitle}</h2>
+        <p class="section-lead">{t.editsLead}</p>
+      </div>
+      <div class="chip-row" role="group" aria-label="Choose RAW comparison">
+        {compareData.map((p, idx) => (
+          <button type="button" class="chip" data-compare-id={p.id} aria-pressed={idx === 0 ? "true" : "false"}>
+            {p.title}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div id="compare-stage" class="compare-stage" style="--pos: 52%;">
+      <img id="compare-after-img" src={compareData[0].afterSrc} alt={compareData[0].alt} width="1600" height="900" loading="lazy" />
+      <div class="compare-before" aria-hidden="true">
+        <img id="compare-before-img" src={compareData[0].beforeSrc} alt="" width="1600" height="900" loading="lazy" />
+      </div>
+      <span class="compare-tag compare-tag-left glass-surface mono" aria-hidden="true">{t.rawLabel}</span>
+      <span class="compare-tag compare-tag-right glass-surface mono" aria-hidden="true">{t.editedLabel}</span>
+      <div class="compare-divider" aria-hidden="true">
+        <span class="compare-knob">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"></path></svg>
+        </span>
+      </div>
+      <input type="range" id="compare-range" class="compare-range" min="5" max="95" value="52" aria-label={t.editsLead} />
+    </div>
+  </section>
+
+  <!-- 3. LENS (24mm-500mm optical barrel showcase) -->
+  <section id="lens" class="section" aria-labelledby="lens-title">
+    <div class="container section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.lensChapter}</span>
+        <h2 id="lens-title" class="section-title">{t.lensTitle}</h2>
+        <p class="section-lead">{t.lensLead}</p>
+      </div>
+    </div>
+
+    <div id="zoom-showcase" class="zoom-showcase" data-lens="ef">
+      <div class="zoom-stage">
+        <div class="zoom-world" aria-hidden="true"></div>
+        <div class="zoom-hud-top">
+          <span id="zoom-lens-name" class="vf-pill mono">EF 24-105mm f/4L</span>
+          <span id="zoom-counter" class="vf-pill mono">1 / {PHOTOS.length}</span>
+        </div>
+        <div id="zoom-swap-banner" class="zoom-swap-banner mono" data-to-rf={t.lensSwapToRf} data-to-ef={t.lensSwapToEf} hidden></div>
+        <div class="zoom-hud-bottom">
+          <div class="zoom-readout-row">
+            <div>
+              <div class="zoom-mm mono"><span id="zoom-mm-val">24</span>mm</div>
+              <div id="zoom-title" style="font-weight:600;margin-top:0.2rem;"></div>
+              <div id="zoom-meta" class="mono" style="font-size:0.78rem;opacity:0.8;"></div>
+            </div>
+            <div style="display:flex;gap:0.45rem;align-items:center;">
+              <button type="button" id="zoom-prev" class="icon-btn" style="color:#fff;border-color:rgba(255,255,255,0.3);" aria-label={t.lensPrev}>&larr;</button>
+              <button type="button" id="zoom-next" class="icon-btn" style="color:#fff;border-color:rgba(255,255,255,0.3);" aria-label={t.lensNext}>&rarr;</button>
+              <button type="button" id="zoom-inspect" class="btn btn-primary btn-sm">{t.inspectExif}</button>
+            </div>
+          </div>
+          <div id="zoom-barrel-shell" class="zoom-barrel-shell" aria-label={t.lensHint}>
+            <div class="zoom-needle" aria-hidden="true"></div>
+            <div id="zoom-barrel" class="zoom-barrel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MAP (Spotting Globe with real city pins & airline routes) -->
+  <section id="map" class="section container" aria-labelledby="map-title">
+    <div class="map-layout">
+      <div>
+        <span class="section-chapter">{t.mapChapter}</span>
+        <h2 id="map-title" class="section-title">{t.mapTitle}</h2>
+        <p class="section-lead">{t.mapLead}</p>
+        <div class="chip-row" style="margin-top:1.25rem;">
+          <button type="button" class="chip" data-globe-city="hong-kong">{t.mapFilterHk}</button>
+          <button type="button" class="chip" data-globe-city="xiamen">{t.mapFilterXm}</button>
+          <button type="button" class="chip" data-globe-city="all">{t.mapClearCity}</button>
+        </div>
+      </div>
+      <div class="globe-stage">
+        <canvas id="flight-globe" width="440" height="440" aria-label="Interactive globe showing Hong Kong, Xiamen, and photographed airline routes"></canvas>
+        <div class="globe-controls mono">
+          <span>{t.mapHint}</span>
+          <span aria-hidden="true">·</span>
+          <button type="button" id="globe-pause" class="btn btn-ghost btn-sm" data-pause={t.mapPause} data-play={t.mapPlay}>
+            {t.mapPause}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PLAY (Camera Mini-Games) -->
+  <section id="play" class="section container" aria-labelledby="play-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.playChapter}</span>
+        <h2 id="play-title" class="section-title">{t.playTitle}</h2>
+        <p class="section-lead">{t.playLead}</p>
+      </div>
+    </div>
+
+    <div
+      id="camera-play"
+      data-scanning={t.birdScanning}
+      data-tracking={t.birdTracking}
+      data-locked={t.birdLocked}
+      data-hint-msg={t.birdHintMsg}
+    >
+      <div class="chip-row" style="margin-bottom:1rem;" role="group" aria-label="Game mode">
+        <button type="button" class="chip" data-play-mode="bird" aria-pressed="true">{t.playModeBird}</button>
+        <button type="button" class="chip" data-play-mode="pan" aria-pressed="false">{t.playModePan}</button>
+      </div>
+
+      <div id="play-pane-bird" class="vf-stage">
+        <canvas id="bird-canvas" width="960" height="540" tabindex="0" aria-label={t.birdPrompt}></canvas>
+        <div class="vf-hud-top mono">
+          <span id="bird-round" class="vf-pill"></span>
+          <span id="bird-af-state" class="vf-pill">{t.birdScanning}</span>
+        </div>
+        <div id="bird-reveal" class="vf-reveal">
+          <img id="bird-reveal-img" alt="" width="960" height="540" />
+          <div class="vf-reveal-bar">
+            <div>
+              <strong id="bird-reveal-title"></strong>
+              <div id="bird-reveal-meta" class="mono" style="font-size:0.78rem;opacity:0.8;"></div>
+            </div>
+            <button type="button" id="bird-next" class="btn btn-primary btn-sm">{t.birdNext} &rarr;</button>
+          </div>
+        </div>
+        <div class="vf-hud-bottom">
+          <p id="bird-prompt" class="vf-prompt">{t.birdPrompt}</p>
+          <div style="display:flex;gap:0.5rem;">
+            <button type="button" id="bird-hint" class="btn btn-ghost btn-sm">{t.birdHint}</button>
+            <button type="button" id="bird-snap" class="btn btn-primary btn-sm" disabled>{t.birdSnap}</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="play-pane-pan" class="vf-stage" hidden>
+        <canvas id="pan-canvas" width="960" height="540" tabindex="0" aria-label={t.panPrompt}></canvas>
+        <div class="vf-hud-top mono">
+          <span class="vf-pill">CANON EOS R · AI SERVO</span>
+          <span id="pan-sharpness" class="vf-pill">{t.panIdleLabel}</span>
+        </div>
+        <div id="pan-reveal" class="vf-reveal">
+          <img id="pan-reveal-img" alt="" width="960" height="540" />
+          <div class="vf-reveal-bar">
+            <div>
+              <strong id="pan-reveal-title"></strong>
+              <div id="pan-reveal-meta" class="mono" style="font-size:0.78rem;opacity:0.8;"></div>
+            </div>
+            <button type="button" id="pan-retry" class="btn btn-primary btn-sm">{t.panRetry} &rarr;</button>
+          </div>
+        </div>
+        <div class="vf-hud-bottom">
+          <p class="vf-prompt">{t.panPrompt}</p>
+          <button type="button" id="pan-start" class="btn btn-primary btn-sm">{t.panStart}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Lightbox locale={locale} />
+
+  <script id="photos-data" type="application/json" set:html={JSON.stringify({ lightboxData, compareData })} />
+  <script>
+    import { initLightbox } from "../../scripts/lightbox";
+    import { initGallery } from "../../scripts/gallery";
+    import { initCompare } from "../../scripts/compare";
+    import { initZoomShowcase } from "../../scripts/zoom";
+    import { initSpottingGlobe } from "../../scripts/globe";
+    import { initCameraPlay } from "../../scripts/camera-play";
+
+    const raw = document.getElementById("photos-data")?.textContent;
+    if (raw) {
+      const { lightboxData, compareData } = JSON.parse(raw);
+      const lb = initLightbox(lightboxData);
+      const gal = initGallery(lightboxData, lb.open);
+      initCompare(compareData);
+      initZoomShowcase(lightboxData, lb.open);
+      initSpottingGlobe((city) => gal.setCity(city));
+      initCameraPlay(lightboxData);
+    }
+  </script>
+</Base>

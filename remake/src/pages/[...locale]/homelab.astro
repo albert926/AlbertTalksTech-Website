@@ -1,0 +1,260 @@
+---
+import Base from "../../layouts/Base.astro";
+import SubNav from "../../components/SubNav.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { localeStaticPaths, localePath, type Locale } from "../../i18n/locales";
+import { pickDict } from "../../i18n/t";
+import commonDict from "../../i18n/dict/common";
+import homelabDict from "../../i18n/dict/homelab";
+import { HOMELAB_I18N } from "../../i18n/content/homelab";
+import { HOMELAB_NODES } from "../../data/homelab";
+import "../../styles/homelab.css";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pickDict(homelabDict, locale);
+const c = pickDict(commonDict, locale);
+const patch = HOMELAB_I18N[locale];
+
+const localizedNodes = HOMELAB_NODES.map((n) => {
+  const ov = patch?.[n.id];
+  return {
+    id: n.id,
+    node: n.node,
+    name: ov?.name ?? n.name,
+    role: ov?.role ?? n.role,
+    badge: ov?.badge ?? n.badge,
+    statusText: ov?.statusText ?? n.statusText,
+    summary: ov?.summary ?? n.summary,
+    why: ov?.why ?? n.why,
+    specs: ov?.specs ? [...ov.specs] : [...n.specs]
+  };
+});
+
+const subnavItems = [
+  { href: "#topology", label: t.subTopology },
+  { href: "#inspector", label: t.subInspector },
+  { href: "#radar", label: t.subRadar },
+  { href: "#configs", label: t.subConfigs }
+];
+
+const apacheSnippet = `<VirtualHost *:443>
+  ServerName alberttalkstech.com
+  ProxyPreserveHost On
+  ProxyPass / http://127.0.0.1:4100/
+  ProxyPassReverse / http://127.0.0.1:4100/
+
+  SSLEngine on
+  SSLCertificateFile /etc/letsencrypt/live/alberttalkstech.com/fullchain.pem
+  SSLCertificateKeyFile /etc/letsencrypt/live/alberttalkstech.com/privkey.pem
+</VirtualHost>`;
+
+const composeSnippet = `services:
+  alberttalkstech:
+    image: node:24-alpine
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    ports:
+      - "127.0.0.1:4100:4100"
+    volumes:
+      - ./dist:/app/dist:ro
+      - ./server.mjs:/app/server.mjs:ro
+    restart: unless-stopped`;
+
+const backupSnippet = `#!/usr/bin/env bash
+# Nightly Canon RAW sync from laptop card reader to acloud (Synology DS925+)
+rsync -avh --progress --ignore-existing \\
+  "$HOME/Photos/RAW/" \\
+  "albert@acloud.local:/volume1/photos/canon-eos-r/"`;
+---
+
+<Base title={t.metaTitle} description={t.metaDescription} locale={locale} route="homelab">
+  <header class="page-header container">
+    <nav class="page-crumbs" aria-label="Breadcrumb">
+      <a href={localePath(locale, "")}>{c.navHome}</a>
+      <span aria-hidden="true">/</span>
+      <span>{c.navHomelab}</span>
+    </nav>
+    <h1 class="page-title">{t.pageTitle}</h1>
+    <p class="page-lead">{t.pageLead}</p>
+  </header>
+
+  <SubNav items={subnavItems} label={t.subnavLabel} />
+
+  <!-- 1. TOPOLOGY SVG -->
+  <section id="topology" class="section container" aria-labelledby="topo-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.topoChapter}</span>
+        <h2 id="topo-title" class="section-title">{t.topoTitle}</h2>
+        <p class="section-lead">{t.topoLead}</p>
+      </div>
+    </div>
+
+    <div class="topo-card">
+      <ul class="topo-legend mono">
+        <li><span class="topo-dot" style="background:var(--accent);"></span>{t.topoLegendEdge}</li>
+        <li><span class="topo-dot" style="background:var(--accent-2);"></span>{t.topoLegendCompute}</li>
+        <li><span class="topo-dot" style="background:#f59e0b;"></span>{t.topoLegendStorage}</li>
+        <li><span class="topo-dot" style="background:#34d399;"></span>{t.topoLegendDns}</li>
+      </ul>
+
+      <svg class="topo-svg" viewBox="0 0 920 340" role="img" aria-label="Interactive network diagram of server0, techybechy, acloud, and serveit">
+        <!-- Mesh backdrop -->
+        <rect x="30" y="255" width="860" height="58" rx="12" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-dasharray="6 5" />
+        <text x="460" y="289" text-anchor="middle" fill="var(--fg-2)" font-family="var(--font-mono)" font-size="13" font-weight="600">
+          {t.topoMeshLabel}
+        </text>
+
+        <!-- Links -->
+        <path d="M 225 110 L 455 82" stroke="var(--border-strong)" stroke-width="2" fill="none" />
+        <path d="M 225 110 L 455 182" stroke="var(--border-strong)" stroke-width="2" fill="none" />
+        <path d="M 655 82 L 735 135" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="5 4" fill="none" />
+        <path d="M 655 182 L 735 135" stroke="var(--border-strong)" stroke-width="2" fill="none" />
+        <line x1="128" y1="168" x2="128" y2="255" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <line x1="555" y1="224" x2="555" y2="255" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <line x1="808" y1="192" x2="808" y2="255" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+        <!-- Animated packets -->
+        <circle class="topo-packet" r="4.5" style="offset-path: path('M 225 110 L 455 82');" />
+        <circle class="topo-packet topo-packet-alt topo-packet-2" r="4" style="offset-path: path('M 225 110 L 455 182');" />
+        <circle class="topo-packet topo-packet-3" r="3.8" style="offset-path: path('M 655 182 L 735 135');" />
+
+        <!-- Node: server0 -->
+        <g class="topo-svg-node is-active" role="button" tabindex="0" data-topo-target="server0" data-topo-group="server0" aria-label="server0 Raspberry Pi 5">
+          <rect x="30" y="54" width="195" height="114" rx="12" fill="var(--surface-1)" stroke="var(--accent)" stroke-width="2.5" />
+          <text x="50" y="88" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="18" font-weight="700">server0</text>
+          <text x="50" y="112" fill="var(--accent)" font-family="var(--font-mono)" font-size="12">RPi 5 · 8 GB</text>
+          <text x="50" y="138" fill="var(--fg-2)" font-family="var(--font-body)" font-size="12">Apache2, TLS, SDR</text>
+        </g>
+
+        <!-- Node: techybechy -->
+        <g class="topo-svg-node" role="button" tabindex="0" data-topo-target="games" data-topo-group="techybechy" aria-label="techybechy Ryzen 7 Mini PC">
+          <rect x="455" y="32" width="200" height="94" rx="12" fill="var(--surface-1)" stroke="var(--accent-2)" stroke-width="1.8" />
+          <text x="475" y="65" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="17" font-weight="700">techybechy</text>
+          <text x="475" y="87" fill="var(--accent-2)" font-family="var(--font-mono)" font-size="12">Ryzen 7 · 28 GB</text>
+          <text x="475" y="110" fill="var(--fg-2)" font-family="var(--font-body)" font-size="12">Games, Matrix, Git, Plex</text>
+        </g>
+
+        <!-- Node: acloud -->
+        <g class="topo-svg-node" role="button" tabindex="0" data-topo-target="acloud" data-topo-group="acloud" aria-label="acloud Synology DS925+">
+          <rect x="455" y="140" width="200" height="86" rx="12" fill="var(--surface-1)" stroke="#f59e0b" stroke-width="1.8" />
+          <text x="475" y="172" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="17" font-weight="700">acloud</text>
+          <text x="475" y="194" fill="#f59e0b" font-family="var(--font-mono)" font-size="12">Synology DS925+</text>
+          <text x="475" y="214" fill="var(--fg-2)" font-family="var(--font-body)" font-size="12">RAW Vault, Mailcow, CDN</text>
+        </g>
+
+        <!-- Node: serveit -->
+        <g class="topo-svg-node" role="button" tabindex="0" data-topo-target="serveit" data-topo-group="serveit" aria-label="serveit Raspberry Pi 4">
+          <rect x="735" y="78" width="155" height="114" rx="12" fill="var(--surface-1)" stroke="#34d399" stroke-width="1.8" />
+          <text x="753" y="112" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="17" font-weight="700">serveit</text>
+          <text x="753" y="135" fill="#34d399" font-family="var(--font-mono)" font-size="12">RPi 4 · 8 GB</text>
+          <text x="753" y="160" fill="var(--fg-2)" font-family="var(--font-body)" font-size="12">Pi-hole &amp; DoH</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. INSPECTOR -->
+  <section id="inspector" class="section container" aria-labelledby="inspector-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.inspectorChapter}</span>
+        <h2 id="inspector-title" class="section-title">{t.inspectorTitle}</h2>
+        <p class="section-lead">{t.inspectorLead}</p>
+      </div>
+    </div>
+
+    <div class="rack-inspector">
+      <div class="rack-tabs" role="tablist" aria-orientation="vertical" aria-label="Homelab services">
+        {localizedNodes.map((n, idx) => (
+          <button
+            type="button"
+            class="rack-tab"
+            role="tab"
+            id={`tab-${n.id}`}
+            aria-controls="rack-panel"
+            aria-selected={idx === 0 ? "true" : "false"}
+            tabindex={idx === 0 ? 0 : -1}
+            data-rack-tab={n.id}
+          >
+            <span class="rack-tab-row">
+              <span class="rack-tab-name">{n.name}</span>
+              <span class="rack-tab-status mono">{n.statusText}</span>
+            </span>
+            <span class="rack-tab-role">{n.role}</span>
+          </button>
+        ))}
+      </div>
+
+      <div id="rack-panel" class="rack-panel" role="tabpanel" aria-live="polite">
+        <div class="rack-panel-top">
+          <span id="rack-panel-badge" class="rack-badge mono">{localizedNodes[0].badge}</span>
+          <span id="rack-panel-status" class="mono" style="font-size:0.78rem;color:var(--fg-3);">{localizedNodes[0].statusText}</span>
+        </div>
+        <h3 id="rack-panel-title" class="rack-title">{localizedNodes[0].name}</h3>
+        <p id="rack-panel-summary" class="rack-summary">{localizedNodes[0].summary}</p>
+        <div class="rack-why">
+          <div class="rack-why-label mono">{t.whyLabel}</div>
+          <p id="rack-panel-why">{localizedNodes[0].why}</p>
+        </div>
+        <ul id="rack-panel-specs" class="rack-specs">
+          {localizedNodes[0].specs.map((spec) => (
+            <li class="rack-spec mono">{spec}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SIMULATED SDR RADAR -->
+  <section id="radar" class="section container" aria-labelledby="radar-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.radarChapter}</span>
+        <h2 id="radar-title" class="section-title">{t.radarTitle}</h2>
+        <p class="section-lead">{t.radarLead}</p>
+      </div>
+    </div>
+
+    <div class="radar-card">
+      <div class="radar-toolbar">
+        <span class="radar-badge mono">{t.radarBadge}</span>
+        <button type="button" id="radar-toggle" class="btn btn-ghost btn-sm" style="color:#5eead4;border-color:rgba(94,234,212,0.4);" data-pause={t.radarPause} data-play={t.radarPlay}>
+          {t.radarPause}
+        </button>
+      </div>
+      <canvas id="sdr-radar" width="960" height="540" aria-label="Simulated VHHH ADS-B radar scope"></canvas>
+    </div>
+  </section>
+
+  <!-- 4. CONFIGS -->
+  <section id="configs" class="section container" aria-labelledby="configs-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.configsChapter}</span>
+        <h2 id="configs-title" class="section-title">{t.configsTitle}</h2>
+        <p class="section-lead">{t.configsLead}</p>
+      </div>
+    </div>
+
+    <div class="configs-grid">
+      <CodeBlock code={apacheSnippet} lang="apache" filename="server0-apache2.conf" locale={locale} id="cfg-apache" />
+      <CodeBlock code={composeSnippet} lang="yaml" filename="docker-compose.yml" locale={locale} id="cfg-compose" />
+      <CodeBlock code={backupSnippet} lang="bash" filename="sync-raw.sh" locale={locale} id="cfg-backup" />
+    </div>
+  </section>
+
+  <script id="homelab-data" type="application/json" set:html={JSON.stringify(localizedNodes)} />
+  <script>
+    import { initHomelab } from "../../scripts/homelab";
+    import { initRadar } from "../../scripts/radar";
+
+    const raw = document.getElementById("homelab-data")?.textContent;
+    if (raw) initHomelab(JSON.parse(raw));
+    initRadar();
+  </script>
+</Base>
