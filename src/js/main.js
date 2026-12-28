@@ -12,6 +12,7 @@ import "@fontsource/ibm-plex-mono/latin-600.css";
 import { SITE_CONTENT as CONTENT } from "./content.js";
 import { initFlightGlobe } from "./globe.js";
 import { initFlightScroll } from "./flight-scroll.js";
+import { initCameraPlay } from "./camera-play.js";
 import { hydrateCodeBoxes, initGuideDemos } from "./guides.js";
 import { toast } from "../lib/components.js";
 
@@ -1284,3 +1285,4 @@ function initScrollMotion() {
 
 initScrollMotion();
 initFlightScroll({ reducedMotionQuery });
+initCameraPlay(CONTENT.photos, { reducedMotionQuery });

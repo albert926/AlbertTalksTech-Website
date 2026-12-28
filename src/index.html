@@ -272,7 +272,97 @@
         </div>
       </section>
 
-      <!-- SECTION 02: EXPLORE TOPICS (Multi-page Directory) -->
+      <!-- SECTION 02: INTERACTIVE CANON EOS R VIEWFINDER LAB -->
+      <section id="camera-play" class="section container" aria-labelledby="play-title">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="play-title" class="section-title">Try the Canon EOS R viewfinder</h2>
+            <p class="section-lead">Two interactive shooting challenges based on my real Hong Kong frames: time a 500mm sunset transit or hold a 3.2-second harbour exposure.</p>
+          </div>
+
+          <div class="underline-tabs" role="group" aria-label="Choose camera mini-game">
+            <button type="button" class="tab-btn is-active" data-play-mode="transit" aria-pressed="true">01 · Solar Transit</button>
+            <button type="button" class="tab-btn" data-play-mode="harbour" aria-pressed="false">02 · 3.2s Fireworks</button>
+          </div>
+        </div>
+
+        <!-- MODE 1: SOLAR TRANSIT TIMING -->
+        <div id="play-pane-transit" class="play-card">
+          <div class="vf-stage">
+            <canvas id="transit-canvas" width="960" height="540" aria-label="Interactive solar transit viewfinder. Press Fire Shutter when the jetliner crosses the center of the sun disc."></canvas>
+            <div id="transit-flash" class="vf-flash" aria-hidden="true"></div>
+
+            <div class="vf-hud-top mono">
+              <span class="vf-pill">CANON EOS R &middot; RF 100-500mm</span>
+              <span id="transit-best" class="vf-pill">500mm &middot; f/7.1 &middot; 1/640s</span>
+            </div>
+
+            <div class="vf-hud-bottom">
+              <p id="transit-prompt" class="vf-prompt">Fire the shutter the instant the jet crosses the center of the sun.</p>
+              <button type="button" id="transit-shutter" class="att-btn att-btn-primary vf-shutter-btn">
+                <span class="vf-shutter-dot" aria-hidden="true"></span>
+                <span>Fire Shutter</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="transit-verdict" class="play-verdict" hidden aria-live="polite">
+            <div class="play-verdict-head">
+              <div>
+                <h3 id="transit-verdict-title" class="play-verdict-title">Shot captured</h3>
+                <p id="transit-verdict-sub" class="play-verdict-sub"></p>
+              </div>
+              <button type="button" id="transit-retry" class="control-btn-sm">Try next jet &rarr;</button>
+            </div>
+            <div class="play-compare-pair">
+              <figure class="play-shot-fig">
+                <img id="transit-user-shot" alt="Your captured solar transit frame">
+                <figcaption class="mono">Your capture</figcaption>
+              </figure>
+              <figure class="play-shot-fig">
+                <img id="transit-albert-shot" src="./assets/photos/web/sunset-solar-transit.jpg" alt="Albert's real 500mm Hong Kong sunset solar transit photo">
+                <figcaption class="mono">Albert's real shot &middot; 500mm, 1/640s, Hong Kong</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: VICTORIA HARBOUR 3.2s LONG EXPOSURE -->
+        <div id="play-pane-harbour" class="play-card" hidden>
+          <div class="vf-stage">
+            <canvas id="harbour-canvas" width="960" height="540" aria-label="Interactive Victoria Harbour long-exposure canvas. Press and hold the shutter for 3.2 seconds to stack fireworks."></canvas>
+
+            <div id="harbour-reveal" class="vf-reveal">
+              <img id="harbour-real-img" src="./assets/photos/web/victoria-harbour-fireworks.jpg" alt="Albert's real 3.2-second Victoria Harbour National Day fireworks photo">
+              <div class="vf-reveal-bar">
+                <span class="mono">24mm &middot; f/6.3 &middot; 3.2s &middot; ISO 100 &middot; Oct 1</span>
+                <button type="button" id="harbour-reset" class="control-btn-sm">Shoot again</button>
+              </div>
+            </div>
+
+            <div class="vf-hud-top mono">
+              <span class="vf-pill">BULB &middot; 24mm f/6.3 ISO 100</span>
+              <span id="harbour-timer" class="vf-pill vf-timer">0.0s / 3.2s</span>
+            </div>
+
+            <div class="vf-hud-bottom">
+              <p id="harbour-feedback" class="vf-prompt">Press and hold the shutter for 3.2 seconds to stack firework trails over Victoria Harbour.</p>
+              <div class="vf-harbour-actions">
+                <button type="button" id="harbour-skip" class="control-btn-sm vf-skip-btn">Show real photo</button>
+                <button type="button" id="harbour-shutter" class="vf-hold-btn" aria-label="Press and hold shutter for 3.2 seconds">
+                  <svg class="vf-ring-svg" viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">
+                    <circle class="vf-ring-track" cx="30" cy="30" r="26" />
+                    <circle id="harbour-ring" class="vf-ring-fill" cx="30" cy="30" r="26" />
+                  </svg>
+                  <span class="vf-hold-label">Hold 3.2s</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: EXPLORE TOPICS (Multi-page Directory) -->
       <section id="explore" class="section container" aria-labelledby="explore-title">
         <div class="section-head">
           <div class="section-head-copy">
