@@ -1,0 +1,105 @@
+/* Shared font families + semantic token defaults (Flight Deck fallback) */
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-700.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+:root {
+  /* Motion curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+  --dur-slow: 420ms;
+
+  /* Spacing & layout rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --measure: 1380px;
+
+  /* Header height */
+  --header-h: 64px;
+
+  /* Semantic tokens populated by each design file */
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --bg: #0c121b;
+  --surface-1: #121a26;
+  --surface-2: #192333;
+  --surface-3: #223044;
+  --fg-1: #eef2f7;
+  --fg-2: #c6d0de;
+  --fg-3: #96a4b8;
+  --fg-4: #6c7b91;
+  --accent: #f3b856;
+  --accent-2: #59c8d8;
+  --accent-soft: rgba(243, 184, 86, 0.14);
+  --accent-2-soft: rgba(89, 200, 216, 0.14);
+  --on-accent: #0b1118;
+  --border: rgba(238, 242, 247, 0.12);
+  --border-strong: rgba(238, 242, 247, 0.26);
+  --border-subtle: rgba(238, 242, 247, 0.07);
+  --glass-bg: rgba(12, 18, 27, 0.62);
+  --glass-border: rgba(238, 242, 247, 0.18);
+  --glass-fg: #f4f7fb;
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 10px;
+  --card-border-w: 1px;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.26);
+  --danger: #f87171;
+  --success: #4ade80;
+}
+
+/* Shiki dual-theme sync */
+.astro-code,
+.astro-code span {
+  background-color: var(--surface-1) !important;
+}
+
+html[data-theme="dark"] .astro-code,
+html[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+html[data-theme="light"] .astro-code,
+html[data-theme="light"] .astro-code span {
+  color: var(--shiki-light) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .astro-code,
+  html:not([data-theme="light"]) .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .astro-code,
+  html:not([data-theme="dark"]) .astro-code span {
+    color: var(--shiki-light) !important;
+  }
+}

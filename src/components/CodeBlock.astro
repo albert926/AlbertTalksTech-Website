@@ -1,0 +1,36 @@
+---
+import { Code } from "astro:components";
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  code: string;
+  lang: "html" | "css" | "js" | "ts" | "bash" | "yaml" | "json" | "cpp" | "nginx" | "apache" | "plaintext";
+  filename?: string;
+  locale: Locale;
+  id?: string;
+}
+
+const { code, lang, filename, locale, id } = Astro.props;
+const t = pickDict(commonDict, locale);
+const codeId = id || `code-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class="code-block">
+  <div class="code-block-head">
+    <span class="code-block-name">{filename || lang.toUpperCase()}</span>
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm"
+      data-copy-btn
+      data-copy-target={codeId}
+      data-copied-label={t.copied}
+    >
+      <span data-copy-label>{t.copy}</span>
+    </button>
+  </div>
+  <div id={codeId}>
+    <Code code={code} lang={lang} themes={{ light: "github-light", dark: "github-dark" }} />
+  </div>
+</div>

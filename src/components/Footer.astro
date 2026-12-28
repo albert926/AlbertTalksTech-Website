@@ -1,0 +1,48 @@
+---
+import { localePath, type Locale } from "../i18n/locales";
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+import { CREATOR, SOCIALS, BORING_SITE_URL } from "../data/socials";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = pickDict(commonDict, locale);
+---
+
+<footer class="site-footer container">
+  <div class="footer-left">
+    <span class="footer-brand">{CREATOR.ign}</span>
+    <a class="footer-email mono" href={`mailto:${CREATOR.email}`}>{CREATOR.email}</a>
+  </div>
+
+  <nav class="footer-nav" aria-label="Footer">
+    <a href={localePath(locale, "photos")}>{t.navPhotos}</a>
+    <a href={localePath(locale, "guides")}>{t.navGuides}</a>
+    <a href={localePath(locale, "homelab")}>{t.navHomelab}</a>
+    <a href={localePath(locale, "builds")}>{t.navBuilds}</a>
+    <a href={localePath(locale, "ask")}>{t.navAsk}</a>
+    <a href="#top">{t.navTop} &uarr;</a>
+  </nav>
+
+  <div class="footer-extra">
+    {SOCIALS.filter((s) => s.id !== "email").map((s) => (
+      <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
+    ))}
+    <a href={BORING_SITE_URL} target="_blank" rel="noopener noreferrer" title={t.boringSiteNote}>
+      {t.boringSiteLabel}
+    </a>
+  </div>
+
+  <div class="footer-legal">
+    <p>
+      &copy; 2026 {CREATOR.ign}.{" "}
+      {t.footerPhotosLicense}{" "}
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>.{" "}
+      {t.footerCodeLicense}{" "}
+      <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>.
+    </p>
+  </div>
+</footer>

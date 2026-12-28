@@ -1,24 +1,32 @@
 {
   "name": "alberttalkstech",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "AlbertTalksTech personal showcase powered by Bootstrap 6 oklch() color system and Parcel.",
+  "type": "module",
+  "description": "AlbertTalksTech personal showcase built with Astro, typed 8-language i18n, and responsive AVIF/WebP photography.",
   "scripts": {
-    "start": "parcel serve src/index.html src/photos.html src/guides.html src/homelab.html src/builds.html src/ask.html --public-url / --dist-dir dist",
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true,maxRetries:5,retryDelay:100})\" && parcel build src/index.html src/photos.html src/guides.html src/homelab.html src/builds.html src/ask.html --public-url ./ --dist-dir dist --no-source-maps",
-    "serve": "node server.mjs"
-  },
-  "overrides": {
-    "@lezer/lr": "1.4.13"
-  },
-  "devDependencies": {
-    "@parcel/transformer-sass": "^2.16.4",
-    "parcel": "^2.16.4"
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "serve": "node server.mjs",
+    "preview": "npm run build && node server.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.1",
+    "@fontsource/dm-mono": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/ibm-plex-sans": "^6.0.1",
-    "bootstrap": "^6.0.0-alpha.2"
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }

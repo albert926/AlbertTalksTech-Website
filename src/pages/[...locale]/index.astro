@@ -1,0 +1,219 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import { localeStaticPaths, localePath, type Locale } from "../../i18n/locales";
+import { pickDict } from "../../i18n/t";
+import homeDict from "../../i18n/dict/home";
+import { PHOTO_I18N } from "../../i18n/content/photos";
+import { HERO_PHOTO, BANNER_PHOTO, HOME_SELECTED_PHOTOS, BENCH_IMAGE, PHOTOS } from "../../data/photos";
+import { SOCIALS } from "../../data/socials";
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const t = pickDict(homeDict, locale);
+const photoPatch = PHOTO_I18N[locale];
+const selected = HOME_SELECTED_PHOTOS.map((p) => ({
+  ...p,
+  title: photoPatch?.[p.id]?.title ?? p.title
+}));
+const thumbPhotos = PHOTOS[1]; // Disney A320 for Photos world preview
+---
+
+<Base title={t.metaTitle} description={t.metaDescription} locale={locale} route="" pageKind="home">
+  <!-- HERO (adapts across Flight Deck full-bleed, Editorial split, and Neo bento) -->
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="home-hero-media">
+      <Photo
+        src={HERO_PHOTO.image}
+        alt={HERO_PHOTO.alt}
+        widths={[640, 1024, 1440, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+      />
+    </div>
+
+    <div class="home-hero-inner">
+      <div class="home-hero-copy">
+        <span class="home-hero-kicker mono">{t.heroKicker}</span>
+        <h1 id="hero-title" class="home-hero-title display">{t.heroTitle}</h1>
+        <p class="home-hero-sub">{t.heroSub}</p>
+
+        <div class="home-hero-actions">
+          <a class="btn btn-primary" href={localePath(locale, "photos")}>{t.heroCtaPhotos}</a>
+          <a class="btn btn-ghost" href={localePath(locale, "homelab")}>{t.heroCtaHomelab}</a>
+        </div>
+
+        <ul class="home-hero-socials" aria-label="Social links">
+          {SOCIALS.map((s) => (
+            <li>
+              <a
+                href={s.url}
+                target={s.external ? "_blank" : undefined}
+                rel={s.external ? "noopener noreferrer" : undefined}
+              >
+                <span>{s.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="hero-exif mono" aria-label="Hero photo camera settings">
+        <span>{HERO_PHOTO.exif.camera}</span>
+        <span>{HERO_PHOTO.exif.focal}, {HERO_PHOTO.exif.aperture}, {HERO_PHOTO.exif.shutter}, {HERO_PHOTO.exif.iso}</span>
+      </div>
+    </div>
+
+    <!-- Shown only in Neo Bento design -->
+    <div class="hero-fact-strip" aria-label="Quick facts">
+      <div class="fact-tile">
+        <span>{t.factOneLabel}</span>
+        <span class="mono">{t.factOneValue}</span>
+      </div>
+      <div class="fact-tile">
+        <span>{t.factTwoLabel}</span>
+        <span class="mono">{t.factTwoValue}</span>
+      </div>
+      <div class="fact-tile">
+        <span>{t.factThreeLabel}</span>
+        <span class="mono">{t.factThreeValue}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED SHOTS -->
+  <section class="section container" aria-labelledby="selected-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.selectedChapter}</span>
+        <h2 id="selected-title" class="section-title">{t.selectedTitle}</h2>
+        <p class="section-lead">{t.selectedLead}</p>
+      </div>
+      <a class="btn btn-ghost" href={localePath(locale, "photos")}>{t.selectedViewAll}</a>
+    </div>
+
+    <div class="selected-grid">
+      {selected.map((p) => (
+        <a class="selected-card" href={`${localePath(locale, "photos")}#photo-${p.id}`}>
+          <div class="selected-card-media">
+            <Photo
+              src={p.image}
+              alt={p.alt}
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+          </div>
+          <div class="selected-card-meta">
+            <span class="selected-card-title">{p.title}</span>
+            <span class="selected-card-exif mono">{p.exif.focal}, {p.exif.aperture}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- FOUR WORLDS -->
+  <section class="section container" aria-labelledby="worlds-title">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <span class="section-chapter">{t.worldsChapter}</span>
+        <h2 id="worlds-title" class="section-title">{t.worldsTitle}</h2>
+        <p class="section-lead">{t.worldsLead}</p>
+      </div>
+    </div>
+
+    <div class="worlds-grid">
+      <a class="world-card" href={localePath(locale, "photos")}>
+        <div class="world-preview">
+          <Photo src={thumbPhotos.image} alt="" widths={[400, 640]} sizes="(max-width: 580px) 100vw, 25vw" />
+        </div>
+        <h3 class="world-card-title">{t.worldPhotosTitle}</h3>
+        <p class="world-card-desc">{t.worldPhotosDesc}</p>
+        <span class="world-card-cta">{t.worldPhotosCta} &rarr;</span>
+      </a>
+
+      <a class="world-card" href={localePath(locale, "homelab")}>
+        <div class="world-preview world-preview-topo" aria-hidden="true">
+          <svg viewBox="0 0 240 130" fill="none">
+            <line x1="50" y1="65" x2="120" y2="30" stroke="var(--accent)" stroke-width="2" />
+            <line x1="50" y1="65" x2="120" y2="100" stroke="var(--border-strong)" stroke-width="1.6" />
+            <line x1="120" y1="30" x2="195" y2="65" stroke="var(--accent-2)" stroke-width="1.8" stroke-dasharray="4 3" />
+            <line x1="120" y1="100" x2="195" y2="65" stroke="var(--border-strong)" stroke-width="1.6" />
+            <rect x="18" y="47" width="64" height="36" rx="6" fill="var(--surface-1)" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="50" y="69" text-anchor="middle" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="10">server0</text>
+            <rect x="84" y="12" width="76" height="34" rx="6" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.4" />
+            <text x="122" y="33" text-anchor="middle" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="9">techybechy</text>
+            <rect x="88" y="84" width="64" height="34" rx="6" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.4" />
+            <text x="120" y="105" text-anchor="middle" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="10">acloud</text>
+            <rect x="162" y="47" width="64" height="36" rx="6" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.4" />
+            <text x="194" y="69" text-anchor="middle" fill="var(--fg-1)" font-family="var(--font-mono)" font-size="10">serveit</text>
+          </svg>
+        </div>
+        <h3 class="world-card-title">{t.worldHomelabTitle}</h3>
+        <p class="world-card-desc">{t.worldHomelabDesc}</p>
+        <span class="world-card-cta">{t.worldHomelabCta} &rarr;</span>
+      </a>
+
+      <a class="world-card" href={localePath(locale, "builds")}>
+        <div class="world-preview">
+          <Photo src={BENCH_IMAGE} alt="" widths={[400, 640]} sizes="(max-width: 580px) 100vw, 25vw" />
+        </div>
+        <h3 class="world-card-title">{t.worldBuildsTitle}</h3>
+        <p class="world-card-desc">{t.worldBuildsDesc}</p>
+        <span class="world-card-cta">{t.worldBuildsCta} &rarr;</span>
+      </a>
+
+      <a class="world-card" href={localePath(locale, "guides")}>
+        <div class="world-preview world-preview-code" aria-hidden="true">
+          <span style="color:var(--accent);">.compare-before &#123;</span>
+          <span style="padding-left:0.9rem;">clip-path: inset(0</span>
+          <span style="padding-left:1.6rem;">calc(100% - var(--pos))</span>
+          <span style="padding-left:0.9rem;">0 0);</span>
+          <span style="color:var(--accent);">&#125;</span>
+        </div>
+        <h3 class="world-card-title">{t.worldGuidesTitle}</h3>
+        <p class="world-card-desc">{t.worldGuidesDesc}</p>
+        <span class="world-card-cta">{t.worldGuidesCta} &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FIREWORKS BANNER -->
+  <section class="editorial-banner" aria-labelledby="banner-title">
+    <div class="editorial-banner-media" aria-hidden="true">
+      <Photo
+        src={BANNER_PHOTO.image}
+        alt=""
+        widths={[800, 1280, 1920]}
+        sizes="100vw"
+      />
+    </div>
+    <div class="editorial-banner-scrim">
+      <div class="container editorial-banner-inner">
+        <span class="editorial-banner-kicker mono">{t.bannerKicker}</span>
+        <h2 id="banner-title" class="editorial-banner-title">{t.bannerTitle}</h2>
+        <p class="editorial-banner-copy">{t.bannerCopy}</p>
+        <div class="editorial-banner-actions">
+          <a class="btn btn-primary" href={localePath(locale, "homelab")}>{t.bannerCtaHomelab}</a>
+          <a class="editorial-banner-link" href={localePath(locale, "builds")}>{t.bannerCtaBuilds} &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK STRIP -->
+  <section class="section container">
+    <div class="ask-strip">
+      <div>
+        <h2>{t.askTitle}</h2>
+        <p>{t.askCopy}</p>
+      </div>
+      <a class="btn btn-primary" href={localePath(locale, "ask")}>{t.askCta}</a>
+    </div>
+  </section>
+</Base>

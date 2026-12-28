@@ -1,0 +1,81 @@
+---
+import LangMenu from "./LangMenu.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { localePath, type Locale } from "../i18n/locales";
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+
+interface Props {
+  locale: Locale;
+  route: string; // "" for home, "photos", "guides", "homelab", "builds", "ask"
+}
+
+const { locale, route } = Astro.props;
+const t = pickDict(commonDict, locale);
+
+const navItems = [
+  { key: "photos", label: t.navPhotos },
+  { key: "guides", label: t.navGuides },
+  { key: "homelab", label: t.navHomelab },
+  { key: "builds", label: t.navBuilds },
+  { key: "ask", label: t.navAsk }
+] as const;
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a
+      class="brand"
+      href={localePath(locale, "")}
+      aria-current={route === "" ? "page" : undefined}
+    >
+      AlbertTalksTech
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {navItems.map((item) => (
+        <a
+          href={localePath(locale, item.key)}
+          aria-current={route === item.key ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-controls">
+      <LangMenu locale={locale} route={route} />
+      <ThemeToggle locale={locale} />
+      <button
+        type="button"
+        id="mobile-menu-open"
+        class="icon-btn mobile-menu-btn"
+        aria-label={t.menuOpen}
+        aria-controls="mobile-nav-dialog"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-nav-dialog" class="mobile-nav-dialog" aria-label="Navigation menu">
+  <div class="mobile-nav-head">
+    <span class="brand">AlbertTalksTech</span>
+    <button type="button" id="mobile-menu-close" class="icon-btn" aria-label={t.menuClose}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="Mobile">
+    <a href={localePath(locale, "")} aria-current={route === "" ? "page" : undefined}>{t.navHome}</a>
+    {navItems.map((item) => (
+      <a href={localePath(locale, item.key)} aria-current={route === item.key ? "page" : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</dialog>

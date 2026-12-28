@@ -1,0 +1,48 @@
+---
+import { LOCALES, getLocaleMeta, localePath, type Locale } from "../i18n/locales";
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+
+interface Props {
+  locale: Locale;
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const current = getLocaleMeta(locale);
+const t = pickDict(commonDict, locale);
+---
+
+<div class="lang-wrap">
+  <button
+    type="button"
+    id="lang-toggle"
+    class="lang-trigger"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="lang-menu"
+    aria-label={t.langMenuLabel}
+  >
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"></path>
+    </svg>
+    <span>{current.short}</span>
+  </button>
+
+  <ul id="lang-menu" class="lang-menu" role="menu" hidden>
+    {LOCALES.map((l) => (
+      <li role="none">
+        <a
+          role="menuitem"
+          href={localePath(l.code, route)}
+          data-lang-pick={l.code}
+          aria-current={l.code === locale ? "true" : undefined}
+        >
+          <span>{l.native}</span>
+          <span class="mono" style="font-size:0.75rem;opacity:0.7;">{l.short}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

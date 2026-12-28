@@ -1,0 +1,165 @@
+---
+import { getImage } from "astro:assets";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/designs/flightdeck.css";
+import "../styles/designs/editorial.css";
+import "../styles/designs/neo.css";
+import "../styles/components.css";
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import DesignSwitcher from "../components/DesignSwitcher.astro";
+import { HERO_PHOTO } from "../data/photos";
+import { CREATOR, SOCIALS } from "../data/socials";
+import { LOCALES, getLocaleMeta, localePath, type Locale } from "../i18n/locales";
+import commonDict from "../i18n/dict/common";
+import { pickDict } from "../i18n/t";
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  route: string; // "" | "photos" | "guides" | "homelab" | "builds" | "ask" | "404"
+  pageKind?: "home" | "sub";
+}
+
+const { title, description, locale, route, pageKind = "sub" } = Astro.props;
+const meta = getLocaleMeta(locale);
+const common = pickDict(commonDict, locale);
+
+const ogImage = await getImage({
+  src: HERO_PHOTO.image,
+  width: 1200,
+  format: "jpg",
+  quality: 84
+});
+
+const canonicalPath = route === "404" ? "/404/" : localePath(locale, route);
+const canonicalUrl = new URL(canonicalPath, CREATOR.siteUrl).href;
+const ogImageUrl = new URL(ogImage.src, CREATOR.siteUrl).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: CREATOR.name,
+  alternateName: CREATOR.ign,
+  url: CREATOR.siteUrl,
+  sameAs: SOCIALS.filter((s) => s.external).map((s) => s.url)
+};
+
+const localePrefixes = Object.fromEntries(LOCALES.map((l) => [l.code, l.path]));
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} data-design="flightdeck">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c121b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0" />
+
+    <script is:inline define:vars={{ locale, route, localePrefixes }}>
+      try {
+        var q = new URLSearchParams(location.search);
+        // 1. Design
+        var qd = q.get("design");
+        var sd = (qd === "flightdeck" || qd === "editorial" || qd === "neo")
+          ? qd
+          : localStorage.getItem("att-design");
+        if (sd !== "flightdeck" && sd !== "editorial" && sd !== "neo") sd = "flightdeck";
+        document.documentElement.dataset.design = sd;
+        if (qd === sd) localStorage.setItem("att-design", sd);
+
+        // 2. Color scheme
+        var qs = q.get("scheme");
+        var ss = (qs === "light" || qs === "dark") ? qs : localStorage.getItem("color-scheme");
+        if (ss === "light" || ss === "dark") {
+          document.documentElement.dataset.theme = ss;
+          document.documentElement.dataset.themeMode = ss;
+          var mc = document.querySelector('meta[name="color-scheme"]');
+          if (mc) mc.content = ss;
+        } else {
+          document.documentElement.dataset.themeMode = "system";
+        }
+
+        // 3. First-visit language redirect on English pages only
+        if (locale === "en" && route !== "404" && !localStorage.getItem("att-lang")) {
+          var langs = navigator.languages || [navigator.language || ""];
+          var pick = null;
+          for (var i = 0; i < langs.length; i++) {
+            var s = String(langs[i] || "").trim().toLowerCase().replace(/_/g, "-");
+            if (s === "zh-hant" || s === "zh-tw" || s === "zh-hk" || s === "zh-mo" || s.indexOf("zh-hant-") === 0) { pick = "zh-Hant"; break; }
+            if (s === "zh-hans" || s === "zh-cn" || s === "zh-sg" || s === "zh-my" || s === "zh" || s.indexOf("zh-hans-") === 0) { pick = "zh-Hans"; break; }
+            if (s.indexOf("ja") === 0) { pick = "ja"; break; }
+            if (s.indexOf("ko") === 0) { pick = "ko"; break; }
+            if (s.indexOf("es") === 0) { pick = "es"; break; }
+            if (s.indexOf("fr") === 0) { pick = "fr"; break; }
+            if (s.indexOf("de") === 0) { pick = "de"; break; }
+            if (s.indexOf("en") === 0) { pick = "en"; break; }
+          }
+          if (pick && pick !== "en" && localePrefixes[pick]) {
+            var cleanRoute = route ? route + "/" : "";
+            location.replace("/" + localePrefixes[pick] + "/" + cleanRoute + location.search + location.hash);
+          }
+        }
+      } catch (e) {}
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {route !== "404" && LOCALES.map((l) => (
+      <link
+        rel="alternate"
+        hreflang={l.htmlLang}
+        href={new URL(localePath(l.code, route), CREATOR.siteUrl).href}
+      />
+    ))}
+    {route !== "404" && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(localePath("en", route), CREATOR.siteUrl).href}
+      />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body id="top" data-page={pageKind}>
+    <a class="skip-link" href="#main">{common.skipLink}</a>
+    <Header locale={locale} route={route === "404" ? "" : route} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+    <DesignSwitcher locale={locale} />
+
+    <script>
+      import { initPrefs } from "../scripts/prefs";
+      import { initCopyButtons } from "../scripts/copy";
+      initPrefs();
+      initCopyButtons();
+    </script>
+  </body>
+</html>

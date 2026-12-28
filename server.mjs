@@ -100,9 +100,13 @@ const MIME = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".avif": "image/avif",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".txt": "text/plain; charset=utf-8"
 };
 
@@ -409,6 +413,19 @@ const server = http.createServer(async (req, res) => {
     return handleLocale(req, res);
   }
 
+  const LEGACY_REDIRECTS = {
+    "/index.html": "/",
+    "/photos.html": "/photos/",
+    "/guides.html": "/guides/",
+    "/homelab.html": "/homelab/",
+    "/builds.html": "/builds/",
+    "/ask.html": "/ask/"
+  };
+  if (url.pathname in LEGACY_REDIRECTS) {
+    res.writeHead(301, { Location: LEGACY_REDIRECTS[url.pathname] + url.search });
+    return res.end();
+  }
+
   let relPath = decodeURIComponent(url.pathname);
   if (relPath === "/") relPath = "/index.html";
   const resolved = path.resolve(DIST_DIR, "." + relPath);
@@ -418,11 +435,22 @@ const server = http.createServer(async (req, res) => {
   }
 
   let target = resolved;
+  if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+    const dirIndex = path.join(target, "index.html");
+    if (fs.existsSync(dirIndex)) {
+      target = dirIndex;
+    }
+  }
   if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
     if (fs.existsSync(resolved + ".html")) {
       target = resolved + ".html";
     } else {
       console.log(`${req.method} ${url.pathname} 404`);
+      const notFoundPage = path.join(DIST_DIR, "404.html");
+      if (fs.existsSync(notFoundPage)) {
+        res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
+        return fs.createReadStream(notFoundPage).pipe(res);
+      }
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       return res.end("Not Found");
     }
