@@ -103,7 +103,8 @@ const MIME = {
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".json": "application/json; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8"
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8"
 };
 
 function escapeHtml(str) {
@@ -430,9 +431,10 @@ const server = http.createServer(async (req, res) => {
 
   const ext = path.extname(target).toLowerCase();
   const isHtml = ext === ".html";
+  const isMeta = ext === ".txt" || ext === ".xml";
   res.writeHead(200, {
     "Content-Type": MIME[ext] || "application/octet-stream",
-    "Cache-Control": isHtml ? "no-cache" : "public, max-age=31536000, immutable"
+    "Cache-Control": isHtml ? "no-cache" : isMeta ? "public, max-age=3600" : "public, max-age=31536000, immutable"
   });
   console.log(`${req.method} ${url.pathname} 200`);
   fs.createReadStream(target).pipe(res);
