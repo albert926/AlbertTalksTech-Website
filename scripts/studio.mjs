@@ -650,11 +650,13 @@ const server = http.createServer(async (req, res) => {
 
         await ensureNasDir();
         await execFileAsync("scp", [
+          "-O",
           "-o", "BatchMode=yes",
           tmpFull,
           `${NAS_HOST}:${NAS_DIR}/${id}.webp`
         ]);
         await execFileAsync("scp", [
+          "-O",
           "-o", "BatchMode=yes",
           tmpThumb,
           `${NAS_HOST}:${NAS_DIR}/${id}-sm.webp`

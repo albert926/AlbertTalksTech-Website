@@ -8,7 +8,9 @@ dist/
 *.log
 .DS_Store
 
-# Keep original large camera RAWs local (web JPGs in src/assets/photos/web/ are tracked)
+# Photos are hosted on acloud NAS CDN (never committed to GitHub)
+src/assets/photos/
+static/og-cathay-a350-v1.jpg
 *.CR3
 *.cr3
 *.dng

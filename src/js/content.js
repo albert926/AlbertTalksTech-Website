@@ -4,41 +4,45 @@
  * Every string avoids AI filler, em dashes, semicolons, and invented stats.
  */
 
-const cathayA350Img = new URL("../assets/photos/web/cathay-a350-climbout.jpg", import.meta.url).href;
-const cathayA350Raw = new URL("../assets/photos/web/cathay-a350-climbout-raw.jpg", import.meta.url).href;
-const fireworksImg = new URL("../assets/photos/web/victoria-harbour-fireworks.jpg", import.meta.url).href;
-const fireworksRaw = new URL("../assets/photos/web/victoria-harbour-fireworks-raw.jpg", import.meta.url).href;
-const baliMynaImg = new URL("../assets/photos/web/bali-myna-perch.jpg", import.meta.url).href;
-const baliMynaRaw = new URL("../assets/photos/web/bali-myna-perch-raw.jpg", import.meta.url).href;
-const emiratesA380Img = new URL("../assets/photos/web/emirates-a380-dusk.jpg", import.meta.url).href;
-const emiratesA380Raw = new URL("../assets/photos/web/emirates-a380-dusk-raw.jpg", import.meta.url).href;
-const orioleImg = new URL("../assets/photos/web/black-hooded-oriole.jpg", import.meta.url).href;
-const disneyTempleImg = new URL("../assets/photos/web/disney-a320-qingshui-temple.jpg", import.meta.url).href;
-const solarTransitImg = new URL("../assets/photos/web/sunset-solar-transit.jpg", import.meta.url).href;
-const leiothrixImg = new URL("../assets/photos/web/red-billed-leiothrix.jpg", import.meta.url).href;
-const shandongRailImg = new URL("../assets/photos/web/shandong-737-highspeed-rail.jpg", import.meta.url).href;
-const goldenTempleImg = new URL("../assets/photos/web/xiamenair-golden-temple.jpg", import.meta.url).href;
-const babblerImg = new URL("../assets/photos/web/scimitar-babbler.jpg", import.meta.url).href;
-const gaoqiApproachImg = new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg", import.meta.url).href;
+const CDN_BASE = "https://cdn.alberttalkstech.com/albums";
+const cdnImg = (id) => `${CDN_BASE}/${id}.webp`;
+const cdnSrcset = (id) => `${CDN_BASE}/${id}-640.webp 640w, ${CDN_BASE}/${id}-960.webp 960w, ${CDN_BASE}/${id}-1280.webp 1280w, ${CDN_BASE}/${id}.webp 1920w`;
 
-const cathayA350Srcset = `${new URL("../assets/photos/web/cathay-a350-climbout.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/cathay-a350-climbout.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/cathay-a350-climbout.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${cathayA350Img} 1920w`;
-const cathayA350RawSrcset = `${new URL("../assets/photos/web/cathay-a350-climbout-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/cathay-a350-climbout-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/cathay-a350-climbout-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${cathayA350Raw} 1920w`;
-const fireworksSrcset = `${new URL("../assets/photos/web/victoria-harbour-fireworks.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/victoria-harbour-fireworks.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/victoria-harbour-fireworks.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${fireworksImg} 1920w`;
-const fireworksRawSrcset = `${new URL("../assets/photos/web/victoria-harbour-fireworks-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/victoria-harbour-fireworks-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/victoria-harbour-fireworks-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${fireworksRaw} 1920w`;
-const baliMynaSrcset = `${new URL("../assets/photos/web/bali-myna-perch.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/bali-myna-perch.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/bali-myna-perch.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${baliMynaImg} 1920w`;
-const baliMynaRawSrcset = `${new URL("../assets/photos/web/bali-myna-perch-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/bali-myna-perch-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/bali-myna-perch-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${baliMynaRaw} 1920w`;
-const emiratesA380Srcset = `${new URL("../assets/photos/web/emirates-a380-dusk.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/emirates-a380-dusk.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/emirates-a380-dusk.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${emiratesA380Img} 1920w`;
-const emiratesA380RawSrcset = `${new URL("../assets/photos/web/emirates-a380-dusk-raw.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/emirates-a380-dusk-raw.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/emirates-a380-dusk-raw.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${emiratesA380Raw} 1920w`;
-const orioleSrcset = `${new URL("../assets/photos/web/black-hooded-oriole.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/black-hooded-oriole.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/black-hooded-oriole.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${orioleImg} 1920w`;
-const disneyTempleSrcset = `${new URL("../assets/photos/web/disney-a320-qingshui-temple.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/disney-a320-qingshui-temple.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/disney-a320-qingshui-temple.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${disneyTempleImg} 1920w`;
-const solarTransitSrcset = `${new URL("../assets/photos/web/sunset-solar-transit.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/sunset-solar-transit.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/sunset-solar-transit.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${solarTransitImg} 1920w`;
-const leiothrixSrcset = `${new URL("../assets/photos/web/red-billed-leiothrix.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/red-billed-leiothrix.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/red-billed-leiothrix.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${leiothrixImg} 1920w`;
-const shandongRailSrcset = `${new URL("../assets/photos/web/shandong-737-highspeed-rail.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/shandong-737-highspeed-rail.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/shandong-737-highspeed-rail.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${shandongRailImg} 1920w`;
-const goldenTempleSrcset = `${new URL("../assets/photos/web/xiamenair-golden-temple.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/xiamenair-golden-temple.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/xiamenair-golden-temple.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${goldenTempleImg} 1920w`;
-const babblerSrcset = `${new URL("../assets/photos/web/scimitar-babbler.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/scimitar-babbler.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/scimitar-babbler.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${babblerImg} 1920w`;
-const gaoqiApproachSrcset = `${new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg?width=640&quality=82", import.meta.url).href} 640w, ${new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg?width=960&quality=82", import.meta.url).href} 960w, ${new URL("../assets/photos/web/xiamenair-gaoqi-interchange.jpg?width=1280&quality=82", import.meta.url).href} 1280w, ${gaoqiApproachImg} 1920w`;
+const cathayA350Img = cdnImg("d062947b1c666169");
+const cathayA350Raw = cdnImg("7baba07e75f61dd9");
+const fireworksImg = cdnImg("5f3f149d2e67d0c4");
+const fireworksRaw = cdnImg("a50c0538408c8283");
+const baliMynaImg = cdnImg("ceeba8e078a6815c");
+const baliMynaRaw = cdnImg("d69065dcd50ff6f0");
+const emiratesA380Img = cdnImg("bb211d8f937c161f");
+const emiratesA380Raw = cdnImg("0e55cee05b0ef21f");
+const orioleImg = cdnImg("5a35891490d429e9");
+const disneyTempleImg = cdnImg("0da9bd2e3901b3c9");
+const solarTransitImg = cdnImg("aea653169c1fcd1c");
+const leiothrixImg = cdnImg("9e28d3c2ce097bc4");
+const shandongRailImg = cdnImg("5a41acd24112c42c");
+const goldenTempleImg = cdnImg("7f9aa6e736a99135");
+const babblerImg = cdnImg("c55c89e8b863899e");
+const gaoqiApproachImg = cdnImg("b3e802298c96dbec");
 
-const benchImg = new URL("../assets/photos/maker-bench.jpg", import.meta.url).href;
+const cathayA350Srcset = cdnSrcset("d062947b1c666169");
+const cathayA350RawSrcset = cdnSrcset("7baba07e75f61dd9");
+const fireworksSrcset = cdnSrcset("5f3f149d2e67d0c4");
+const fireworksRawSrcset = cdnSrcset("a50c0538408c8283");
+const baliMynaSrcset = cdnSrcset("ceeba8e078a6815c");
+const baliMynaRawSrcset = cdnSrcset("d69065dcd50ff6f0");
+const emiratesA380Srcset = cdnSrcset("bb211d8f937c161f");
+const emiratesA380RawSrcset = cdnSrcset("0e55cee05b0ef21f");
+const orioleSrcset = cdnSrcset("5a35891490d429e9");
+const disneyTempleSrcset = cdnSrcset("0da9bd2e3901b3c9");
+const solarTransitSrcset = cdnSrcset("aea653169c1fcd1c");
+const leiothrixSrcset = cdnSrcset("9e28d3c2ce097bc4");
+const shandongRailSrcset = cdnSrcset("5a41acd24112c42c");
+const goldenTempleSrcset = cdnSrcset("7f9aa6e736a99135");
+const babblerSrcset = cdnSrcset("c55c89e8b863899e");
+const gaoqiApproachSrcset = cdnSrcset("b3e802298c96dbec");
+
+const benchImg = cdnImg("2b23eff04c36c1e0");
 
 export const SITE_CONTENT = {
   siteMedia: {
