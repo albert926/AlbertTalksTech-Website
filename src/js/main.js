@@ -14,6 +14,7 @@ import { initFlightGlobe } from "./globe.js";
 import { initFlightScroll } from "./flight-scroll.js";
 import { initCameraPlay } from "./camera-play.js";
 import { initZoomShowcase } from "./zoom-showcase.js";
+import { initAlbumsPage } from "./albums.js";
 import { hydrateCodeBoxes, initGuideDemos } from "./guides.js";
 import { toast } from "../lib/components.js";
 import { initI18n, t, localizePhoto, localizeObsessions, localizeBench, localizeHomelab, localizeQa } from "./i18n.js";
@@ -1351,6 +1352,7 @@ initScrollMotion();
 initFlightScroll({ reducedMotionQuery });
 initCameraPlay(CONTENT.photos, { reducedMotionQuery });
 initZoomShowcase(CONTENT.photos, { openLightbox, reducedMotionQuery });
+initAlbumsPage();
 
 window.addEventListener("att:langchange", () => {
   renderGallery();

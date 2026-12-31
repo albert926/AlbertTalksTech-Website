@@ -44,6 +44,7 @@ const UI = {
     skipLink: "Skip to content",
     navHome: "Home",
     navPhotos: "Photos",
+    navAlbums: "Albums",
     navGuides: "Guides",
     navHomelab: "Homelab",
     navBuilds: "Builds",
@@ -114,7 +115,14 @@ const UI = {
     boringSitePlatform: "Boring Site",
     themeToDark: "Switch to dark mode",
     themeToLight: "Switch to light mode",
-    topoMeshLabel: "HEADSCALE + TAILSCALE MESH"
+    topoMeshLabel: "HEADSCALE + TAILSCALE MESH",
+    titleAlbums: "Albums | AlbertTalksTech",
+    albumsPageTitle: "Places I've been.",
+    albumsPageLead: "Short field notes and photo albums from trips, spotting spots, and cities I shoot in. Every album photo is served directly from my home NAS.",
+    albumBackAll: "← All albums",
+    albumPhotoCount: (n) => (n === 1 ? "1 photo" : `${n} photos`),
+    albumNoPhotos: "No photos uploaded to this album yet.",
+    albumsEmpty: "No albums yet."
   },
   "zh-Hant": {
     autoLabel: "自動偵測",
@@ -124,6 +132,7 @@ const UI = {
     skipLink: "跳至主要內容",
     navHome: "首頁",
     navPhotos: "攝影作品",
+    navAlbums: "旅拍相簿",
     navGuides: "程式教學",
     navHomelab: "家庭伺服器",
     navBuilds: "硬體製作",
@@ -316,7 +325,14 @@ const UI = {
     boringSitePlatform: "無聊網站",
     themeToDark: "切換深色模式",
     themeToLight: "切換淺色模式",
-    topoMeshLabel: "HEADSCALE + TAILSCALE 網狀內網"
+    topoMeshLabel: "HEADSCALE + TAILSCALE 網狀內網",
+    titleAlbums: "旅拍相簿 | AlbertTalksTech",
+    albumsPageTitle: "我去過的地方。",
+    albumsPageLead: "各地拍機點與旅行的簡短筆記和相簿。每張相簿相片都直接從我家裡的 NAS 載入。",
+    albumBackAll: "← 所有相簿",
+    albumPhotoCount: (n) => `${n} 張相片`,
+    albumNoPhotos: "這本相簿還沒有上傳相片。",
+    albumsEmpty: "目前還沒有相簿。"
   },
   "zh-Hans": {
     autoLabel: "自动检测",
@@ -326,6 +342,7 @@ const UI = {
     skipLink: "跳至主要内容",
     navHome: "首页",
     navPhotos: "摄影作品",
+    navAlbums: "旅拍相册",
     navGuides: "代码教程",
     navHomelab: "家庭服务器",
     navBuilds: "硬件制作",
@@ -511,7 +528,14 @@ const UI = {
     boringSitePlatform: "无聊网站",
     themeToDark: "切换深色模式",
     themeToLight: "切换浅色模式",
-    topoMeshLabel: "HEADSCALE + TAILSCALE 网状内网"
+    topoMeshLabel: "HEADSCALE + TAILSCALE 网状内网",
+    titleAlbums: "旅拍相册 | AlbertTalksTech",
+    albumsPageTitle: "我去过的地方。",
+    albumsPageLead: "各地拍机点与旅行的简短笔记和相册。每张相册照片都直接从我家里的 NAS 加载。",
+    albumBackAll: "← 所有相册",
+    albumPhotoCount: (n) => `${n} 张照片`,
+    albumNoPhotos: "这本相册还没有上传照片。",
+    albumsEmpty: "目前还没有相册。"
   },
   ja: {
     autoLabel: "自動検出",
@@ -521,6 +545,7 @@ const UI = {
     skipLink: "本文へスキップ",
     navHome: "ホーム",
     navPhotos: "写真",
+    navAlbums: "アルバム",
     navGuides: "コードガイド",
     navHomelab: "ホームラボ",
     navBuilds: "ハードウェア",
@@ -706,7 +731,14 @@ const UI = {
     boringSitePlatform: "Boring Site",
     themeToDark: "ダークモードに切替",
     themeToLight: "ライトモードに切替",
-    topoMeshLabel: "HEADSCALE + TAILSCALE メッシュ"
+    topoMeshLabel: "HEADSCALE + TAILSCALE メッシュ",
+    titleAlbums: "アルバム | AlbertTalksTech",
+    albumsPageTitle: "訪れた場所。",
+    albumsPageLead: "旅行や撮影スポットの短いメモと写真アルバム。すべてのアルバム写真は自宅の NAS から直接配信しています。",
+    albumBackAll: "← すべてのアルバム",
+    albumPhotoCount: (n) => `${n} 枚`,
+    albumNoPhotos: "このアルバムにはまだ写真がありません。",
+    albumsEmpty: "アルバムはまだありません。"
   },
   ko: {
     autoLabel: "자동 감지",
@@ -716,6 +748,7 @@ const UI = {
     skipLink: "본문으로 건너뛰기",
     navHome: "홈",
     navPhotos: "사진",
+    navAlbums: "앨범",
     navGuides: "코드 가이드",
     navHomelab: "홈랩",
     navBuilds: "하드웨어",
@@ -901,7 +934,14 @@ const UI = {
     boringSitePlatform: "Boring Site",
     themeToDark: "다크 모드로 전환",
     themeToLight: "라이트 모드로 전환",
-    topoMeshLabel: "HEADSCALE + TAILSCALE 메시"
+    topoMeshLabel: "HEADSCALE + TAILSCALE 메시",
+    titleAlbums: "앨범 | AlbertTalksTech",
+    albumsPageTitle: "다녀온 곳들.",
+    albumsPageLead: "여행지와 스포팅 포인트의 짧은 기록과 사진 앨범입니다. 모든 앨범 사진은 집 NAS에서 직접 불러옵니다.",
+    albumBackAll: "← 모든 앨범",
+    albumPhotoCount: (n) => `${n}장`,
+    albumNoPhotos: "아직 이 앨범에 업로드된 사진이 없습니다.",
+    albumsEmpty: "아직 앨범이 없습니다."
   },
   es: {
     autoLabel: "Auto",
@@ -911,6 +951,7 @@ const UI = {
     skipLink: "Saltar al contenido",
     navHome: "Inicio",
     navPhotos: "Fotos",
+    navAlbums: "Álbumes",
     navGuides: "Guías",
     navHomelab: "Homelab",
     navBuilds: "Proyectos",
@@ -1096,7 +1137,14 @@ const UI = {
     boringSitePlatform: "Sitio Aburrido",
     themeToDark: "Cambiar a modo oscuro",
     themeToLight: "Cambiar a modo claro",
-    topoMeshLabel: "MALLA HEADSCALE + TAILSCALE"
+    topoMeshLabel: "MALLA HEADSCALE + TAILSCALE",
+    titleAlbums: "Álbumes | AlbertTalksTech",
+    albumsPageTitle: "Lugares que he visitado.",
+    albumsPageLead: "Notas breves de viaje y álbumes de fotos de los sitios donde disparo. Cada foto se sirve directamente desde mi NAS.",
+    albumBackAll: "← Todos los álbumes",
+    albumPhotoCount: (n) => (n === 1 ? "1 foto" : `${n} fotos`),
+    albumNoPhotos: "Todavía no hay fotos en este álbum.",
+    albumsEmpty: "Aún no hay álbumes."
   },
   fr: {
     autoLabel: "Auto",
@@ -1106,6 +1154,7 @@ const UI = {
     skipLink: "Aller au contenu",
     navHome: "Accueil",
     navPhotos: "Photos",
+    navAlbums: "Albums",
     navGuides: "Guides",
     navHomelab: "Homelab",
     navBuilds: "Projets",
@@ -1291,7 +1340,14 @@ const UI = {
     boringSitePlatform: "Site Ennuyeux",
     themeToDark: "Passer en mode sombre",
     themeToLight: "Passer en mode clair",
-    topoMeshLabel: "MAILLAGE HEADSCALE + TAILSCALE"
+    topoMeshLabel: "MAILLAGE HEADSCALE + TAILSCALE",
+    titleAlbums: "Albums | AlbertTalksTech",
+    albumsPageTitle: "Lieux visités.",
+    albumsPageLead: "Courts carnets de terrain et albums photo de mes voyages et spots photo. Chaque photo est servie directement depuis mon NAS.",
+    albumBackAll: "← Tous les albums",
+    albumPhotoCount: (n) => (n === 1 ? "1 photo" : `${n} photos`),
+    albumNoPhotos: "Aucune photo dans cet album pour l'instant.",
+    albumsEmpty: "Aucun album pour l'instant."
   },
   de: {
     autoLabel: "Auto",
@@ -1301,6 +1357,7 @@ const UI = {
     skipLink: "Zum Inhalt springen",
     navHome: "Start",
     navPhotos: "Fotos",
+    navAlbums: "Alben",
     navGuides: "Guides",
     navHomelab: "Homelab",
     navBuilds: "Projekte",
@@ -1486,7 +1543,14 @@ const UI = {
     boringSitePlatform: "Boring Site",
     themeToDark: "Zum Dunkelmodus wechseln",
     themeToLight: "Zum Hellmodus wechseln",
-    topoMeshLabel: "HEADSCALE + TAILSCALE MESH"
+    topoMeshLabel: "HEADSCALE + TAILSCALE MESH",
+    titleAlbums: "Alben | AlbertTalksTech",
+    albumsPageTitle: "Orte, an denen ich war.",
+    albumsPageLead: "Kurze Reiseberichte und Fotoalben von meinen Trips und Spotting-Orten. Jedes Albumfoto kommt direkt von meinem NAS.",
+    albumBackAll: "← Alle Alben",
+    albumPhotoCount: (n) => (n === 1 ? "1 Foto" : `${n} Fotos`),
+    albumNoPhotos: "In diesem Album sind noch keine Fotos.",
+    albumsEmpty: "Noch keine Alben."
   }
 };
 
@@ -1600,6 +1664,7 @@ function getStoredLang() {
 function getPageKind() {
   const path = window.location.pathname.toLowerCase();
   if (path.endsWith("/photos.html") || path.endsWith("/photos")) return "photos";
+  if (path.endsWith("/albums.html") || path.endsWith("/albums")) return "albums";
   if (path.endsWith("/guides.html") || path.endsWith("/guides")) return "guides";
   if (path.endsWith("/homelab.html") || path.endsWith("/homelab")) return "homelab";
   if (path.endsWith("/builds.html") || path.endsWith("/builds")) return "builds";
@@ -1616,6 +1681,7 @@ function applyDomTranslations() {
   const titleKeys = {
     home: "titleHome",
     photos: "titlePhotos",
+    albums: "titleAlbums",
     guides: "titleGuides",
     homelab: "titleHomelab",
     builds: "titleBuilds",
@@ -1632,6 +1698,7 @@ function applyDomTranslations() {
   const navMap = {
     "index.html": dict.navHome,
     "photos.html": dict.navPhotos,
+    "albums.html": dict.navAlbums,
     "guides.html": dict.navGuides,
     "homelab.html": dict.navHomelab,
     "builds.html": dict.navBuilds,
@@ -1658,6 +1725,7 @@ function applyDomTranslations() {
   if (crumbCurrent) {
     const crumbLabels = {
       photos: dict.navPhotos,
+      albums: dict.navAlbums,
       guides: dict.navGuides,
       homelab: dict.navHomelab,
       builds: dict.navBuilds,
@@ -1787,6 +1855,13 @@ function applyDomTranslations() {
         setText(arrowEl, dict.dirAskArrow);
       }
     });
+  }
+
+  // Albums page specifics
+  if (page === "albums") {
+    setText("#albums-index-view .page-title", dict.albumsPageTitle);
+    setText("#albums-index-view .page-lead", dict.albumsPageLead);
+    setText("#album-photos-heading", dict.navPhotos);
   }
 
   // Photos page specifics

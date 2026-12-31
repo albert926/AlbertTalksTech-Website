@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131210">
+    <script>
+      try {
+        var qp = new URLSearchParams(location.search);
+        var qScheme = qp.get("scheme");
+        var savedScheme = (qScheme === "light" || qScheme === "dark") ? qScheme : localStorage.getItem("color-scheme");
+        if (savedScheme === "light" || savedScheme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+          document.documentElement.dataset.bsTheme = savedScheme;
+          var tc = savedScheme === "dark" ? "#131210" : "#f7f5f0";
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = tc; });
+        }
+      } catch (e) {}
+    </script>
+    <meta name="description" content="Field journals and photo albums from places Albert has visited, with short trip notes and full-resolution photography.">
+    <title>Albums | AlbertTalksTech</title>
+    <link rel="canonical" href="https://alberttalkstech.com/albums">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AlbertTalksTech">
+    <meta property="og:title" content="Albums | AlbertTalksTech">
+    <meta property="og:description" content="Field journals and photo albums from places Albert has visited, with short trip notes and full-resolution photography.">
+    <meta property="og:url" content="https://alberttalkstech.com/albums">
+    <meta property="og:image" content="https://alberttalkstech.com/og-cathay-a350-v1.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Albums | AlbertTalksTech">
+    <meta name="twitter:description" content="Field journals and photo albums from places Albert has visited, with short trip notes and full-resolution photography.">
+    <meta name="twitter:image" content="https://alberttalkstech.com/og-cathay-a350-v1.jpg">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6fa8'/%3E%3Cpath d='M16 36l14-6 8-14h4l-3 14 11 4v4l-11 1-4 11h-4l-1-11-14-3z' fill='%23f7f5f0'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./scss/styles.scss">
+    <script data-cfasync="false" type="module" src="./js/main.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="./index.html" aria-label="AlbertTalksTech Home">AlbertTalksTech</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./photos.html">Photos</a>
+          <a href="./albums.html" aria-current="page">Albums</a>
+          <a href="./guides.html">Guides</a>
+          <a href="./homelab.html">Homelab</a>
+          <a href="./builds.html">Builds</a>
+          <a href="./ask.html">Ask</a>
+        </nav>
+
+        <div class="nav-controls">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            aria-label="Switch light or dark mode"
+            title="Toggle Light or Dark mode"
+          >
+            <span class="theme-state theme-state-to-dark">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+              </svg>
+              <span class="visually-hidden">Switch to dark mode</span>
+            </span>
+            <span class="theme-state theme-state-to-light">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"></path>
+              </svg>
+              <span class="visually-hidden">Switch to light mode</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- INDEX VIEW: ALL PLACES / ALBUMS -->
+      <div id="albums-index-view">
+        <div class="page-intro container">
+          <div class="page-crumb mono">
+            <a href="./index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Albums</span>
+          </div>
+          <h1 class="page-title">Places I've been.</h1>
+          <p class="page-lead">Short field notes and photo albums from trips, spotting spots, and cities I shoot in. Every album photo is served directly from my home NAS.</p>
+        </div>
+
+        <section class="section container" aria-labelledby="albums-list-title">
+          <h2 id="albums-list-title" class="visually-hidden">Place albums</h2>
+          <div id="albums-grid" class="albums-grid"></div>
+        </section>
+      </div>
+
+      <!-- DETAIL VIEW: SINGLE PLACE JOURNAL + PHOTO GALLERY -->
+      <article id="album-detail-view" class="album-detail container" hidden>
+        <div class="album-detail-top">
+          <a id="album-back-link" href="./albums.html" class="album-back-link mono">&larr; All albums</a>
+          <div id="album-detail-meta" class="album-detail-meta mono"></div>
+        </div>
+
+        <header class="album-detail-header">
+          <p id="album-detail-location" class="album-location-kicker mono"></p>
+          <h1 id="album-detail-title" class="page-title"></h1>
+          <p id="album-detail-summary" class="page-lead"></p>
+        </header>
+
+        <figure id="album-hero-wrap" class="album-hero-wrap" hidden>
+          <img id="album-hero-img" alt="" decoding="async">
+          <figcaption id="album-hero-cap" class="album-hero-cap mono"></figcaption>
+        </figure>
+
+        <div id="album-prose" class="album-prose"></div>
+
+        <section class="album-photos-section" aria-labelledby="album-photos-heading">
+          <div class="album-photos-head">
+            <h2 id="album-photos-heading" class="section-title">Photos</h2>
+            <span id="album-photos-count" class="mono album-count-pill"></span>
+          </div>
+          <div id="album-photos-grid" class="album-photos-grid"></div>
+          <p id="album-photos-empty" class="album-empty-note" hidden>No photos uploaded to this album yet.</p>
+        </section>
+      </article>
+    </main>
+
+    <!-- FULL-RES ALBUM LIGHTBOX -->
+    <dialog id="album-lightbox" class="lightbox-dialog" aria-labelledby="album-lb-title">
+      <div class="lightbox-inner">
+        <div class="lightbox-top">
+          <div>
+            <h2 id="album-lb-title" class="lightbox-title"></h2>
+            <p id="album-lb-meta" class="lightbox-meta mono"></p>
+          </div>
+          <div class="lightbox-actions">
+            <button type="button" id="album-lb-prev" class="icon-btn" aria-label="Previous photo">&larr;</button>
+            <button type="button" id="album-lb-next" class="icon-btn" aria-label="Next photo">&rarr;</button>
+            <button type="button" id="album-lb-close" class="icon-btn" aria-label="Close photo">&times;</button>
+          </div>
+        </div>
+        <figure class="lightbox-stage">
+          <img id="album-lb-img" alt="" decoding="async">
+        </figure>
+      </div>
+    </dialog>
+
+    <footer class="site-footer container">
+      <div class="footer-left">
+        <span class="footer-brand">AlbertTalksTech</span>
+        <a class="footer-email mono" href="mailto:albert@alberttalkstech.com">albert@alberttalkstech.com</a>
+      </div>
+      <nav class="site-footer-nav" aria-label="Footer navigation">
+        <a href="./index.html">Home</a>
+        <a href="./photos.html">Photos</a>
+        <a href="./albums.html">Albums</a>
+        <a href="./guides.html">Guides</a>
+        <a href="./homelab.html">Homelab</a>
+        <a href="./builds.html">Builds</a>
+        <a href="./ask.html">Ask</a>
+        <a class="footer-top" href="#top">Top &uarr;</a>
+      </nav>
+      <div class="footer-legal">
+        <p>&copy; 2026 AlbertTalksTech. Photos are licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> (credit required, non-commercial sharing only, no edits or cropping; ask before any commercial use). Code snippets are <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT licensed</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "cdnBase": "https://cdn.alberttalkstech.com/albums",
+  "albums": [
+    {
+      "slug": "hong-kong-spotting",
+      "title": "Hong Kong Runways & Parks",
+      "location": "Hong Kong",
+      "date": "2026-10",
+      "summary": "Golden-hour climbouts past Lantau, National Day fireworks over Victoria Harbour, and 500mm birding mornings at Hong Kong Park.",
+      "body": "Home base for most of my shooting. When the wind favors Runway 07 departures, widebodies bank right past the Lantau ridgeline in warm evening light.\n\n## Favorite spots\nScenic Hill and the Sha Lo Wan side for heavy departures, Victoria Harbour waterfront for long-exposure fireworks, and Hong Kong Park's aviary and canopy trails whenever I bring the RF 100-500mm.",
+      "coverId": null,
+      "photos": []
+    },
+    {
+      "slug": "xiamen-gaoqi",
+      "title": "Xiamen Gaoqi Approaches",
+      "location": "Xiamen, China",
+      "date": "2026-08",
+      "summary": "Low-altitude arrivals skimming over Qingshui Temple's dragon roofs, overpass signs, and high-speed rail tracks.",
+      "body": "Xiamen Gaoqi is one of the coolest urban spotting airports around. Standing outside Qingshui Temple puts arriving A320s and 737s right above traditional carved roofs.\n\n## Notes from the trip\nAfternoon light hits the orange roof tiles cleanly around 4pm. Bring both a wide 24-105mm for temple framing and a telephoto for the high-speed rail crossing.",
+      "coverId": null,
+      "photos": []
+    }
+  ]
+}
